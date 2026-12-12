@@ -1003,6 +1003,21 @@ Atualize prompts.md e spec.md
 Atualize o readme e o blueprint. O que já podemos testar em localhost?
 ```
 
+### P41: pedidos da sessão de backend
+
+- **Data:** 12/12/2026, registrados às 14h49
+- **Origem:** textos enviados pela pessoa do backend, na ordem em que foram registrados. O nome foi trocado pela função.
+
+```text
+Estou responsável pelo backend e me chamo [integrante de backend]. Estou na branch BE-01 · Publicar o contrato da API. Implemente o proto-prompt.
+
+sou responsável pelo backend. Implemente BE-02 · Login, sessão e verificação de permissão. use o proto-prompt.
+
+sou responsável pelo backend. Implementesou responsável pelo backend. Implemente BE-03-·-Regras-e-rotas-da-entrevista-e-das-metas. Use o proto-prompt.
+
+No projeto, O mascote permite que o usuário peça dicas de gestao de projetos? Isso está implementado?
+```
+
 ## Resultados e evidências
 
 ### P01
