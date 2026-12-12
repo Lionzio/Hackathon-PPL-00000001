@@ -1,0 +1,19 @@
+#!/bin/sh
+# Remove da mensagem do commit as linhas de coautoria e de assinatura de
+# ferramentas de IA. Vale para qualquer pessoa e qualquer ferramenta.
+# Ative uma vez em cada clone: git config core.hooksPath .githooks
+
+msg=$1
+tmp="$msg.sem-coautoria"
+
+LC_ALL=C grep -viE '^[[:space:]]*(co-authored-by:|made-with:|(🤖[[:space:]]*)?generated (with|by) \[)' "$msg" > "$tmp"
+
+# O grep devolve 1 quando nenhuma linha sobra e 2 ou mais em caso de erro.
+if [ $? -gt 1 ]; then
+  rm -f "$tmp"
+  echo "commit-msg: falha ao limpar a mensagem do commit." >&2
+  exit 1
+fi
+
+cat "$tmp" > "$msg"
+rm -f "$tmp"

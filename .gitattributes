@@ -1,0 +1,2 @@
+# O hook precisa de fim de linha LF também no Windows
+.githooks/* text eol=lf

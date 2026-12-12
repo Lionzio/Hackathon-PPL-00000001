@@ -4,11 +4,13 @@
 
 Os prompts são transcritos como foram enviados. Trechos entre colchetes, como `[pasta do hackathon]`, substituem caminhos locais e detalhes da conta, omitidos porque este repositório é público.
 
+As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no projeto é registrado aqui.
+
 ## Ferramentas de IA utilizadas
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Criação do repositório e da estrutura mínima (P01) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03) |
 
 ## Registro de prompts
 
@@ -41,6 +43,28 @@ Pronto quando: o repositório público estiver no ar e o clone local estiver lim
 [caminho da pasta local de notas entre sessões omitido]
 ````
 
+### P02: registro do primeiro prompt
+
+- **Data:** 12/12/2026
+- **Origem:** pedido da equipe, na mesma sessão do P01.
+
+```text
+registre em docs/prompts.md o prompt que gerou esta estrutura
+```
+
+### P03: commits sem linhas de coautoria
+
+- **Data:** 12/12/2026
+- **Origem:** pergunta da equipe, seguida da aprovação da proposta feita pela IA: um hook para qualquer ferramenta, a configuração do Claude Code e a reescrita dos dois commits já publicados.
+
+```text
+Como retirar o "Lionzio and Claude" aplicado para qualquer colaborador e qualquer IA?
+```
+
+```text
+Sim, pode fazer as duas partes
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -48,3 +72,13 @@ Pronto quando: o repositório público estiver no ar e o clone local estiver lim
 - **Resultado:** commit `ac1fb79`, com `README.md`, `LICENSE`, `.gitignore`, `docs/LICENSE`, `docs/spec.md`, `docs/prompts.md` e `docs/charter.md`. Nenhum código de aplicação foi criado.
 - **Conferido:** repositório público, branch padrão `main`, sete arquivos presentes no GitHub e clone local sincronizado. O `gitleaks` não encontrou segredos nos arquivos do commit.
 - **Pendência:** o link do modelo oficial não foi encontrado nos materiais disponíveis, e o repositório foi criado sem ele. O item 7.2 do edital pode exigir recriá-lo.
+
+### P02
+
+- **Resultado:** commit `0207882`, com o registro P01 neste arquivo.
+
+### P03
+
+- **Resultado:** hook `.githooks/commit-msg`, configuração `.claude/settings.json` e instrução de ativação no `README.md`. Os dois primeiros commits foram reescritos sem a linha de coautoria, com autor, datas e arquivos preservados; só o código do commit citado no P01 mudou, de `4aac5e3` para `ac1fb79`.
+- **Conferido:** em um repositório temporário, o hook retirou as linhas de Claude, Copilot, Cursor e de um coautor humano, manteve texto comum que cita essas expressões e o Git recusou uma mensagem que só tinha coautoria.
+- **Limites:** o hook precisa ser ativado em cada clone e não atua em commits feitos pelo site do GitHub nem com `--no-verify`.

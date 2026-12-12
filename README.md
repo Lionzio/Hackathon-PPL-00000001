@@ -19,6 +19,16 @@ Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Im
 
 Em elaboração. As instruções serão incluídas junto com o protótipo.
 
+## Preparar o clone
+
+Execute uma vez, dentro da pasta do clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Isso ativa o hook que retira as linhas de coautoria das mensagens de commit. O uso de IA é registrado no [histórico de prompts](docs/prompts.md).
+
 ## Documentos
 
 - [Especificação e requisitos](docs/spec.md)
