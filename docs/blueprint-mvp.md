@@ -131,9 +131,9 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Responsável:** IA e Dados, em apoio ao Frontend
 - **O que foi feito:** a tela Semana: gerar o plano por modelo e data do evento; grupos "Para reprogramar", "Atrasadas" e "Nesta semana"; troca de semana; avanço por objetivo; plano completo por semana; concluir, reabrir e informar nova data. Consulta vê tudo, sem os controles de alterar.
 - **Como foi feito:** a tela lê `/sessao`, `/plano` e `/semana` juntos e os recarrega depois de cada mudança. A nova situação aparece durante o envio e volta à anterior na falha, com "Tentar de novo" (CA4.3). As contas com datas usam UTC, para o fuso não mudar o dia. Sem dependências novas.
-- **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida.
-- **Atenção:** a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. Sem sessão, a tela mostra "Entre para continuar.".
-- **Próximo passo:** revisão por outra pessoa e repetir o percurso a partir da tela de login (FE-01).
+- **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida. Às 14h55, o percurso do login à Semana foi conferido no navegador na versão `e895caa`, com Gestão e Consulta, sem defeitos; com a sessão encerrada no servidor, a tela volta ao login.
+- **Atenção:** na primeira conferência, a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. O percurso com a conta de Administração não foi testado.
+- **Próximo passo:** revisão por outra pessoa.
 
 #### FE-07 · Feita, falta revisão · 12/12/2026, 14h43
 
