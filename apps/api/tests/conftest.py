@@ -1,14 +1,19 @@
-"""Aplicação de teste: banco temporário e hoje fixo em 12/12/2026."""
+"""Aplicação de teste: esquema temporário no banco e hoje fixo em 12/12/2026."""
 
+from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from psycopg import sql
+from psycopg.conninfo import make_conninfo
 
-from planejamento.configuracao import Configuracao
+from planejamento.configuracao import Configuracao, ler_configuracao
+from planejamento.infra.banco import abrir
 from planejamento.principal import criar_app
 
 
@@ -18,10 +23,24 @@ class RelogioFixo:
 
 
 @pytest.fixture
-def configuracao(tmp_path: Path) -> Configuracao:
-    return replace(
-        Configuracao(), banco=tmp_path / "teste.db", web=tmp_path / "sem-web"
-    )
+def banco() -> Iterator[str]:
+    """Cada teste usa um esquema próprio, sem tocar nos dados da demonstração."""
+    principal = ler_configuracao().banco
+    esquema = f"teste_{uuid4().hex}"
+    with abrir(principal) as conexao:
+        conexao.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(esquema)))
+    try:
+        yield make_conninfo(principal, options=f"-c search_path={esquema}")
+    finally:
+        with abrir(principal) as conexao:
+            conexao.execute(
+                sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(esquema))
+            )
+
+
+@pytest.fixture
+def configuracao(banco: str, tmp_path: Path) -> Configuracao:
+    return replace(ler_configuracao(), banco=banco, web=tmp_path / "sem-web")
 
 
 @pytest.fixture

@@ -1,1 +1,1 @@
-"""Entidades e regras de negócio. Não importa FastAPI nem SQLite."""
+"""Entidades e regras de negócio. Não importa FastAPI nem SQL."""

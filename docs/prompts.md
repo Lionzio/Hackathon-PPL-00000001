@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação |
 
 ## Registro de prompts
@@ -273,6 +273,15 @@ Antes de entregar, confira se cada tarefa tem responsável, sprint, proto-prompt
 Sim, comece
 ```
 
+### P13: PostgreSQL e tabelas
+
+- **Data:** 12/12/2026, às 12h20
+- **Origem:** a IA perguntou qual banco usar para criar as tabelas. A equipe respondeu:
+
+```text
+Liguei o Docker, usaremos PostgreSQL, confira as portas antes para não haver conflitos com outros projetos.
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -340,3 +349,9 @@ Sim, comece
 - **Resultado:** `docs/spec.md` com login, três papéis, painel de acesso, assistente obrigatório com resposta do sistema quando os provedores falham, regras RN24 a RN33, histórias H9 a H13 e contrato das novas rotas. A sugestão de redação passou a opcional. Nenhum código foi alterado.
 - **Conferido por script:** exemplos JSON válidos, regras em sequência, critérios sem repetição e sem referência a critério inexistente.
 - **Pendência:** validação de produto das decisões V1 a V13 e escolha do banco (V9).
+
+### P13
+
+- **Resultado:** `compose.yaml` com PostgreSQL 17 na porta 15432, escolhida após conferir containers, portas em uso e faixas reservadas do sistema. SQLite removido. Nove tabelas, incluindo resultado da meta, data de conclusão da tarefa, contas, sessões, auditoria e interações com a IA.
+- **Testes:** 22 testes da API passaram. Cobrem criação repetida sem perda, transação desfeita em caso de erro, recusa de estados inválidos e carga do cenário. Os dados permaneceram após reiniciar o banco, e a API respondeu em `/api/modelos`.
+- **Pendência:** repositórios, login e assistente ainda não usam as novas tabelas.

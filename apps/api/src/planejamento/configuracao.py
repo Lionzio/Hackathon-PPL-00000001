@@ -1,8 +1,11 @@
-"""Caminhos usados pela aplicação."""
+"""Configuração da aplicação: banco e caminhos."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+
+from dotenv import dotenv_values
+from psycopg.conninfo import make_conninfo
 
 PASTA_DA_API = Path(__file__).resolve().parents[2]
 RAIZ = PASTA_DA_API.parents[1]
@@ -10,13 +13,27 @@ RAIZ = PASTA_DA_API.parents[1]
 
 @dataclass(frozen=True)
 class Configuracao:
-    banco: Path = PASTA_DA_API / "planejamento.db"
+    # Fora do repr porque contém a senha.
+    banco: str = field(repr=False)
     modelos: Path = PASTA_DA_API / "modelos"
     web: Path = RAIZ / "apps" / "web" / "dist"
     cenario: Path = RAIZ / "dados" / "sinteticos" / "cenario.json"
 
 
 def ler_configuracao() -> Configuracao:
-    """Usa os caminhos padrão. `PLANEJAMENTO_BANCO` troca o arquivo do banco."""
-    banco = os.environ.get("PLANEJAMENTO_BANCO")
-    return Configuracao(banco=Path(banco)) if banco else Configuracao()
+    """Lê `apps/api/.env`. Variáveis do ambiente têm preferência."""
+    variaveis = {**dotenv_values(PASTA_DA_API / ".env"), **os.environ}
+    senha = variaveis.get("POSTGRES_PASSWORD")
+    if not senha:
+        raise RuntimeError(
+            "Defina POSTGRES_PASSWORD em apps/api/.env. Veja o README."
+        )
+    return Configuracao(
+        banco=make_conninfo(
+            host="127.0.0.1",
+            port=variaveis.get("POSTGRES_PORTA") or "15432",
+            dbname="planejamento",
+            user="planejamento",
+            password=senha,
+        )
+    )

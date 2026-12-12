@@ -1,1 +1,1 @@
-"""Implementações das portas: SQLite, arquivos e relógio."""
+"""Implementações das portas: PostgreSQL, arquivos e relógio."""

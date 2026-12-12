@@ -5,6 +5,8 @@ description = "API do protótipo de planejamento para a ONG Juntas Somos Mais Fo
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.168.0",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
     "uvicorn>=0.56.0",
 ]
 

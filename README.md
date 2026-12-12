@@ -12,16 +12,32 @@ Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Im
 
 ## Tecnologias
 
-- Backend: Python, FastAPI e SQLite
+- Backend: Python, FastAPI e PostgreSQL 17
 - Frontend: React, Vite e TypeScript
 
 ## Como executar
 
-Requisitos: [uv](https://docs.astral.sh/uv/) e Node.js 24. O uv instala o Python 3.13, se for preciso.
+Requisitos: [uv](https://docs.astral.sh/uv/), Node.js 24 e Docker com Compose. O uv instala o Python 3.13, se for preciso.
+
+### Banco de dados
+
+Em `apps/api`, copie o arquivo de configuração:
+
+```sh
+cp .env.example .env
+```
+
+Abra `apps/api/.env`, preencha `POSTGRES_PASSWORD` com uma senha criada só para este projeto, com letras e números, e inicie o banco:
+
+```sh
+docker compose --env-file .env up -d --wait
+```
+
+O banco usa a porta 15432 e só aceita conexões deste computador. Se ela estiver ocupada, troque `POSTGRES_PORTA` no mesmo arquivo. A senha vale a partir da primeira inicialização; para trocá-la depois, recrie o banco com `docker compose --env-file .env down -v`, que **apaga os dados locais**.
 
 ### Demonstração
 
-Compile a web e inicie a API, que serve as duas em um só endereço:
+Com o banco ligado, compile a web e inicie a API, que serve as duas em um só endereço:
 
 ```sh
 cd apps/web
@@ -63,6 +79,8 @@ npm run tipos
 ```
 
 ### Testes
+
+Os testes da API exigem o banco ligado. Eles usam esquemas temporários e não alteram os dados da demonstração.
 
 ```sh
 cd apps/api

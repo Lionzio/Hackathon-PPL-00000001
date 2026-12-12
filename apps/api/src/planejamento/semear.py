@@ -7,26 +7,29 @@ from planejamento.configuracao import ler_configuracao
 from planejamento.infra.banco import abrir, preparar
 
 
-def semear(banco: Path, cenario: Path) -> None:
+def semear(banco: str, cenario: Path) -> None:
     dados = json.loads(cenario.read_text(encoding="utf-8"))
     preparar(banco)
     with abrir(banco) as conexao:
-        for tabela in ("registros", "tarefas", "metas", "objetivos"):
-            conexao.execute(f"DELETE FROM {tabela}")
         conexao.execute(
-            "UPDATE plano SET missao = ?, visao = ?, perguntas_puladas = '[]' WHERE id = 1",
+            "TRUNCATE interacoes_ia, auditoria, sessoes, usuarios,"
+            " registros, tarefas, metas, objetivos RESTART IDENTITY"
+        )
+        conexao.execute(
+            "UPDATE plano SET missao = %s, visao = %s, perguntas_puladas = '{}'",
             (dados["missao"], dados["visao"]),
         )
+        objetivo = conexao.execute(
+            "INSERT INTO objetivos (titulo) VALUES (%s) RETURNING id",
+            (dados["objetivo"],),
+        ).fetchone()
         conexao.execute(
-            "INSERT INTO objetivos (id, titulo) VALUES (1, ?)", (dados["objetivo"],)
+            "INSERT INTO metas (objetivo_id, descricao, medida) VALUES (%s, %s, %s)",
+            (objetivo["id"], dados["meta"]["descricao"], dados["meta"]["medida"]),
         )
-        conexao.execute(
-            "INSERT INTO metas (objetivo_id, descricao, medida) VALUES (1, ?, ?)",
-            (dados["meta"]["descricao"], dados["meta"]["medida"]),
-        )
-        conexao.executemany(
+        conexao.cursor().executemany(
             "INSERT INTO registros (tipo, data, texto, atividade, total)"
-            " VALUES (:tipo, :data, :texto, :atividade, :total)",
+            " VALUES (%(tipo)s, %(data)s, %(texto)s, %(atividade)s, %(total)s)",
             [
                 {"texto": None, "atividade": None, "total": None, **registro}
                 for registro in dados["registros"]
@@ -37,4 +40,4 @@ def semear(banco: Path, cenario: Path) -> None:
 if __name__ == "__main__":
     configuracao = ler_configuracao()
     semear(configuracao.banco, configuracao.cenario)
-    print(f"Cenário fictício carregado em {configuracao.banco}")
+    print("Cenário fictício carregado.")

@@ -1,6 +1,6 @@
 # Especificação e requisitos
 
-> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). A base da API e da web existe, mas as histórias H1 a H13 ainda não foram implementadas. A base grava em SQLite; a troca por PostgreSQL depende da decisão V9.
+> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). A base da API e da web existe, mas as histórias H1 a H13 ainda não foram implementadas. As tabelas já existem no PostgreSQL.
 
 **Fontes.** `[E 7.1]`: item do edital nº 01/2026. `[D1.2]`: requisito 2 do Desafio 1. `[ONG 2]`: slide 2 da apresentação da organização. O que não tem fonte é proposta da equipe.
 
@@ -161,7 +161,7 @@ Prioridade: **D** deve estar na entrega; **P** pode entrar se houver tempo.
 - **RN30.** A ordem é Groq, Gemini e regra do sistema, com uma tentativa em cada provedor e até 8 segundos de espera em cada um.
 - **RN31.** Pergunta com e-mail, telefone ou CPF não sai do computador.
 - **RN32.** A resposta de um provedor só é aceita se tiver texto de até 800 caracteres, citar apenas fontes do contexto, usar apenas números e datas do contexto e não afirmar que concluiu, alterou ou apagou algo. Resposta sem fonte só é aceita quando diz que não encontrou.
-- **RN33.** Perguntas e respostas não são gravadas. São gravados só horário, papel, origem, gatilho, latência, tokens, custo, identificadores das fontes e a marca de útil.
+- **RN33.** Perguntas e respostas não são gravadas. São gravados só horário, papel, origem, gatilho, latência, tokens, custo, identificadores das fontes e a marca de útil. A interação fica ligada à sessão de quem perguntou só enquanto a sessão existir, para permitir a avaliação.
 
 ### Modelos de plano de ação
 
@@ -400,7 +400,7 @@ Toda rota exige sessão, exceto `POST /sessao`. Sem sessão válida, a resposta 
 | `GET /painel` | Nenhuma | 200 `Painel` | Nenhuma prevista |
 | `POST /registros` | `{"tipo": "ata", "data", "texto"}` ou `{"tipo": "atendimento", "data", "atividade", "total"}` | 201 `Registro` | 422 |
 | `POST /assistente` | `{"pergunta": "texto"}` | 200 `Resposta`; não altera plano nem registros | 422 |
-| `POST /assistente/{id}/avaliacao` | `{"util": true}` | 204 | 404, também para interação de outra conta; 422 |
+| `POST /assistente/{id}/avaliacao` | `{"util": true}` | 204 | 404, também para interação de outra sessão; 422 |
 | `GET /usuarios` | Nenhuma | 200 lista de `Conta` | Nenhuma prevista |
 | `POST /usuarios` | `{"usuario", "senha", "papel"}` | 201 `Conta` | 409 `usuario_existente`; 422 |
 | `PATCH /usuarios/{id}` | `{"papel"}`, `{"ativo"}`, `{"senha"}` ou combinação | 200 `Conta` | 404; 409 `ultima_administracao`; 422 |
@@ -554,22 +554,20 @@ apps/
         ├── componentes/        usados por mais de uma tela
         └── estilos/            variáveis de cor, espaço e texto
 dados/sinteticos/               cenário da demonstração
-compose.yaml                    PostgreSQL local, só se V9 o confirmar
+compose.yaml                    PostgreSQL local
 ```
 
 - As dependências apontam para `dominio`. O relógio é uma porta: nos testes, hoje é sempre 12/12/2026.
 - Prazos, lacunas, grupos, avanço e permissões são calculados só na API. A web exibe e não repete a regra.
-- **Banco (V9).** PostgreSQL, se o Docker estiver respondendo até 12h45 de 12/12/2026; caso contrário, SQLite. Só um dos dois é implementado. Nos dois casos, sem ORM, com consultas parametrizadas e atrás das mesmas portas de repositório.
-  - PostgreSQL: `compose.yaml` com a imagem `postgres:17`, porta aberta só em `127.0.0.1`, busca textual em português, `POSTGRES_PASSWORD` e `DATABASE_URL`.
-  - SQLite: módulo padrão do Python, arquivo local fora do Git e busca textual com FTS5, sem diferenciar acentos.
+- **Banco.** PostgreSQL 17, iniciado por `compose.yaml` (imagem `postgres:17-alpine`), sem ORM, com consultas parametrizadas e atrás das portas de repositório. A porta é 15432, para não disputar a 5432 com outros projetos, e só aceita conexões do próprio computador. `POSTGRES_PASSWORD` é obrigatória e `POSTGRES_PORTA` é opcional.
 - Variáveis em `apps/api/.env`, fora do Git; o repositório traz só um `.env.example` sem valores. `SENHA_DEMO` é exigida apenas para carregar o cenário.
-- Os testes das regras de domínio não dependem do banco. Os de repositório rodam na versão em memória e na do banco escolhido.
+- Os testes das regras de domínio não dependem do banco. Os de repositório rodam na versão em memória e no PostgreSQL, em esquemas temporários que não tocam nos dados da demonstração.
 - **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), e o cálculo também é feito para usuário inexistente.
 - A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0`). A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. Se entrar, a sugestão de redação usa a mesma porta, e o aceite usa `PUT /metas/{id}`.
 - Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A integração ainda não foi testada.
 - Cada requisição gera uma linha de registro com identificador, método, rota, status, duração e papel. Corpo, cookie, chave e texto nunca são registrados.
 - Sem roteador, biblioteca visual ou gerenciador de estado na web: são poucas telas.
-- Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`; `psycopg[binary]`, só com PostgreSQL; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
+- Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`; `psycopg[binary]` e `python-dotenv`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
 - Na demonstração, a API também serve a versão compilada da web, em um só endereço local. Ela escuta apenas em `127.0.0.1`: o login protege o uso no computador, mas o protótipo não foi preparado para ficar exposto na internet.
 
 ## Dados sintéticos
@@ -607,7 +605,7 @@ Os resultados abaixo valem para 12/12/2026. Em outro dia, usar uma data de event
 | V6 | Tarefa com duas situações, a fazer e concluída | Contrato da tarefa e tela da semana |
 | V7 | Resultado alcançado em texto livre e opcional, informado na matriz (RN23) | Contrato da meta, matriz, painel e tabela `metas` |
 | V8 | IA por API gratuita, na ordem Groq, Gemini e regra do sistema | Assistente, arquitetura e instruções de chaves no README |
-| V9 | PostgreSQL só se o Docker responder até 12h45; senão, SQLite | `infra`, carga do cenário, testes e pré-requisitos do README |
+| V9 | PostgreSQL como banco de todo o sistema (confirmada em 12/12/2026) | `infra`, carga do cenário, testes e pré-requisitos do README |
 | V10 | Assistente obrigatório; sugestão de redação opcional | RF7, RF8 e ordem de corte |
 | V11 | RAG com busca textual, sem embeddings; embeddings ficam para depois | Recuperação do assistente |
 | V12 | Três papéis fixos, e Administração inclui o que Gestão pode fazer (RN24) | Tabela de permissões, testes e painel de acesso |
