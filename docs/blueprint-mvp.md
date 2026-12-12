@@ -61,17 +61,17 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
 | [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h12](#be-02--feita-falta-revisão--12122026-14h12) |
-| [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h14](#be-03--feita-falta-revisão--12122026-14h14) |
-| [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
-| [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Sem registro | — |
-| [BE-06](#be-06--contas-papéis-e-auditoria) · Contas, papéis e auditoria | Backend | S2 | Sem registro | — |
+| [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h36](#be-03--feita-falta-revisão--12122026-14h36) |
+| [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Feita, falta revisão | [12/12/2026, 14h36](#be-04--feita-falta-revisão--12122026-14h36) |
+| [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Feita, falta revisão | [12/12/2026, 14h36](#be-05--feita-falta-revisão--12122026-14h36) |
+| [BE-06](#be-06--contas-papéis-e-auditoria) · Contas, papéis e auditoria | Backend | S2 | Feita, falta revisão | [12/12/2026, 14h36](#be-06--feita-falta-revisão--12122026-14h36) |
 | [BE-07](#be-07--readme-observabilidade-e-segredos) · README, observabilidade e segredos | Backend | S3 | Sem registro | — |
 | [DAD-01](#dad-01--atualizar-e-publicar-a-especificação) · Atualizar e publicar a especificação | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h18](#dad-01--feita-falta-revisão--12122026-12h18) |
 | [DAD-02](#dad-02--definir-o-banco-e-criar-as-tabelas) · Definir o banco e criar as tabelas | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h25](#dad-02--feita-falta-revisão--12122026-12h25) |
 | [DAD-03](#dad-03--repositórios-de-plano-contas-e-sessões) · Repositórios de plano, contas e sessões | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 12h34](#dad-03--feita-falta-revisão--12122026-12h34) |
 | [IA-01](#ia-01--provedores-e-cadeia-de-atendimento) · Provedores e cadeia de atendimento | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 14h06](#ia-01--feita-falta-revisão--12122026-14h06) |
 | [DAD-04](#dad-04--cenário-fictício-e-contas-de-demonstração) · Cenário fictício e contas de demonstração | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h53](#dad-04--feita-falta-revisão--12122026-12h53) |
-| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 14h26](#ia-02--parcial--12122026-14h26) |
+| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 14h36](#ia-02--feita-falta-revisão--12122026-14h36) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
 | [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 14h26](#ia-04--feita-falta-revisão--12122026-14h26) |
 | [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h28](#ia-05--parcial--12122026-13h28) |
@@ -83,9 +83,58 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 ### Registros
 
-Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
+Nas junções dos PRs 3, 4 e 5, alguns registros saíram deste arquivo por causa de conflitos. Todos foram recuperados sem mudança.
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### BE-06 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** Backend, que fez a tarefa (PR 5). A revisão e as correções são de IA e Dados, a pedido da coordenação.
+- **O que foi feito:** a junção do PR 5 tirou de `principal.py` a importação do assistente, e a API deixou de iniciar na `develop`. A importação voltou, junto com as rotas da BE-04 e da BE-05.
+- **Como foi feito:** também foram alinhados à especificação o código `nao_encontrado` para conta inexistente, a retirada de espaços do nome de usuário e as mensagens de senha e de nome inválidos.
+- **Evidência:** os testes da BE-06 ganharam oito casos de recusa e um fluxo completo na aplicação com PostgreSQL: criar, entrar, trocar papel, desativar e proteger a última Administração.
+- **Próximo passo:** revisão do Backend. A tela de acesso (FE-06) ainda não tem responsável trabalhando nela.
+
+#### BE-04 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados, por cessão do Backend
+- **O que foi feito:** `POST /objetivos/{id}/plano-de-acao`, `GET /semana` e `PATCH /tarefas/{id}`, com as regras RN9 a RN17. Atende CA3.1 a CA3.3, CA4.1, CA4.2, CA4.4 e, na parte dos dados, CA3.4.
+- **Como foi feito:** [MS-8](mini-specs/MS-8-plano-de-acao-e-semana.md) antes do código. Prazos e grupos são funções puras, com hoje como parâmetro. A geração reserva o objetivo, para que dois pedidos juntos não criem dois planos.
+- **Evidência:** commits `183f608` e `1f4fd83`; 37 testes novos, entre eles um que reproduz a tabela inteira do exemplo de referência.
+- **Próximo passo:** revisão por outra pessoa. A CA4.3 é da tela Semana (FE-04).
+
+#### BE-05 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados, por cessão do Backend
+- **O que foi feito:** `POST /registros`, para atas e relatórios de atendimento, e `GET /painel`, com objetivos, metas, registros e total geral. O papel Consulta recebe metas e total, sem o conteúdo dos registros.
+- **Como foi feito:** [MS-9](mini-specs/MS-9-registros-e-painel.md) antes do código. As validações conferem o valor como chegou: `12.0`, `"12"` e `true` são recusados com `total_invalido`. O conteúdo é descartado na API, antes de montar a resposta.
+- **Evidência:** commits `ce14d4d` e `25a15e7`; 51 testes novos: total 30 com 18 e 12, cada papel, totais inválidos e data futura.
+- **Próximo passo:** revisão por outra pessoa. O filtro por tipo e o aviso da RN21 são da tela Painel (FE-05).
+
+#### BE-03 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** Backend, que fez a tarefa (PR 4). As correções são de IA e Dados, a pedido da coordenação.
+- **O que foi feito:** dez diferenças em relação à especificação foram corrigidas, como códigos de erro, "Ainda não sei" em pergunta já respondida e inclusão de metas antes do fim da entrevista.
+- **Como foi feito:** [MS-10](mini-specs/MS-10-entrevista-e-metas.md), com cada diferença e a decisão. O que já estava certo não mudou.
+- **Evidência:** commits `9850bf6` e `8f2d732`; 58 testes do plano passaram com PostgreSQL e login, cobrindo CA1.1 a CA1.4, CA2.1 a CA2.4 e os três papéis.
+- **Atenção:** antes do fim da entrevista, incluir objetivo ou meta pela matriz devolve 409 `pergunta_fora_de_ordem`.
+- **Próximo passo:** revisão do Backend.
+
+#### IA-02 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** o assistente passou a usar a semana da BE-04 e as lacunas da BE-03, sem cálculo próprio.
+- **Evidência:** commit `ba48725`; os testes do contexto passaram em memória e no PostgreSQL.
+- **Próximo passo:** revisão por outra pessoa.
+
+#### BE-06 · Feita, falta revisão · 12/12/2026, 14h27
+
+- **Responsável:** Backend
+- **O que foi feito:** rotas para listar, criar e atualizar contas e consultar auditoria, protegidas para Administração. Trocas de papel, redefinição de senha, desativação/reativação, bloqueio da última Administração e encerramento das sessões necessárias estão implementados.
+- **Como foi feito:** casos de uso gravam as alterações e eventos de auditoria na mesma transação. As respostas passam por modelos sem hash; senha e conta continuam usando os módulos já existentes. Testes de rota usam o repositório em memória.
+- **Evidência:** `Backend/tests/test_contas.py`: 6 testes passaram. `python -m compileall -q` nos módulos alterados passou.
+- **Bloqueio:** a suíte completa não pôde ser executada por falta de `POSTGRES_PASSWORD` em `Backend/.env`; 80 casos que precisam da configuração falharam na preparação. Na execução completa, 119 passaram; entre os 3 resultados marcados como falha, um era expectativa do teste novo já corrigida, e dois são testes de configuração afetados pela mesma ausência.
+- **Próximo passo:** revisão por outra pessoa e execução da suíte completa com a configuração PostgreSQL local.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 

@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30), rota do assistente (P31), BE-04, BE-05 e correções da BE-03 (P32 e P33), telas Semana, Painel e Assistente (P34), revisão da BE-06 (P35) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
 
 ## Registro de prompts
@@ -868,6 +868,80 @@ Entregue três seções em Markdown:
 
 ```text
 Sim, corrija e junte
+```
+
+### P31: rota do assistente
+
+- **Data:** 12/12/2026, às 14h13
+- **Origem:** a IA perguntou se podia começar a rota do assistente (IA-04). A equipe respondeu:
+
+```text
+Sim, comece
+```
+
+### P32: BE-04 e BE-05 em sessões paralelas
+
+- **Data:** 12/12/2026, às 14h21
+- **Origem:** pedido da equipe à sessão de coordenação, que abriu uma sessão por tarefa com as mini-specs MS-8 e MS-9.
+
+````text
+PERSONA
+
+Assuma o papel de um líder técnico de backend com 10 anos de experiência em coordenação de sessões paralelas, Spec-Driven Development (SDD), Python, FastAPI e integração com PostgreSQL. Escreva em português brasileiro. Conduza as tarefas desde a confirmação do escopo até a implementação e a validação.
+
+CONTEXTO
+
+Estamos trabalhando no MVP do Desafio 1 aplicado à organização “Juntas somos mais fortes”, no repositório “Hackathon PPL-00000001”. [Integrante de backend] concordou que eu, [integrante de IA e Dados], assuma a execução das duas tarefas mencionadas como `B4-04` e `BE-05`. Essa autorização se limita a essas entregas.
+
+Crie exatamente duas sessões de execução, uma por tarefa, ambas com **Opus 5.5, esforço alto**. As duas devem se reportar à “Coordenação Hackathon”. Siga o `AGENTS.md` vigente do repositório.
+
+TAREFA
+
+1. Confirme as tarefas e o ponto de partida. Consulte o blueprint, o backlog, as mini-specs, os registros de coordenação disponíveis e a branch de integração. Verifique se `B4-04` é um identificador válido ou se os registros confirmam que ele se refere a `BE-04`. Se a correspondência continuar ambígua, deixe essa tarefa pendente e avance com `BE-05`. Para cada tarefa confirmada, identifique o escopo, as dependências, o trabalho já existente e quem está mexendo nos mesmos arquivos ou contratos.
+
+2. Crie as duas sessões. Nomeie cada uma com o identificador confirmado e o título da tarefa. Configure e verifique o modelo e o esforço. Passe à sessão a referência do código de partida, as fontes que ela deve ler, o escopo e as dependências conhecidas. Se a configuração solicitada estiver indisponível, informe a limitação e avance com o levantamento que puder ser feito na Coordenação. Preserve a configuração pedida ao criar as sessões.
+
+3. Produza uma mini-spec por tarefa, na localização adotada pelo projeto. Reaproveite uma mini-spec existente quando ela já cobrir a entrega. Registre objetivo, escopo, requisitos e histórias vinculados, interfaces, regras de negócio, dependências, critérios de aceite e testes. Identifique arquivos e contratos compartilhados. Quando uma decisão puder afetar as duas sessões, alinhe-a na Coordenação antes das alterações conflitantes.
+
+4. Implemente as duas tarefas a partir das mini-specs. Preserve o trabalho já realizado e siga as fronteiras e convenções do repositório. Separe as alterações por tarefa para facilitar a revisão. Execute em paralelo o que for independente e ordene o trabalho quando uma entrega alterar um contrato ou componente compartilhado. Se uma dependência externa impedir parte da implementação, conclua o escopo independente e registre com precisão o que falta.
+
+5. Valide e consolide. Execute as verificações existentes pertinentes a cada critério de aceite e acrescente cobertura apenas quando houver um cenário relevante ainda sem teste. Confira também a compatibilidade entre as duas entregas. Peça a cada sessão um reporte com mini-spec, arquivos alterados, critérios atendidos, testes executados, resultados e pendências. Atualize `docs/blueprint-mvp.md` conforme o `AGENTS.md` antes de comunicar a conclusão, usando a função no registro público e preservando os registros anteriores.
+
+RESTRIÇÕES
+
+- Limite as mudanças às duas tarefas confirmadas e às dependências diretamente necessárias. Preserve as demais atribuições da equipe.
+- Evite duplicar trabalho em andamento, sobrescrever alterações locais ou ampliar o escopo para resolver dependências de outras frentes.
+- Use o identificador confirmado nas sessões, mini-specs e registros. Evite registrar validações que não foram executadas ou publicar alterações sem autorização.
+
+FORMATO DE SAÍDA
+
+Entregue uma tabela com uma linha por tarefa e as colunas “Tarefa confirmada”, “Sessão e configuração”, “Mini-spec”, “Implementação”, “Validação” e “Pendências”. Inclua links para os artefatos e indique quais critérios de aceite foram demonstrados. Se alguma sessão ou tarefa não puder avançar, descreva o bloqueio concreto e o que foi possível concluir.
+````
+
+### P33: lacunas e correções da BE-03
+
+- **Data:** 12/12/2026, às 14h23
+
+```text
+Crie uma sessão para o preenchimento das lacunas da BE-03 e com as correções.
+```
+
+### P34: telas em paralelo
+
+- **Data:** 12/12/2026, às 14h29
+- **Origem:** pedido da equipe. A coordenação escolheu FE-04, FE-05 e FE-07 e abriu uma sessão para cada tela. No texto, o nome da pessoa do frontend foi trocado pela função.
+
+```text
+[Integrante de frontend] está fazendo apenas a FE-01 e a FE-02, quais podemos adiantar? Selecione 3.
+```
+
+### P35: revisão da BE-06
+
+- **Data:** 12/12/2026, às 14h33
+- **Origem:** pedido da equipe, com o nome da pessoa do backend trocado pela função.
+
+```text
+[Integrante de backend] fez merge da B-06, revise e corrija se necessário.
 ```
 
 ## Resultados e evidências
