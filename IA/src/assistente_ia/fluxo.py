@@ -5,6 +5,7 @@ import logging
 import operator
 import time
 from collections.abc import Sequence
+from dataclasses import replace
 from typing import Annotated, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -54,6 +55,7 @@ class _Formato(BaseModel):
 
 class _Estado(TypedDict, total=False):
     pedido: Pedido
+    enviavel: Pedido
     tentativas: int
     gerada: RespostaGerada | None
     origem: Origem
@@ -78,13 +80,19 @@ def criar_atendente(
                 "origem": Origem.SISTEMA,
                 "gatilhos": [Gatilho.DADO_PESSOAL],
             }
-        return {"gerada": None}
+        # Os itens com dado pessoal ficam só neste computador: a regra ainda os usa.
+        contexto = tuple(
+            item
+            for item in estado["pedido"].contexto
+            if not (tem_dado_pessoal(item.titulo) or tem_dado_pessoal(item.texto))
+        )
+        return {"gerada": None, "enviavel": replace(estado["pedido"], contexto=contexto)}
 
     def depois_de_verificar(estado: _Estado) -> str:
         if estado["gerada"] is not None:
             return END
         # Sem dados, um provedor só poderia inventar.
-        return "gerar" if provedores and estado["pedido"].contexto else "regra"
+        return "gerar" if provedores and estado["enviavel"].contexto else "regra"
 
     def gerar(estado: _Estado) -> _Estado:
         provedor = provedores[estado["tentativas"]]
@@ -94,7 +102,7 @@ def criar_atendente(
             "gerada": None,
         }
         try:
-            gerado = provedor.gerar(INSTRUCOES, _montar_conteudo(estado["pedido"]))
+            gerado = provedor.gerar(INSTRUCOES, _montar_conteudo(estado["enviavel"]))
         except FalhaDoProvedor as falha:
             _registrar(provedor.origem, falha.gatilho, falha.detalhe, falha.alerta)
             consumos = [falha.consumo] if falha.consumo else []
@@ -110,7 +118,7 @@ def criar_atendente(
     def conferir(estado: _Estado) -> _Estado:
         erro_do_validador = None
         try:
-            if validar(estado["gerada"], estado["pedido"]):
+            if validar(estado["gerada"], estado["enviavel"]):
                 return {}
         except Exception as erro:
             # Texto que não pôde ser conferido nunca é exibido.

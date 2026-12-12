@@ -17,9 +17,9 @@ Define o que o fluxo, as regras e o Backend trocam entre si, e como o fluxo reag
 Dentro de `atender`, nesta ordem:
 
 1. Pergunta com dado pessoal: G8, nenhum provedor é chamado e a resposta pede para refazer.
-2. Contexto vazio: a regra responde, sem chamar provedor e sem gatilho.
+2. Item com dado pessoal no título ou no texto não sai do computador: o provedor e o validador recebem o contexto sem ele. Se não sobrar item, a regra responde, sem chamar provedor e sem gatilho.
 3. Groq, depois Gemini, uma tentativa em cada. Cada texto é lido como JSON `{"resposta", "fontes"}` (senão, G6) e validado (senão, G7).
-4. Se os dois falharem, a regra responde com o mesmo contexto.
+4. Se os dois falharem, a regra responde com o contexto completo, pois é local.
 
 ## Tipos e funções
 
@@ -84,9 +84,10 @@ Sem internet. Os adaptadores são testados contra um servidor HTTP local falso.
 | **MS1.7** Cada adaptador faz uma só requisição, inclusive em 429 e 5xx | Servidor que conta as requisições |
 | **MS1.8** Chave, pergunta e resposta não aparecem no log | Captura de log em sucesso e falha |
 | **MS1.9** O pacote não importa o Backend, e a chave não aparece na configuração impressa | `tests/test_contrato.py` |
+| **MS1.10** Item com dado pessoal não chega ao provedor nem ao validador; a regra recebe todos | Dado no título e no texto, com e sem outros itens |
 
 ## Decisões aprovadas
 
 1. `painel` é um tipo de fonte na API. É um acréscimo ao contrato, com efeito na web. Sem ele, o total de atendimentos ficaria sem fonte válida para o papel Consulta.
 2. Com contexto vazio, a regra responde sem chamar provedor. Evita gasto e resposta inventada.
-3. IA-02 descarta itens de contexto com dado pessoal, usando `tem_dado_pessoal`. A RN31 cobre só a pergunta.
+3. Itens de contexto com dado pessoal não são enviados a provedor. O filtro fica no fluxo, e não em IA-02, para valer em toda chamada e manter o item na resposta da regra. A RN31 cobre só a pergunta.

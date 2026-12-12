@@ -124,6 +124,50 @@ def test_g8_dado_pessoal_nao_sai_do_computador():
     assert groq.conteudos == gemini.conteudos == []
 
 
+COM_CONTATO = {
+    "titulo": ItemDeContexto("tarefa:2", TipoDeItem.TAREFA, "Ligar a x@exemplo.org", "Sem data."),
+    "texto": ItemDeContexto("registro:3", TipoDeItem.REGISTRO, "Ata", "Contato: x@exemplo.org"),
+}
+
+
+@pytest.mark.parametrize("onde", COM_CONTATO)
+def test_item_com_dado_pessoal_nao_vai_a_provedor_nem_ao_validador(onde):
+    vistos = []
+
+    def validar(_, pedido):
+        vistos.append(pedido.contexto)
+        return False
+
+    pedido = Pedido("O que há sobre a feira?", Intencao.REGISTROS, (COM_CONTATO[onde], ITEM))
+    atendimento, groq, gemini = atender(BOA, BOA, pedido, validar)
+
+    for conteudo in groq.conteudos + gemini.conteudos:
+        assert [item["id"] for item in json.loads(conteudo)["contexto"]] == ["meta:1"]
+        assert "exemplo.org" not in conteudo
+    assert vistos == [(ITEM,), (ITEM,)]
+    assert atendimento.origem is Origem.SISTEMA
+
+
+@pytest.mark.parametrize("onde", COM_CONTATO)
+def test_so_itens_com_dado_pessoal_vao_direto_a_regra_com_o_contexto_completo(onde):
+    recebidos = []
+
+    def regra(pedido):
+        recebidos.append(pedido)
+        return DA_REGRA
+
+    groq = ProvedorFalso(Origem.GROQ, BOA)
+    pedido = Pedido("O que há sobre a feira?", Intencao.REGISTROS, (COM_CONTATO[onde],))
+    atendimento = criar_atendente(
+        (groq,), lambda texto: "@" in texto, REFAZER, lambda *_: True, regra
+    )(pedido)
+
+    assert groq.conteudos == []
+    assert recebidos == [pedido]
+    assert atendimento.origem is Origem.SISTEMA
+    assert atendimento.gatilhos == ()
+
+
 def test_contexto_vazio_vai_direto_a_regra():
     atendimento, groq, gemini = atender(BOA, BOA, Pedido("Como começo?", Intencao.AJUDA))
 
