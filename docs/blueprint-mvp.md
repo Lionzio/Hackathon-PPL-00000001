@@ -126,7 +126,7 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Responsável:** Negócios. O texto foi gerado por IA em uma sessão de IA e Dados.
 - **O que foi feito:** charter com as seis seções do edital. Às 13h10, a situação do projeto foi atualizada.
 - **Como foi feito:** redigido a partir da especificação, separando fatos de propostas.
-- **Evidência:** commit `e8a3caf`; registro P16 do [histórico de prompts](prompts.md), que informa uma página em A4. A atualização das 13h10 ainda não tem commit.
+- **Evidência:** commit `e8a3caf`; registro P16 do [histórico de prompts](prompts.md), que informa uma página em A4. Atualização das 13h10: commit `932acdb`, registro P23.
 - **Próximo passo:** revisão de Negócios e nova atualização da situação antes da entrega.
 
 #### IA-03 · Feita, falta revisão · 12/12/2026, 12h59
