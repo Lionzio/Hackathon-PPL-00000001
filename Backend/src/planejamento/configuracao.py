@@ -19,6 +19,8 @@ class Configuracao:
     modelos: Path = PASTA_DA_API / "modelos"
     web: Path = RAIZ / "Frontend" / "dist"
     cenario: Path = RAIZ / "Database" / "sinteticos" / "cenario.json"
+    # Só a carga do cenário exige; a API inicia sem ela.
+    senha_demo: str | None = field(default=None, repr=False)
 
 
 def ler_configuracao() -> Configuracao:
@@ -36,5 +38,6 @@ def ler_configuracao() -> Configuracao:
             dbname="planejamento",
             user="planejamento",
             password=senha,
-        )
+        ),
+        senha_demo=variaveis.get("SENHA_DEMO") or None,
     )

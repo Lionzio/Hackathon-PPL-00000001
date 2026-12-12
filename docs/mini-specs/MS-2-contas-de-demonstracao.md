@@ -1,6 +1,6 @@
 # MS-2. Contas de demonstração e módulo de senha
 
-**Situação:** proposta. **Tarefa:** DAD-04. **Afeta:** BE-02 (login) e BE-06 (painel de acesso), que usam o mesmo módulo de senha.
+**Situação:** aprovada em 12/12/2026. **Tarefa:** DAD-04. **Afeta:** BE-02 (login) e BE-06 (painel de acesso), que usam o mesmo módulo de senha.
 **Base:** RN25, RNF2, RNF4, RNF7, CA9.1, CA12.1 e a seção "Dados sintéticos" da [especificação](../spec.md).
 
 ## Resultado

@@ -61,11 +61,23 @@ uv run uvicorn --factory planejamento.principal:criar_app
 
 Abra <http://127.0.0.1:8000>. O sistema inicia vazio.
 
-Para carregar o cenário fictício da demonstração, execute em `Backend`. **O comando apaga os dados locais:**
+Para carregar o cenário fictício e as contas de demonstração, preencha `SENHA_DEMO` em `Backend/.env` com uma senha criada por você, de 10 a 128 caracteres, com letras e números. O projeto não tem senha padrão: sem ela, a carga é recusada e nada é apagado.
+
+Depois, execute em `Backend`. **O comando apaga os dados locais:**
 
 ```sh
 uv run python -m planejamento.semear
 ```
+
+Ele cria três contas, todas com a senha que você definiu:
+
+| Usuário | Papel |
+|---|---|
+| `administracao.demo` | Administração |
+| `gestao.demo` | Gestão |
+| `consulta.demo` | Consulta |
+
+Para trocar a senha, altere `SENHA_DEMO` e execute o comando de novo.
 
 ### Desenvolvimento
 

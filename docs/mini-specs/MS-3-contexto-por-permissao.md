@@ -1,6 +1,6 @@
 # MS-3. Contexto do assistente por permissão
 
-**Situação:** proposta. **Tarefa:** IA-02. **Depende de:** MS-1 (contrato de `IA/`), BE-02, BE-04 e BE-05.
+**Situação:** aprovada em 12/12/2026. **Tarefa:** IA-02. **Depende de:** MS-1 (contrato de `IA/`), BE-02, BE-04 e BE-05.
 **Base:** RN24, RN32, RNF8, CA8.1, CA8.2, CA8.3, CA8.6 e H8 da [especificação](../spec.md).
 
 ## Resultado

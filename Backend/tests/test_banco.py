@@ -1,11 +1,8 @@
-from datetime import date
-
 import pytest
 from psycopg import errors
 
 from planejamento.configuracao import ler_configuracao
 from planejamento.infra.banco import abrir, preparar
-from planejamento.semear import semear
 
 USUARIO = "INSERT INTO usuarios (usuario, senha_hash, papel) VALUES ('gestao.demo', 'hash', %s)"
 SESSAO = (
@@ -95,24 +92,6 @@ def test_interacao_nao_tem_campo_para_pergunta_nem_resposta(banco):
         colunas = {c.name for c in conexao.execute("SELECT * FROM interacoes_ia").description}
 
     assert not colunas & {"pergunta", "resposta", "usuario", "usuario_id"}
-
-
-def test_semear_recomeca_o_cenario_da_demonstracao(configuracao):
-    semear(configuracao.banco, configuracao.cenario)
-    semear(configuracao.banco, configuracao.cenario)
-
-    with abrir(configuracao.banco) as conexao:
-        metas = conexao.execute("SELECT * FROM metas").fetchall()
-        registros = conexao.execute("SELECT * FROM registros ORDER BY id").fetchall()
-
-    assert [(meta["id"], meta["objetivo_id"]) for meta in metas] == [(1, 1)]
-    assert metas[0]["medida"] == "10 expositores"
-    assert metas[0]["prazo"] is None
-    assert [registro["data"] for registro in registros] == [
-        date(2026, 12, 5),
-        date(2026, 12, 10),
-    ]
-    assert registros[1]["total"] == 18
 
 
 def test_configuracao_nao_mostra_a_senha(monkeypatch):

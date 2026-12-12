@@ -1,5 +1,6 @@
 """Aplicação de teste: esquema temporário no banco e hoje fixo em 12/12/2026."""
 
+import hashlib
 from collections.abc import Iterator
 from dataclasses import replace
 from datetime import date, datetime, timedelta, timezone
@@ -54,3 +55,14 @@ def app(configuracao: Configuracao) -> FastAPI:
 @pytest.fixture
 def cliente(app: FastAPI) -> TestClient:
     return TestClient(app)
+
+
+@pytest.fixture
+def scrypt_rapido(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Reduz o custo do hash de senha. Com o custo real, cada senha leva cerca de 1 s."""
+    original = hashlib.scrypt
+    monkeypatch.setattr(
+        hashlib,
+        "scrypt",
+        lambda senha, **parametros: original(senha, **{**parametros, "n": 2, "p": 1}),
+    )

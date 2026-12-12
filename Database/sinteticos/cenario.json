@@ -19,5 +19,10 @@
       "atividade": "Oficina",
       "total": 18
     }
+  ],
+  "contas": [
+    { "usuario": "administracao.demo", "papel": "administracao" },
+    { "usuario": "gestao.demo", "papel": "gestao" },
+    { "usuario": "consulta.demo", "papel": "consulta" }
   ]
 }
