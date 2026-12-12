@@ -1,0 +1,55 @@
+.formulario {
+  margin: var(--espaco-4) 0;
+}
+
+.exemplos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin: 0 0 var(--espaco-4);
+  padding: 0;
+  list-style: none;
+}
+
+.resposta {
+  margin-bottom: var(--espaco-4);
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-divisoria);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  overflow-wrap: anywhere;
+}
+
+.resposta h3 {
+  margin-bottom: var(--espaco-2);
+  font-size: 1.125rem;
+}
+
+.pergunta {
+  color: var(--cor-texto-suave);
+}
+
+.texto {
+  white-space: pre-line;
+}
+
+.fontes {
+  margin: 0;
+  padding-left: var(--espaco-4);
+}
+
+.conferir {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.avaliacao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+}
+
+.avaliacao button[aria-pressed="true"] {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+}
