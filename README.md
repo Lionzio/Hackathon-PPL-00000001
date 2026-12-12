@@ -15,19 +15,31 @@ Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Im
 - Backend: Python, FastAPI e PostgreSQL 17
 - Frontend: React, Vite e TypeScript
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `Frontend/` | Aplicação web: telas, componentes e estilos |
+| `Backend/` | API: regras, casos de uso, rotas e modelos de plano de ação |
+| `IA/` | Integração com os provedores de IA, fluxo do assistente e avaliação (ainda sem código) |
+| `Database/` | Esquema do PostgreSQL e cenário fictício |
+| `docs/` | Especificação, histórico de prompts e Project Charter |
+
+`compose.yaml` fica na raiz para que o banco possa ser iniciado de qualquer pasta do projeto.
+
 ## Como executar
 
 Requisitos: [uv](https://docs.astral.sh/uv/), Node.js 24 e Docker com Compose. O uv instala o Python 3.13, se for preciso.
 
 ### Banco de dados
 
-Em `apps/api`, copie o arquivo de configuração:
+Em `Backend`, copie o arquivo de configuração:
 
 ```sh
 cp .env.example .env
 ```
 
-Abra `apps/api/.env`, preencha `POSTGRES_PASSWORD` com uma senha criada só para este projeto, com letras e números, e inicie o banco:
+Abra `Backend/.env`, preencha `POSTGRES_PASSWORD` com uma senha criada só para este projeto, com letras e números, e inicie o banco:
 
 ```sh
 docker compose --env-file .env up -d --wait
@@ -40,16 +52,16 @@ O banco usa a porta 15432 e só aceita conexões deste computador. Se ela estive
 Com o banco ligado, compile a web e inicie a API, que serve as duas em um só endereço:
 
 ```sh
-cd apps/web
+cd Frontend
 npm ci
 npm run build
-cd ../api
+cd ../Backend
 uv run uvicorn --factory planejamento.principal:criar_app
 ```
 
 Abra <http://127.0.0.1:8000>. O sistema inicia vazio.
 
-Para carregar o cenário fictício da demonstração, execute em `apps/api`. **O comando apaga os dados locais:**
+Para carregar o cenário fictício da demonstração, execute em `Backend`. **O comando apaga os dados locais:**
 
 ```sh
 uv run python -m planejamento.semear
@@ -57,13 +69,13 @@ uv run python -m planejamento.semear
 
 ### Desenvolvimento
 
-Use dois terminais. No primeiro, em `apps/api`:
+Use dois terminais. No primeiro, em `Backend`:
 
 ```sh
 uv run uvicorn --factory planejamento.principal:criar_app --reload
 ```
 
-No segundo, em `apps/web`:
+No segundo, em `Frontend`:
 
 ```sh
 npm ci
@@ -72,7 +84,7 @@ npm run dev
 
 Abra <http://localhost:5173>. As chamadas a `/api` são repassadas à porta 8000.
 
-Ao mudar uma rota, atualize os tipos da web com a API ligada, em `apps/web`:
+Ao mudar uma rota, atualize os tipos da web com a API ligada, em `Frontend`:
 
 ```sh
 npm run tipos
@@ -83,9 +95,9 @@ npm run tipos
 Os testes da API exigem o banco ligado. Eles usam esquemas temporários e não alteram os dados da demonstração.
 
 ```sh
-cd apps/api
+cd Backend
 uv run pytest
-cd ../web
+cd ../Frontend
 npm test
 npm run build
 ```

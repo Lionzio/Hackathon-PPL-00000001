@@ -535,34 +535,38 @@ Todo erro, inclusive os de validação do FastAPI, usa o mesmo formato:
 
 ## Arquitetura
 
-Monorrepositório com duas aplicações:
+Monorrepositório com quatro pastas principais:
 
 ```text
-apps/
-├── api/                        Python e FastAPI
-│   ├── src/planejamento/
-│   │   ├── dominio/            entidades e regras de negócio, sem FastAPI, SQL nem LangChain
-│   │   ├── aplicacao/          casos de uso e portas (repositórios, relógio, provedor de texto)
-│   │   ├── infra/              banco, leitura dos modelos, LangChain e LangGraph
-│   │   └── rotas/              HTTP: valida, chama o caso de uso, traduz erros
-│   ├── modelos/                feira.json, palestra.json, campanha.json
-│   └── tests/
-└── web/                        React, Vite e TypeScript
-    └── src/
-        ├── api/                cliente HTTP e tipos gerados do OpenAPI
-        ├── telas/              Login, Entrevista, Matriz, Semana, Painel, Assistente, Acesso
-        ├── componentes/        usados por mais de uma tela
-        └── estilos/            variáveis de cor, espaço e texto
-dados/sinteticos/               cenário da demonstração
+Frontend/                       React, Vite e TypeScript
+└── src/
+    ├── api/                    cliente HTTP e tipos gerados do OpenAPI
+    ├── telas/                  Login, Entrevista, Matriz, Semana, Painel, Assistente, Acesso
+    ├── componentes/            usados por mais de uma tela
+    └── estilos/                variáveis de cor, espaço e texto
+Backend/                        Python e FastAPI
+├── src/planejamento/
+│   ├── dominio/                entidades e regras de negócio, sem FastAPI, SQL nem LangChain
+│   ├── aplicacao/              casos de uso e portas (repositórios, relógio, provedor de texto)
+│   ├── infra/                  repositórios, leitura dos modelos e relógio
+│   └── rotas/                  HTTP: valida, chama o caso de uso, traduz erros
+├── modelos/                    feira.json, palestra.json, campanha.json
+└── tests/
+IA/                             adaptadores do Groq e do Gemini, fluxo do assistente e avaliação
+Database/
+├── esquema.sql                 tabelas e restrições
+└── sinteticos/                 cenário da demonstração
+docs/                           especificação, prompts e charter
 compose.yaml                    PostgreSQL local
 ```
 
 - As dependências apontam para `dominio`. O relógio é uma porta: nos testes, hoje é sempre 12/12/2026.
 - Prazos, lacunas, grupos, avanço e permissões são calculados só na API. A web exibe e não repete a regra.
 - **Banco.** PostgreSQL 17, iniciado por `compose.yaml` (imagem `postgres:17-alpine`), sem ORM, com consultas parametrizadas e atrás das portas de repositório. A porta é 15432, para não disputar a 5432 com outros projetos, e só aceita conexões do próprio computador. `POSTGRES_PASSWORD` é obrigatória e `POSTGRES_PORTA` é opcional.
-- Variáveis em `apps/api/.env`, fora do Git; o repositório traz só um `.env.example` sem valores. `SENHA_DEMO` é exigida apenas para carregar o cenário.
+- Variáveis em `Backend/.env`, fora do Git; o repositório traz só um `.env.example` sem valores. `SENHA_DEMO` é exigida apenas para carregar o cenário.
 - Os testes das regras de domínio não dependem do banco. Os de repositório rodam na versão em memória e no PostgreSQL, em esquemas temporários que não tocam nos dados da demonstração.
 - **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), e o cálculo também é feito para usuário inexistente.
+- `IA/` não importa `Backend/`: recebe o contexto já filtrado pela permissão e devolve a resposta. Quem liga as duas partes é a API.
 - A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0`). A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. Se entrar, a sugestão de redação usa a mesma porta, e o aceite usa `PUT /metas/{id}`.
 - Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A integração ainda não foi testada.
 - Cada requisição gera uma linha de registro com identificador, método, rota, status, duração e papel. Corpo, cookie, chave e texto nunca são registrados.

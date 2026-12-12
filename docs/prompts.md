@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação |
 
 ## Registro de prompts
@@ -282,6 +282,62 @@ Sim, comece
 Liguei o Docker, usaremos PostgreSQL, confira as portas antes para não haver conflitos com outros projetos.
 ```
 
+### P14: repositórios de plano, contas e sessões
+
+- **Data:** 12/12/2026, às 12h26
+- **Origem:** a IA perguntou se começava a tarefa DAD-03, com os repositórios de plano, contas e sessões. A equipe respondeu:
+
+```text
+Sim, comece
+```
+
+### P15: reorganização das pastas
+
+- **Data:** 12/12/2026, recebido por volta das 12h28
+- **Origem:** pedido da equipe
+
+````text
+PERSONA
+
+Assuma o papel de um engenheiro de software sênior com 10 anos de experiência em manutenção de monorrepositórios e reorganização de projetos web, APIs, integrações de IA e persistência. Faça a mudança com foco em manter o projeto executável pelos comandos habituais da equipe.
+
+CONTEXTO
+
+Reorganize o repositório do Hackathon aberto no workspace. A estrutura deve ter quatro pastas principais na raiz, com estes nomes e esta capitalização exatos:
+
+- Frontend/
+- Backend/
+- IA/
+- Database/
+
+Essas quatro pastas organizam os componentes da solução. Documentação, automação e outras pastas de uso geral podem permanecer na raiz quando servirem ao repositório inteiro ou não se encaixarem em um único domínio.
+
+TAREFA
+
+1. Inspecione a árvore atual, as instruções locais e o estado do Git. Identifique a responsabilidade de cada pasta existente, quem depende dela e quais alterações de trabalho do usuário precisam ser preservadas.
+
+2. Classifique as pastas pelo papel que exercem no projeto. Use Frontend/ para a aplicação web e seus componentes de interface, Backend/ para a API e a lógica de servidor, IA/ para módulos próprios de integração, orquestração ou avaliação de IA e Database/ para migrações, esquemas e outros recursos próprios da camada de persistência. Considere apenas o que existir no repositório.
+
+3. Execute as movimentações. Reaproveite as pastas existentes quando já corresponderem ao destino e preserve suas subestruturas. Para uma pasta compartilhada entre domínios, verifique se já existem subpastas que possam ser movidas de forma independente. Se a separação exigir refatoração fora do escopo, preserve a pasta e registre o motivo. Verifique colisões antes de mover e trate mudanças apenas de maiúsculas e minúsculas de forma que o Git reconheça a capitalização final.
+
+4. Atualize as referências afetadas. Confira imports, manifests, comandos de desenvolvimento, caminhos de arquivos, configurações de build e testes, pipelines e documentação de execução, conforme existirem. Ajuste os caminhos necessários para manter os pontos de entrada e os fluxos atuais funcionando.
+
+5. Valide a mudança. Confirme os quatro nomes na raiz, revise as referências aos caminhos antigos e execute as verificações existentes que cubram os componentes movidos. Confira o diff e o estado do Git para identificar movimentações incorretas, arquivos perdidos ou mudanças sem relação com a reorganização. Informe quais verificações executou e quais ficaram pendentes.
+
+RESTRIÇÕES
+
+- Preserve o comportamento da aplicação e as alterações preexistentes do usuário.
+- Evite sobrescrever arquivos, duplicar módulos ou alterar dependências para forçar uma classificação.
+- Limite as edições à reorganização e aos ajustes necessários para manter o funcionamento. Evite refatorações de lógica e mudanças em ambientes externos.
+- Faça as alterações localmente, sem criar commits ou enviar mudanças ao remoto.
+
+FORMATO DE SAÍDA
+
+Entregue a reorganização no workspace e responda em português brasileiro. Mostre a árvore final até o nível necessário para entender a nova estrutura. Resuma as movimentações em uma tabela com origem e destino. Informe quais pastas permaneceram na raiz por exceção, com uma justificativa breve, e indique o resultado das verificações.
+
+Atualize a blueprint com essa estrutura de repositório.
+````
+
 ## Resultados e evidências
 
 ### P01
@@ -355,3 +411,14 @@ Liguei o Docker, usaremos PostgreSQL, confira as portas antes para não haver co
 - **Resultado:** `compose.yaml` com PostgreSQL 17 na porta 15432, escolhida após conferir containers, portas em uso e faixas reservadas do sistema. SQLite removido. Nove tabelas, incluindo resultado da meta, data de conclusão da tarefa, contas, sessões, auditoria e interações com a IA.
 - **Testes:** 22 testes da API passaram. Cobrem criação repetida sem perda, transação desfeita em caso de erro, recusa de estados inválidos e carga do cenário. Os dados permaneceram após reiniciar o banco, e a API respondeu em `/api/modelos`.
 - **Pendência:** repositórios, login e assistente ainda não usam as novas tabelas.
+
+### P14
+
+- **Resultado:** entidades de plano, registros e contas; portas de repositório; e duas implementações, em memória e no PostgreSQL. Cada caso de uso abre uma só transação, que também inclui a auditoria.
+- **Testes:** 57 testes da API passaram. Os mesmos casos rodam nas duas implementações. No PostgreSQL, também foi conferido que operações simultâneas esperam a vez na geração do plano, na contagem de falhas de entrada e na proteção da última Administração.
+- **Pendência:** as rotas ainda não usam os repositórios.
+
+### P15
+
+- **Resultado:** `apps/web` passou a `Frontend`, `apps/api` a `Backend` e `dados` a `Database`. As tabelas saíram de `banco.py` para `Database/esquema.sql`, sem mudança de conteúdo. `IA` foi criada só com um README, porque ainda não há código de IA. Registros anteriores deste histórico mantêm os caminhos da época.
+- **Conferido:** todos os arquivos chegaram ao novo lugar com o mesmo conteúdo. Em uma cópia limpa e na pasta de trabalho, passaram 57 testes da API, 4 da web e a compilação. A carga do cenário, a API servindo a web e o servidor de desenvolvimento funcionaram. O blueprint, fora deste repositório, recebeu a nova estrutura.
