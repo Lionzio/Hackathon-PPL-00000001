@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import estilos from "./App.module.css";
+import { Acesso } from "./telas/Acesso";
 import { Assistente } from "./telas/Assistente";
 import { Entrevista } from "./telas/Entrevista";
 import { Matriz } from "./telas/Matriz";
@@ -13,6 +14,7 @@ const TELAS = [
   { nome: "Semana", Tela: Semana },
   { nome: "Painel", Tela: Painel },
   { nome: "Assistente", Tela: Assistente },
+  { nome: "Acesso", Tela: Acesso },
 ];
 
 export function App() {
