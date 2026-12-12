@@ -1,6 +1,6 @@
 # Hackathon: Juntas Somos Mais Fortes
 
-> **Situação: em construção.** A base da API e da web funciona e mostra os modelos de plano de ação. Entrevista, matriz, semana e painel ainda não foram implementados.
+> **Situação: em construção.** A base da API e da web funciona e mostra os modelos de plano de ação. Login, entrevista, matriz, semana e painel ainda não foram implementados. As partes internas do assistente de IA estão prontas, mas ainda sem rota nem tela.
 
 ## Propósito
 
@@ -10,10 +10,38 @@ Desenvolver um protótipo que apoie o planejamento estratégico e a gestão de p
 
 Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Impacto Social: IA & Gestão de Projetos, realizado em 12 de dezembro de 2026.
 
+## Para quem
+
+O protótipo é para quem trabalha na gestão da ONG e tem pouco tempo ou pouca prática com tecnologia. As crianças autistas e suas famílias são beneficiadas de forma indireta e não têm dados no sistema.
+
+A equipe descreveu cinco [personas](docs/business-model/personas.md). Três trabalham na ONG:
+
+| Persona | O que busca | Papel previsto no protótipo |
+|---|---|---|
+| Liderança | Ver em pouco tempo o que está atrasado ou pendente, inclusive pelo celular | Administração |
+| Coordenação de projetos | Acompanhar metas e tarefas sem cruzar planilhas | Gestão |
+| Apoio administrativo-contábil | Organizar a prestação de contas | A decidir |
+
+As outras duas, a fiscalização de editais e o investimento social privado, consultam resultados de fora da ONG. Elas não têm acesso próprio nesta versão.
+
+O arquivo também descreve funções que **não fazem parte deste protótipo**, como controle financeiro, notas fiscais, dossiê de prestação de contas e painel para financiadores. O que entra está na [especificação](docs/spec.md#escopo).
+
+## Fluxo previsto
+
+1. Entrar com uma conta, cujo papel define as telas.
+2. Responder a sete perguntas simples, uma por vez.
+3. Conferir na matriz o que falta em cada meta.
+4. Gerar as tarefas a partir de um modelo de feira, palestra ou campanha.
+5. Ver o que fazer na semana e concluir ou reprogramar tarefas.
+6. Acompanhar metas, atas e atendimentos no painel e fazer perguntas ao assistente.
+
+Hoje, só a consulta aos modelos funciona, na tela Semana. A situação de cada parte está no [acompanhamento](docs/blueprint-mvp.md#situação-por-tarefa).
+
 ## Tecnologias
 
 - Backend: Python, FastAPI e PostgreSQL 17
 - Frontend: React, Vite e TypeScript
+- IA: LangChain e LangGraph, com Groq e Gemini e resposta por regra quando eles falham
 
 ## Estrutura
 
@@ -21,9 +49,9 @@ Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Im
 |---|---|
 | `Frontend/` | Aplicação web: telas, componentes e estilos |
 | `Backend/` | API: regras, casos de uso, rotas e modelos de plano de ação |
-| `IA/` | Integração com os provedores de IA, fluxo do assistente e avaliação (ainda sem código) |
+| `IA/` | Integração com os provedores de IA, fluxo do assistente, sugestão de redação e casos de avaliação |
 | `Database/` | Esquema do PostgreSQL e cenário fictício |
-| `docs/` | Especificação, histórico de prompts e Project Charter |
+| `docs/` | Especificação, mini-specs, personas, blueprint, histórico de prompts e Project Charter |
 
 `compose.yaml` fica na raiz para que o banco possa ser iniciado de qualquer pasta do projeto.
 
@@ -104,10 +132,12 @@ npm run tipos
 
 ### Testes
 
-Os testes da API exigem o banco ligado. Eles usam esquemas temporários e não alteram os dados da demonstração.
+Os testes da API exigem o banco ligado. Eles usam esquemas temporários e não alteram os dados da demonstração. Os de `IA/` não usam internet nem chaves.
 
 ```sh
 cd Backend
+uv run pytest
+cd ../IA
 uv run pytest
 cd ../Frontend
 npm test
@@ -127,6 +157,9 @@ Isso ativa o hook que retira as linhas de coautoria das mensagens de commit. O u
 ## Documentos
 
 - [Especificação e requisitos](docs/spec.md)
+- [Personas](docs/business-model/personas.md)
+- [Blueprint e acompanhamento das tarefas](docs/blueprint-mvp.md)
+- [Regras para atualizar o blueprint](AGENTS.md)
 - [Histórico de prompts](docs/prompts.md)
 - [Project Charter](docs/charter.md)
 

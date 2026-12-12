@@ -45,7 +45,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 | Tarefa | Responsável | Sprint | Status | Última atualização |
 | --- | --- | --- | --- | --- |
-| [NEG-01](#neg-01--validar-textos-papéis-e-templates) · Validar textos, papéis e templates | Negócios | S0 | Sem registro | — |
+| [NEG-01](#neg-01--validar-textos-papéis-e-templates) · Validar textos, papéis e templates | Negócios | S0 | Parcial | [12/12/2026, 13h47](#neg-01--parcial--12122026-13h47) |
 | [NEG-02](#neg-02--escrever-o-charter-de-uma-página) · Escrever o charter de uma página | Negócios | S1 | Parcial | [12/12/2026, 13h10](#neg-02--parcial--12122026-13h10) |
 | [NEG-03](#neg-03--roteiro-da-demonstração-e-custos) · Roteiro da demonstração e custos | Negócios | S2 | Sem registro | — |
 | [NEG-04](#neg-04--aceite-de-produto-e-teste-com-pessoa-externa) · Aceite de produto e teste com pessoa externa | Negócios | S3 | Sem registro | — |
@@ -84,6 +84,15 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 ### Registros
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### NEG-01 · Parcial · 12/12/2026, 13h47
+
+- **Responsável:** Negócios publicou as personas. IA e Dados comparou as personas com a especificação e fez este registro.
+- **O que foi feito:** cinco [personas](business-model/personas.md), três de dentro da ONG e duas de fora. O [README](../README.md) passou a dizer para quem é o protótipo e qual é o fluxo previsto.
+- **Como foi feito:** cada necessidade foi comparada com as histórias H1 a H13, as regras e os papéis. O resultado está em [Personas e impacto no MVP](#personas-e-impacto-no-mvp). Nenhum requisito nem papel mudou.
+- **Evidência:** commits `9987d6e` e `930bc77`, na `develop` pelo PR 2 (`d4ca832`), que só acrescenta o arquivo das personas. A comparação foi feita por leitura, sem teste com usuários.
+- **Pendência:** a ficha pede as decisões V1 a V7 e os papéis aprovados. Essas respostas ainda não estão registradas. As personas não dizem em que fonte se baseiam.
+- **Próximo passo:** Negócios responde às [decisões abertas](#decisões-abertas-pelas-personas) e às decisões V1 a V7 da [especificação](spec.md#decisões-a-validar).
 
 #### IA-05 · Parcial · 12/12/2026, 13h28
 
@@ -224,17 +233,53 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** commits `b8a4f93` e `7183469`; registro P12 do histórico de prompts, com a conferência por script de critérios e exemplos.
 - **Pendência:** as decisões V1 a V13 ainda precisam de validação de produto (NEG-01).
 
+### Personas e impacto no MVP
+
+Fonte: [personas](business-model/personas.md), no commit `d4ca832`. Aqui, cada persona aparece pelo papel que ocupa. "Coberto" quer dizer **previsto na especificação**: nenhuma dessas histórias funciona de ponta a ponta ainda.
+
+| Persona | Objetivo e obstáculo registrados | Coberto | Fica para outra etapa |
+| --- | --- | --- | --- |
+| Liderança | Saber em pouco tempo o que está em risco. Tem pouco tempo, usa o celular e não tolera sistema complexo | Papel Administração, que inclui o que a Gestão faz (RN24); tarefas atrasadas (H4, RN14); linguagem simples e celular (H6, CA6.3) | Saldo por projeto, aprovação de despesas e resumo exportável |
+| Apoio administrativo-contábil | Reunir a prestação de contas sem caçar arquivos. Usa o computador e tem prazos rígidos | Só em parte: atas e relatórios em um lugar (H5), se o papel permitir | Rubricas, notas fiscais, três orçamentos, pacote ZIP ou PDF e pendências de despesas |
+| Coordenação de projetos | Ver o avanço e redistribuir tarefas sem cruzar planilhas. Alterna computador e celular | Papel Gestão; metas e lacunas (H2); plano e semana (H3, H4); avanço por objetivo (RN16, H5) | Vários planos, quadro Kanban, responsável por tarefa, progresso automático da meta (a RN23 não compara medida e resultado) e registro de riscos |
+| Fiscalização de editais | Conferir gasto, plano aprovado e comprovantes | Nada: a auditoria do protótipo só trata de acesso (CA13.3) | Orçado e realizado, trilha de despesas e acesso externo |
+| Investimento social privado | Acompanhar indicadores e receber relatórios padronizados | Nada | Link só de leitura e metas ligadas aos ODS; exige hospedagem |
+
+#### Ajustes propostos para o MVP
+
+São propostas: nenhuma muda a especificação sem decisão de Negócios.
+
+| Ajuste | Afeta | Frente | Como verificar |
+| --- | --- | --- | --- |
+| Mostrar no alto do painel, em texto, quantas tarefas estão atrasadas ou para reprogramar e quantas metas estão incompletas. Usa `GET /semana` e `GET /painel`, sem mudar a API | H5, FE-05 | Frontend | Com o exemplo de referência, hoje em 12/12/2026, o painel mostra 0 atrasadas e 1 para reprogramar, e a contagem muda ao dar nova data |
+| Ligar as cenas às personas: Liderança usa `administracao.demo`, e Coordenação, `gestao.demo` | NEG-03 | Negócios | Cada cena do roteiro diz a persona e a conta |
+| Separar no roteiro e na defesa o que funciona do que é próximo passo. A tese das personas promete dossiê fiscal e painel para financiadores, que o MVP não faz | NEG-03, NEG-06 | Negócios | Toda função apresentada como pronta aparece nas cenas 1 a 7 |
+| Corrigir o arquivo das personas: duas têm o número 3, a tabela final cita duas pessoas sem descrição e deixa de fora a Coordenação, e falta dizer a fonte ou que são fictícias | NEG-01 | Negócios | Toda persona citada na tabela tem descrição, e a origem está escrita |
+
+#### Decisões abertas pelas personas
+
+Até haver resposta, vale a especificação.
+
+| Decisão | Impacto | Recomendação | Próximo passo |
+| --- | --- | --- | --- |
+| Controle financeiro e anexos entram no MVP? | Hoje estão fora do escopo. Exigiriam tabelas, rotas e telas novas | Manter fora e apresentar como próxima etapa | Negócios confirma |
+| Qual é o papel do apoio administrativo-contábil? | Consulta não lê atas nem relatórios (V13). Gestão lê, mas também altera o plano | Não criar papel novo hoje; deixar a persona fora da demonstração | Negócios confirma V12 e V13 antes da BE-06 |
+| O papel Consulta continua sendo do voluntariado? | O novo arquivo não descreve essa persona, que sustenta a H10 e a cena 6 | Manter e acrescentar a persona, como hipótese | Negócios confirma |
+| O que é um "projeto" no protótipo? | As personas falam em vários projetos. O protótipo tem um plano só | Tratar cada objetivo como um projeto: ele tem metas, tarefas e avanço próprios (RN12, RN16) | Negócios confirma antes da FE-05 |
+| Registrar presença e fotos em campo? | Pode envolver dados de crianças e famílias, que a especificação exclui | Manter fora; só com análise de proteção de dados | Negócios confirma |
+
 ### Mudanças desde o PDF
 
-| Ponto do PDF | Como está em 12/12/2026, 13h21 | Onde conferir |
+| Ponto do PDF | Como está em 12/12/2026, 13h47 | Onde conferir |
 | --- | --- | --- |
-| Resumo e seção 4.2: `IA/` só com README, 57 testes na API | `IA/` tem código; 168 testes na API e 186 em `IA/` | Commit `0f9389a` |
+| Resumo e seção 4.2: `IA/` só com README, 57 testes na API | `IA/` tem código; 172 testes na API e 223 em `IA/` | Commit `63d4524` |
 | Seção 5.6: gatilhos G3 e G5 | G3 inclui outros erros 4xx; G5 inclui o erro 400 por chave inválida | Especificação, H8 |
 | Seção 5.6: G8 só na pergunta | O filtro também retira do envio os itens do contexto com dado pessoal | Especificação, RN31 |
 | Seção 5.8: palavras das intenções | "Quando" ativa Lacunas; "quantos" só conta se nada mais ativar | Especificação, H8 |
 | FE-07: fontes do chatbot | Novo tipo de fonte, `painel`, com id 0, para o total de atendimentos | Especificação, contrato do assistente |
 | IA-03: `dominio/assistente.py` | Os módulos ficam no pacote `assistente_ia`, em `IA/` | MS-1 e MS-4 |
 | Seção 6.3: IA-05 é a primeira do corte | A equipe decidiu mantê-la no MVP | Registro de IA-05 |
+| Seção 2.1: quatro personas, P1 a P4 | Negócios publicou cinco. A Liderança corresponde a P2 e parte de P1, e a Coordenação, a P1. P3 e P4 não aparecem no novo arquivo. Escopo e papéis não mudaram | [Personas](business-model/personas.md) |
 | DAD-03: "ainda sem envio" | Enviada ao GitHub | Commit `4a15ebe` |
 
 ### Modelo de registro
