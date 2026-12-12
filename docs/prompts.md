@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação |
 
 ## Registro de prompts
@@ -338,6 +338,15 @@ Entregue a reorganização no workspace e responda em português brasileiro. Mos
 Atualize a blueprint com essa estrutura de repositório.
 ````
 
+### P16: Project Charter
+
+- **Data:** 12/12/2026, às 12h40
+- **Origem:** pedido da equipe.
+
+```text
+preencha o docs/charter.md com base na spec
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -422,3 +431,9 @@ Atualize a blueprint com essa estrutura de repositório.
 
 - **Resultado:** `apps/web` passou a `Frontend`, `apps/api` a `Backend` e `dados` a `Database`. As tabelas saíram de `banco.py` para `Database/esquema.sql`, sem mudança de conteúdo. `IA` foi criada só com um README, porque ainda não há código de IA. Registros anteriores deste histórico mantêm os caminhos da época.
 - **Conferido:** todos os arquivos chegaram ao novo lugar com o mesmo conteúdo. Em uma cópia limpa e na pasta de trabalho, passaram 57 testes da API, 4 da web e a compilação. A carga do cenário, a API servindo a web e o servidor de desenvolvimento funcionaram. O blueprint, fora deste repositório, recebeu a nova estrutura.
+
+### P16
+
+- **Resultado:** `docs/charter.md` com as seis seções do item 7.1 do edital, a partir da especificação. Premissas de uso e próximos passos, como o piloto de 30 dias, são propostas da equipe.
+- **Conferido:** convertido para PDF em A4, o documento ocupa uma página.
+- **Pendência:** revisão da equipe e atualização da situação do projeto antes da entrega.
