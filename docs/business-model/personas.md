@@ -25,6 +25,15 @@
   * **Exportação em lote ("Pacote Prestação de Contas"):** Geração automática de ZIP/PDF estruturado por centro de custo/projeto.
   * **Log de pendências:** Visualização rápida de despesas lançadas sem nota fiscal anexada.
 
+### 3. Mariana (34 anos) — A Coordenadora / Gerente de Projetos
+* **Papel no Produto:** Usuária Gestora de Projetos (Core User / PM).
+* **Perfil:** Formada na área social (Serviço Social, Pedagogia) ou administração, com experiência prática em coordenação. Gerencia múltiplos projetos simultâneos com financiadores diferentes, lidera a equipe de campo e responde pelo cumprimento do cronograma, escopo e indicadores.
+* **Contexto de Uso:** Alterna entre o computador no escritório (planejamento, análise de indicadores e redação de relatórios) e o celular em visitas a campo. Precisa conectar a execução da equipe ponta com as exigências técnicas do Marco Lógico/edital.
+* **Job-to-be-Done (JTBD):** "Quando gerencio vários projetos ao mesmo tempo, quero visualizar o avanço das metas, redistribuir tarefas da equipe e consolidar os dados de impacto sem precisar cruzar dezenas de planilhas manuais toda semana."
+* **Requisitos de MVP:**
+    * **Gestão Visual de Projetos (Kanban + Cronograma de Metas):** Visão clara das entregas por etapa, responsáveis e status em tempo real.
+    * **Painel de Indicadores (Outputs vs. Outcomes):** Acompanhamento automático do progresso das metas pactuadas (ex.: 75% das oficinas realizadas) alimentado pelos registros da equipe.
+    * **Gestão de Riscos e Mudanças (Scope Creep):** Registro rápido de imprevistos em campo para justificar eventuais ajustes de rota aos financiadores.
 ---
 
 ## Lado B: Usuários Externos / Financiadores (Quem consome os dados ou audita o impacto)
