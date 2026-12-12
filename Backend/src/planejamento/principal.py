@@ -66,8 +66,6 @@ def criar_app(
     app.include_router(
         painel.rotas,
         prefix="/api",
-        responses={401: {"model": Erro}, 403: {"model": Erro}},
-        prefix="/api",
         responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
     )
     app.include_router(

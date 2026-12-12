@@ -1,13 +1,11 @@
 """Contexto do assistente: o que a pergunta pede e a permissão deixa ler (MS-3).
 
-Provisório: os grupos da semana são calculados aqui, pelas regras da especificação,
-até a BE-04 chegar. Depois, este módulo deve usar os dela, para o assistente e a tela
-não divergirem.
+Semana e lacunas vêm das mesmas funções das telas, para as respostas não divergirem.
 """
 
 import re
 from collections.abc import Collection, Iterable, Iterator
-from datetime import date, timedelta
+from datetime import date
 
 from assistente_ia.contrato import (
     LIMITE_DE_ITENS,
@@ -21,6 +19,7 @@ from planejamento.aplicacao.portas import Relogio, Repositorios
 from planejamento.dominio.busca import extrair_termos, radicais
 from planejamento.dominio.plano import Meta, Objetivo, Plano, lacunas
 from planejamento.dominio.registro import Registro, TipoDeRegistro
+from planejamento.dominio.semana import agrupar_semana
 from planejamento.dominio.tarefa import Situacao, Tarefa, calcular_avanco
 
 LER_REGISTROS = "registros:ler"
@@ -61,31 +60,18 @@ def montar_contexto(
 
 
 def _semana(plano: Plano, hoje: date) -> Iterator[ItemDeContexto]:
-    """Mesma separação da tela Semana (RN13 e RN14)."""
-    inicio = hoje - timedelta(days=hoje.weekday())
-    fim = inicio + timedelta(days=6)
-    atrasadas, da_semana, sem_data = [], [], []
-    for tarefa in _tarefas(plano):
-        aberta = tarefa.situacao is Situacao.A_FAZER
-        if tarefa.prazo is None:
-            if aberta:
-                sem_data.append(tarefa)
-        elif aberta and tarefa.prazo < hoje:
-            atrasadas.append(tarefa)
-        elif inicio <= tarefa.prazo <= fim:
-            da_semana.append(tarefa)
-
-    if not (atrasadas or da_semana or sem_data):
+    """Os mesmos grupos da tela Semana (CA8.1)."""
+    semana = agrupar_semana(_tarefas(plano), hoje, hoje)
+    if not (semana.atrasadas or semana.da_semana or semana.reprogramar):
         for objetivo in plano.objetivos:
             yield _objetivo(objetivo, "Nenhuma tarefa nesta semana. ")
         return
-    for tarefa in sorted(atrasadas, key=lambda t: t.prazo):
+    for tarefa in semana.atrasadas:
         yield _tarefa(tarefa, "Atrasada. ")
-    for tarefa in sorted(
-        da_semana, key=lambda t: (t.situacao is Situacao.CONCLUIDA, t.prazo)
-    ):
+    # A fazer antes das concluídas. `sorted` mantém a ordem de data.
+    for tarefa in sorted(semana.da_semana, key=lambda t: t.situacao is Situacao.CONCLUIDA):
         yield _tarefa(tarefa, "Desta semana. ")
-    for tarefa in sem_data:
+    for tarefa in semana.reprogramar:
         yield _tarefa(tarefa)
 
 

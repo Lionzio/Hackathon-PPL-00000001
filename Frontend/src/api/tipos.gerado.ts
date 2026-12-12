@@ -125,6 +125,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/registros": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Registrar */
+        post: operations["registrar_api_registros_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/painel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ler */
+        get: operations["ler_api_painel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/objetivos/{objetivo_id}/plano-de-acao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Gerar Plano */
+        post: operations["gerar_plano_api_objetivos__objetivo_id__plano_de_acao_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/semana": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ler Semana */
+        get: operations["ler_semana_api_semana_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tarefas/{tarefa_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Alterar Tarefa */
+        patch: operations["alterar_tarefa_api_tarefas__tarefa_id__patch"];
+        trace?: never;
+    };
     "/api/assistente": {
         parameters: {
             query?: never;
@@ -180,6 +265,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AlterarTarefa */
+        AlterarTarefa: {
+            /** Situacao */
+            situacao?: ("a_fazer" | "concluida") | null;
+            /** Prazo */
+            prazo?: string | null;
+        };
         /** AssistenteEntrada */
         AssistenteEntrada: {
             /** Pergunta */
@@ -199,6 +291,42 @@ export interface components {
              */
             origem: "groq" | "gemini" | "sistema";
         };
+        /** AtaResposta */
+        AtaResposta: {
+            /** Id */
+            id: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "ata";
+            /**
+             * Data
+             * Format: date
+             */
+            data: string;
+            /** Texto */
+            texto: string;
+        };
+        /** AtendimentoResposta */
+        AtendimentoResposta: {
+            /** Id */
+            id: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            tipo: "atendimento";
+            /**
+             * Data
+             * Format: date
+             */
+            data: string;
+            /** Atividade */
+            atividade: string;
+            /** Total */
+            total: number;
+        };
         /** AvaliacaoEntrada */
         AvaliacaoEntrada: {
             /** Util */
@@ -215,6 +343,38 @@ export interface components {
         CriarObjetivo: {
             /** Titulo */
             titulo: string;
+        };
+        /** EntradaDeAta */
+        EntradaDeAta: {
+            /**
+             * Tipo
+             * @constant
+             */
+            tipo: "ata";
+            /**
+             * Data
+             * Format: date
+             */
+            data: string;
+            /** Texto */
+            texto: string;
+        };
+        /** EntradaDeAtendimento */
+        EntradaDeAtendimento: {
+            /**
+             * Tipo
+             * @constant
+             */
+            tipo: "atendimento";
+            /**
+             * Data
+             * Format: date
+             */
+            data: string;
+            /** Atividade */
+            atividade: string;
+            /** Total */
+            total: number;
         };
         /** EntradaLogin */
         EntradaLogin: {
@@ -251,6 +411,16 @@ export interface components {
             /** Titulo */
             titulo: string;
         };
+        /** GerarPlano */
+        GerarPlano: {
+            /** Modelo Id */
+            modelo_id: string;
+            /**
+             * Data Evento
+             * Format: date
+             */
+            data_evento: string;
+        };
         /** MetaCriada */
         MetaCriada: {
             /** Descricao */
@@ -270,19 +440,6 @@ export interface components {
             /** Lacunas */
             lacunas: string[];
         };
-        /** MetaEntrada */
-        MetaEntrada: {
-            /** Descricao */
-            descricao: string;
-            /** Medida */
-            medida?: string | null;
-            /** Prazo */
-            prazo?: string | null;
-            /** Responsavel */
-            responsavel?: string | null;
-            /** Resultado */
-            resultado?: string | null;
-        };
         /** MetaMatriz */
         MetaMatriz: {
             /** Id */
@@ -301,6 +458,22 @@ export interface components {
             situacao: string;
             /** Lacunas */
             lacunas: string[];
+        };
+        /**
+         * MetaRecebida
+         * @description Entrada do contrato, com o prazo só em `AAAA-MM-DD`.
+         */
+        MetaRecebida: {
+            /** Descricao */
+            descricao: string;
+            /** Medida */
+            medida?: string | null;
+            /** Prazo */
+            prazo?: string | null;
+            /** Responsavel */
+            responsavel?: string | null;
+            /** Resultado */
+            resultado?: string | null;
         };
         /** MetricasResposta */
         MetricasResposta: {
@@ -344,6 +517,15 @@ export interface components {
             tarefas: components["schemas"]["TarefaMatriz"][];
             avanco: components["schemas"]["AvancoMatriz"];
         };
+        /** PainelMatriz */
+        PainelMatriz: {
+            /** Objetivos */
+            objetivos: components["schemas"]["ObjetivoMatriz"][];
+            /** Registros */
+            registros: (components["schemas"]["AtaResposta"] | components["schemas"]["AtendimentoResposta"])[];
+            /** Total Atendimentos */
+            total_atendimentos: number;
+        };
         /**
          * Papel
          * @enum {string}
@@ -365,6 +547,25 @@ export interface components {
             /** Resposta */
             resposta: string | null;
         };
+        /** SemanaResposta */
+        SemanaResposta: {
+            /**
+             * Inicio
+             * Format: date
+             */
+            inicio: string;
+            /**
+             * Fim
+             * Format: date
+             */
+            fim: string;
+            /** Da Semana */
+            da_semana: components["schemas"]["TarefaResposta"][];
+            /** Atrasadas */
+            atrasadas: components["schemas"]["TarefaResposta"][];
+            /** Reprogramar */
+            reprogramar: components["schemas"]["TarefaResposta"][];
+        };
         /** SessaoResposta */
         SessaoResposta: {
             /** Usuario */
@@ -385,6 +586,22 @@ export interface components {
             prazo: string | null;
             /** Situacao */
             situacao: string;
+        };
+        /** TarefaResposta */
+        TarefaResposta: {
+            /** Id */
+            id: number;
+            /** Objetivo Id */
+            objetivo_id: number;
+            /** Titulo */
+            titulo: string;
+            /** Prazo */
+            prazo: string | null;
+            /**
+             * Situacao
+             * @enum {string}
+             */
+            situacao: "a_fazer" | "concluida";
         };
     };
     responses: never;
@@ -725,6 +942,15 @@ export interface operations {
                     "application/json": components["schemas"]["Erro"];
                 };
             };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
             /** @description Unprocessable Content */
             422: {
                 headers: {
@@ -747,12 +973,83 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MetaEntrada"];
+                "application/json": components["schemas"]["MetaRecebida"];
             };
         };
         responses: {
             /** @description Successful Response */
             201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetaCriada"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    atualizar_meta_api_metas__meta_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meta_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MetaRecebida"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -798,18 +1095,237 @@ export interface operations {
             };
         };
     };
-    atualizar_meta_api_metas__meta_id__put: {
+    registrar_api_registros_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntradaDeAta"] | components["schemas"]["EntradaDeAtendimento"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AtaResposta"] | components["schemas"]["AtendimentoResposta"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    ler_api_painel_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PainelMatriz"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    gerar_plano_api_objetivos__objetivo_id__plano_de_acao_post: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                meta_id: number;
+                objetivo_id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MetaEntrada"];
+                "application/json": components["schemas"]["GerarPlano"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ObjetivoMatriz"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    ler_semana_api_semana_get: {
+        parameters: {
+            query?: {
+                /** @description Qualquer dia da semana, em AAAA-MM-DD. Sem ele, a semana atual. */
+                inicio?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemanaResposta"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    alterar_tarefa_api_tarefas__tarefa_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                tarefa_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AlterarTarefa"];
             };
         };
         responses: {
@@ -819,7 +1335,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["MetaCriada"];
+                    "application/json": components["schemas"]["TarefaMatriz"];
                 };
             };
             /** @description Unauthorized */
