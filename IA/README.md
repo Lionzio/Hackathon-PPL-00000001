@@ -1,5 +1,14 @@
 # IA
 
-Lugar dos módulos próprios de IA: adaptadores do Groq e do Gemini, fluxo do assistente e avaliação das respostas.
+Pacote `assistente_ia`: adaptadores do Groq e do Gemini e fluxo do assistente em LangGraph. O comportamento esperado está na história H8 da [especificação](../docs/spec.md), e o contrato com o Backend, na [MS-1](../docs/mini-specs/MS-1-contrato-do-assistente.md).
 
-**Ainda não há código aqui.** O comportamento esperado está na história H8 da [especificação](../docs/spec.md).
+A ordem é Groq, Gemini e regra do sistema, com uma tentativa em cada provedor. Sem chaves, a regra responde. O pacote não lê `.env`: recebe as chaves do Backend.
+
+Para rodar os testes, que não usam internet nem chaves:
+
+```powershell
+cd IA
+uv run pytest
+```
+
+A chamada aos provedores reais ainda não foi testada.
