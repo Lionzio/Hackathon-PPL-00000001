@@ -84,7 +84,11 @@ CREATE TABLE IF NOT EXISTS interacoes_ia (
     tokens_saida INTEGER NOT NULL DEFAULT 0 CHECK (tokens_saida >= 0),
     custo_usd NUMERIC(12, 6) NOT NULL DEFAULT 0 CHECK (custo_usd >= 0),
     fontes TEXT[] NOT NULL DEFAULT '{}',
-    util BOOLEAN
+    util BOOLEAN,
+    tipo TEXT NOT NULL DEFAULT 'pergunta' CHECK (tipo IN ('pergunta', 'sugestao'))
 );
+-- Para bancos criados antes da coluna. Se ela já existe, nada muda.
+ALTER TABLE interacoes_ia ADD COLUMN IF NOT EXISTS
+    tipo TEXT NOT NULL DEFAULT 'pergunta' CHECK (tipo IN ('pergunta', 'sugestao'));
 
 INSERT INTO plano (id) VALUES (1) ON CONFLICT DO NOTHING;
