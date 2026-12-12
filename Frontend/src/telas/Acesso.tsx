@@ -9,11 +9,9 @@ import { Campo } from "../componentes/Campo";
 import estilos from "./Acesso.module.css";
 
 type Papel = components["schemas"]["Papel"];
-
-// Iguais ao contrato da BE-06. Trocar pelos tipos gerados depois de `npm run tipos`.
-type Conta = { id: number; usuario: string; papel: Papel; ativo: boolean };
-type NovaConta = { usuario: string; senha: string; papel: Papel };
-type Mudanca = Partial<Pick<Conta, "papel" | "ativo"> & { senha: string }>;
+type Conta = components["schemas"]["ContaResposta"];
+type NovaConta = components["schemas"]["CriarConta"];
+type Mudanca = components["schemas"]["AtualizarConta"];
 
 type Falha = { mensagem: string; campo: string | null };
 type Acao = "papel" | "senha" | "situacao";
