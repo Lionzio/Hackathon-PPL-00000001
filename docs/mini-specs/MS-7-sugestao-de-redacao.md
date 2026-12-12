@@ -36,7 +36,7 @@ Sugestão igual ao original não é erro: `texto` é `None`, sem gatilho e sem c
 
 - **Rota** `POST /metas/{id}/sugestao`: exige `plano:editar`; 404 se a meta não existir; lê meta e objetivo e **fecha a transação** antes de chamar `sugerir`; devolve `{"sugestao": texto}` e não altera a meta. Espera o login e as rotas do plano.
 - **Tela Matriz:** mostra o que será enviado e o aviso de não incluir nomes nem informações de saúde; exibe os dois textos lado a lado; aceitar usa `PUT /metas/{id}` (CA7.1).
-- **Registro (CA13.1), a decidir antes da rota:** `interacoes_ia` não separa sugestão de pergunta, e juntar as duas muda os indicadores do assistente. Recomendação: acrescentar uma coluna de tipo.
+- **Registro (CA13.1), decidido pela equipe em 12/12/2026:** a sugestão é gravada em `interacoes_ia`, separada das perguntas por uma coluna nova, ainda não criada: `tipo`, com `pergunta` (padrão) ou `sugestao`. Como a tabela já existe nos bancos locais, `esquema.sql` também precisa de `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`. `fontes` recebe só o identificador da meta, e nenhum texto é gravado. `GET /ia/metricas` continua contando só perguntas.
 
 ## Critérios e testes, sem internet
 
