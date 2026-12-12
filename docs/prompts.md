@@ -1033,3 +1033,11 @@ Sim, corrija e junte
 
 - **Resultado:** login ajustado para o assistente, a web e o formato único de erro (`6d23115`).
 - **Testes:** 186 da API e 4 da web passaram. Entrar, consultar e sair funcionaram pela API e pelo Vite.
+
+Estou responsável pelo backend e me chamo Kauã. Estou na branch BE-01 · Publicar o contrato da API. Implemente o proto-prompt.
+
+sou responsável pelo backend. Implemente BE-02 · Login, sessão e verificação de permissão. use o proto-prompt.
+
+sou responsável pelo backend. Implementesou responsável pelo backend. Implemente BE-03-·-Regras-e-rotas-da-entrevista-e-das-metas. Use o proto-prompt.
+
+No projeto, O mascote permite que o usuário peça dicas de gestao de projetos? Isso está implementado?
