@@ -74,7 +74,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 12h57](#ia-02--parcial--12122026-12h57) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
 | [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Parcial | [12/12/2026, 13h10](#ia-04--parcial--12122026-13h10) |
-| [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h26](#ia-05--parcial--12122026-13h26) |
+| [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h28](#ia-05--parcial--12122026-13h28) |
 | [IA-06](#ia-06--avaliar-o-chatbot) · Avaliar o chatbot | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#ia-06--parcial--12122026-12h57) |
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
 | [INT-02](#int-02--validar-o-clone-limpo-e-o-fluxo-completo) · Validar o clone limpo e o fluxo completo | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#int-02--parcial--12122026-12h57) |
@@ -84,6 +84,15 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 ### Registros
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### IA-05 · Parcial · 12/12/2026, 13h28
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** revisão da parte de `IA/` e da coluna `tipo`, junção com a `develop` e correção de uma falha.
+- **Como foi feito:** a busca por dado pessoal lia a meta e o objetivo emendados. Com certos números de quatro algarismos nos dois textos, ela não acusava um telefone e a função parava com erro. Nada era enviado aos provedores. Agora uma barra separa os dois textos.
+- **Evidência:** junção em `409d5ce` e correção em `e58815e`, com um teste que falhava antes dela. Com tudo junto, passaram 223 testes de `IA/`, 172 da API e 4 da web.
+- **Limite conhecido:** a validação não percebe troca de unidade, como "20 famílias" por "20% das famílias", nem compromisso novo sem número, como "por mês". Por isso a pessoa compara os dois textos antes de aceitar.
+- **Bloqueio:** a rota e a tela esperam o login (BE-02), as metas (BE-03) e a matriz (FE-03). Falta também o teste com Groq e Gemini reais.
 
 #### IA-05 · Parcial · 12/12/2026, 13h26
 
