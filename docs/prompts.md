@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30), rota do assistente (P31), BE-04, BE-05 e correções da BE-03 (P32 e P33), telas Semana, Painel e Assistente (P34), revisão da BE-06 (P35) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30), rota do assistente (P31), BE-04, BE-05 e correções da BE-03 (P32 e P33), telas Semana, Painel e Assistente (P34), revisão da BE-06 (P35), tela Matriz (P38), integração do login (P39) e atualização dos documentos (P40) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
 | OpenAI Codex | GPT-6 | Tela de login e navegação por permissão (P36), tela da entrevista (P37) |
 
@@ -973,6 +973,35 @@ Ao finalizar me faça uma explicação completa do que foi feito e ao meu comand
 ```
 
 A equipe escolheu reaplicar a FE-01 sobre a `develop` atual na nova branch e aprovou o fluxo de implementação da entrevista.
+
+### P38: tela Matriz em sessão própria
+
+- **Data:** 12/12/2026, às 14h37
+- **Origem:** pedido da equipe; a coordenação abriu uma sessão para a FE-03.
+
+```text
+Também podemos adiantar a tela FE-03?
+```
+
+### P39: integração do login às telas
+
+- **Data:** 12/12/2026, às 14h46
+- **Origem:** pedido da equipe. O nome da pessoa do frontend foi trocado pela função. A integração foi feita na própria sessão de coordenação, porque já estava em andamento.
+
+```text
+[Integrante de frontend] vai subir a FE-01, está com conflitos, revise e corrija rapidamente e integre às demais telas. Crie uma sessão Opus 5.5 alto para isso.
+```
+
+### P40: atualização dos documentos
+
+- **Data:** 12/12/2026, às 14h47
+- **Origem:** dois pedidos seguidos da equipe à sessão de coordenação.
+
+```text
+Atualize prompts.md e spec.md
+
+Atualize o readme e o blueprint. O que já podemos testar em localhost?
+```
 
 ## Resultados e evidências
 

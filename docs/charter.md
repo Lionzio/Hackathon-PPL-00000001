@@ -1,7 +1,7 @@
 # Project Charter
 
 **Projeto:** protótipo de planejamento e gestão para a ONG Juntas Somos Mais Fortes, do Recife (Desafio 1).
-**Situação em 12/12/2026, às 13h10:** em desenvolvimento, ainda sem função completa de ponta a ponta. **Pronto:** base da web e da API, banco de dados, cenário fictício, consulta aos modelos de plano e partes internas do assistente. **Falta:** login, entrevista, matriz, semana, painel, assistente nas telas e teste com os provedores de IA. Detalhes: [README](../README.md) e [especificação](spec.md).
+**Situação em 12/12/2026, às 14h49:** protótipo funcional, com login e papéis, entrevista, matriz, semana, painel, assistente e contas de acesso ligados ao banco. **Falta:** sugestão de redação na tela, revisão por outra pessoa e validação com a organização. Detalhes: [README](../README.md) e [especificação](spec.md).
 
 ## Problema
 

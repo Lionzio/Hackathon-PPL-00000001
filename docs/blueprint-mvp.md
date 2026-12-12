@@ -51,8 +51,8 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [NEG-04](#neg-04--aceite-de-produto-e-teste-com-pessoa-externa) · Aceite de produto e teste com pessoa externa | Negócios | S3 | Sem registro | — |
 | [NEG-05](#neg-05--enviar-a-entrega) · Enviar a entrega | Negócios | S4 | Sem registro | — |
 | [NEG-06](#neg-06--preparar-a-defesa-com-star) · Preparar a defesa com STAR | Negócios | S5 | Sem registro | — |
-| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
-| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Parcial | [12/12/2026, 14h38](#fe-02--parcial--12122026-14h38) |
+| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h49](#fe-01--feita-falta-revisão--12122026-14h49) |
+| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h49](#fe-02--feita-falta-revisão--12122026-14h49) |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h43](#fe-03--feita-falta-revisão--12122026-14h43) |
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-04--feita-falta-revisão--12122026-14h45) |
 | [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h47](#fe-05--feita-falta-revisão--12122026-14h47) |
@@ -76,7 +76,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 14h26](#ia-04--feita-falta-revisão--12122026-14h26) |
 | [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h28](#ia-05--parcial--12122026-13h28) |
 | [IA-06](#ia-06--avaliar-o-chatbot) · Avaliar o chatbot | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#ia-06--parcial--12122026-12h57) |
-| [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
+| [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h49](#int-01--feita-falta-revisão--12122026-14h49) |
 | [INT-02](#int-02--validar-o-clone-limpo-e-o-fluxo-completo) · Validar o clone limpo e o fluxo completo | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#int-02--parcial--12122026-12h57) |
 
 "Sem registro" não quer dizer que a pessoa não começou. Quer dizer que, até 14h06, não havia commit nem aviso sobre a tarefa. A BE-03 já tem branch no GitHub, criada pelo Backend, mas ainda sem commits próprios.
@@ -87,6 +87,94 @@ Nas junções dos PRs 3, 4 e 5, alguns registros saíram deste arquivo por causa
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
 
+#### INT-01 · Feita, falta revisão · 12/12/2026, 14h49
+
+- **Responsável:** IA e Dados, em apoio ao Backend
+- **O que foi feito:** login, menu por papel, entrevista, matriz, semana, painel, assistente e acesso juntos na mesma versão, sem tela simulada.
+- **Evidência:** 391 testes da API e 77 da web passaram. No navegador, com PostgreSQL e cenário fictício: entrada com as três contas, menu de cada papel, última pergunta da entrevista, meta completada, plano de 6 tarefas, total de 18 para 30 e resposta do Groq. As telas Matriz, Semana, Painel, Assistente e Acesso cabem em 360 px.
+- **Próximo passo:** revisão por outra pessoa e roteiro do clone limpo (INT-02).
+
+#### FE-01 · Feita, falta revisão · 12/12/2026, 14h49
+
+- **Responsável:** Frontend, que fez a tarefa. A integração é de IA e Dados.
+- **O que foi feito:** a tela de login e o menu por permissão foram ligados às telas Assistente e Acesso. Os testes que supunham a tela Semana antiga foram ajustados.
+- **Evidência:** testada com a API e o cookie da BE-02: as três contas entraram e saíram, e cada papel viu só o seu menu.
+- **Próximo passo:** revisão por outra pessoa.
+
+#### FE-02 · Feita, falta revisão · 12/12/2026, 14h49
+
+- **Responsável:** Frontend, que fez a tarefa. A integração é de IA e Dados.
+- **O que foi feito:** a entrevista foi ligada às demais telas, sem mudança no comportamento.
+- **Evidência:** com PostgreSQL, a entrevista retomou na pergunta 7 de 7, a resposta foi salva e apareceu na matriz.
+- **Próximo passo:** conferir as sete perguntas com o plano vazio, por teclado e em 360 px.
+
+#### FE-05 · Feita, falta revisão · 12/12/2026, 14h47
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** tela Painel com total geral de atendimentos, avanço dos objetivos, metas com situação, lacunas, prazo, medida e resultado, registros com filtro por tipo e formulário de ata e atendimento.
+- **Como foi feito:** a tela lê `GET /sessao` e `GET /painel` e mostra formulário e registros conforme as permissões. A ordem, as lacunas e o avanço vêm da API. O total só aceita algarismos e vai como número; os outros erros vêm da API e aparecem no campo indicado. Depois de salvar, o painel é lido de novo. As datas são formatadas sem `Date`, para não mudar o dia pelo fuso.
+- **Evidência:** commits `0696547`, `fc442b0` e `069e456`; `npm test` com 18 testes aprovados, 14 deles do painel; `npm run build` sem erro; conferência no navegador com a API real e banco descartável, em 360 px, com as contas Gestão e Consulta. Menu, ata, atendimento e filtro também foram usados só pelo teclado, com o foco visível.
+- **Pendência:** a API desligada foi testada só com `fetch` falso.
+- **Próximo passo:** revisão de outra pessoa.
+
+#### FE-07 · Feita, falta revisão · 12/12/2026, 14h45
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** a tela do assistente, com exemplos de perguntas, aviso sobre o envio à IA, resposta com fontes e origem, avaliação "Útil" ou "Não útil" e tratamento de erros.
+- **Como foi feito:** `Frontend/src/telas/Assistente.tsx` usa os componentes e o cliente da API que já existiam, sem dependência nova. A resposta aparece como texto puro, nunca como HTML. O limite de 500 caracteres é conferido só pela API, e o erro aparece junto ao campo, sem cortar o texto.
+- **Evidência:** commits `f4ef15b` e `c53c8d9`. Os 14 testes da web passaram, com API simulada, inclusive as três origens e a resposta "Não encontrei", e a compilação terminou sem erro. No navegador, às 14h42, com a API real e um banco temporário com o cenário fictício, funcionaram as três perguntas de exemplo, a avaliação "Não útil", gravada no banco, os erros no campo, a queda da API com "Tentar de novo" e a largura de 360 px.
+- **Pendência:** no navegador, todas as respostas vieram da regra do sistema, porque não havia chaves de IA. A espera longa só foi vista no teste automático. Não houve teste com leitor de tela nem entrada pela tela de login (FE-01), que ainda não existia nesta branch.
+- **Próximo passo:** revisão por outra pessoa e conferência na tela de uma resposta do Groq.
+
+#### FE-04 · Feita, falta revisão · 12/12/2026, 14h45
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** a tela Semana: gerar o plano por modelo e data do evento; grupos "Para reprogramar", "Atrasadas" e "Nesta semana"; troca de semana; avanço por objetivo; plano completo por semana; concluir, reabrir e informar nova data. Consulta vê tudo, sem os controles de alterar.
+- **Como foi feito:** a tela lê `/sessao`, `/plano` e `/semana` juntos e os recarrega depois de cada mudança. A nova situação aparece durante o envio e volta à anterior na falha, com "Tentar de novo" (CA4.3). As contas com datas usam UTC, para o fuso não mudar o dia. Sem dependências novas.
+- **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida.
+- **Atenção:** a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. Sem sessão, a tela mostra "Entre para continuar.".
+- **Próximo passo:** revisão por outra pessoa e repetir o percurso a partir da tela de login (FE-01).
+
+#### FE-07 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** pergunta com exemplos, aviso de envio a um serviço de IA, resposta com fontes e origem, e avaliação "Útil" ou "Não útil".
+- **Como foi feito:** [MS-14](mini-specs/MS-14-tela-do-assistente.md). A resposta aparece como texto puro. O limite de 500 caracteres fica na API, e o erro aparece junto ao campo.
+- **Evidência:** commit `f4ef15b`, 7 testes da tela. No navegador, "O que preciso fazer nesta semana?" recebeu resposta do Groq com três fontes, e a avaliação foi gravada. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-06 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** lista de contas, criação, troca de papel, redefinição de senha, desativação com confirmação e reativação.
+- **Como foi feito:** [MS-13](mini-specs/MS-13-tela-de-acesso.md). A lista só muda com a resposta da API, e a regra da última Administração fica na API.
+- **Evidência:** commits `7085c15` e `6f38f18`, 13 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-05 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** total geral, avanço dos objetivos, metas com lacunas, registros com filtro por tipo e formulário de ata e atendimento.
+- **Como foi feito:** [MS-12](mini-specs/MS-12-tela-do-painel.md). Ordem, lacunas e avanço vêm da API. A tela mostra formulário e registros conforme as permissões.
+- **Evidência:** commit `0696547`, 13 testes da tela. No navegador, um atendimento de 12 levou o total de 18 para 30. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-04 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** gerar o plano por modelo e data do evento, grupos da semana, troca de semana, avanço por objetivo, plano completo, concluir, reabrir e informar nova data.
+- **Como foi feito:** [MS-11](mini-specs/MS-11-tela-da-semana.md). Na falha, a tarefa volta à situação anterior, com "Tentar de novo" (CA4.3).
+- **Evidência:** commit `5595772`, 12 testes da tela. No navegador, a feira de 19/12/2026 gerou 6 tarefas, e concluir uma mostrou 1 de 6. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-03 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** missão, visão, objetivos e metas, com as lacunas em palavras, para completar metas e incluir objetivos e metas.
+- **Como foi feito:** segue a [MS-10](mini-specs/MS-10-entrevista-e-metas.md). Prazo e lacunas são decididos pela API. "Sugerir redação" não aparece, porque a rota da IA-05 não existe.
+- **Evidência:** commit `b0357fc`, 11 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
 #### FE-02 · Parcial · 12/12/2026, 14h38
 
 - **Responsável:** Frontend.
@@ -95,6 +183,46 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** 24 testes do Frontend passaram e a compilação foi aprovada. Os testes da tela usam respostas simuladas e cobrem os comportamentos da interface descritos em CA1.1 a CA1.4. A primeira pergunta abriu no Chrome após login pela prévia com API simulada.
 - **Pendência:** revisar a interface, verificar a jornada com PostgreSQL e conferir o fluxo completo por teclado e em 360 px. O Docker local estava indisponível e o ambiente do Backend não estava configurado.
 
+#### BE-06 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** Backend, que fez a tarefa (PR 5). A revisão e as correções são de IA e Dados, a pedido da coordenação.
+- **O que foi feito:** a junção do PR 5 tirou de `principal.py` a importação do assistente, e a API deixou de iniciar na `develop`. A importação voltou, junto com as rotas da BE-04 e da BE-05.
+- **Como foi feito:** também foram alinhados à especificação o código `nao_encontrado` para conta inexistente, a retirada de espaços do nome de usuário e as mensagens de senha e de nome inválidos.
+- **Evidência:** os testes da BE-06 ganharam oito casos de recusa e um fluxo completo na aplicação com PostgreSQL: criar, entrar, trocar papel, desativar e proteger a última Administração. Com BE-03 a BE-06 juntas, os 391 testes da API passaram.
+- **Próximo passo:** revisão do Backend. A tela de acesso (FE-06) já usa as rotas.
+
+#### BE-04 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados, por cessão do Backend
+- **O que foi feito:** `POST /objetivos/{id}/plano-de-acao`, `GET /semana` e `PATCH /tarefas/{id}`, com as regras RN9 a RN17. Atende CA3.1 a CA3.3, CA4.1, CA4.2, CA4.4 e, na parte dos dados, CA3.4.
+- **Como foi feito:** [MS-8](mini-specs/MS-8-plano-de-acao-e-semana.md) antes do código. Prazos e grupos são funções puras, com hoje como parâmetro. A geração reserva o objetivo, para que dois pedidos juntos não criem dois planos.
+- **Evidência:** commits `183f608` e `1f4fd83`; 37 testes novos, entre eles um que reproduz a tabela inteira do exemplo de referência.
+- **Próximo passo:** revisão por outra pessoa. A CA4.3 é da tela Semana (FE-04).
+
+#### BE-05 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados, por cessão do Backend
+- **O que foi feito:** `POST /registros`, para atas e relatórios de atendimento, e `GET /painel`, com objetivos, metas, registros e total geral. O papel Consulta recebe metas e total, sem o conteúdo dos registros.
+- **Como foi feito:** [MS-9](mini-specs/MS-9-registros-e-painel.md) antes do código. As validações conferem o valor como chegou: `12.0`, `"12"` e `true` são recusados com `total_invalido`. O conteúdo é descartado na API, antes de montar a resposta.
+- **Evidência:** commits `ce14d4d` e `25a15e7`; 51 testes novos: total 30 com 18 e 12, cada papel, totais inválidos e data futura.
+- **Próximo passo:** revisão por outra pessoa. O filtro por tipo e o aviso da RN21 são da tela Painel (FE-05).
+
+#### BE-03 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** Backend, que fez a tarefa (PR 4). As correções são de IA e Dados, a pedido da coordenação.
+- **O que foi feito:** dez diferenças em relação à especificação foram corrigidas, como códigos de erro, "Ainda não sei" em pergunta já respondida e inclusão de metas antes do fim da entrevista.
+- **Como foi feito:** [MS-10](mini-specs/MS-10-entrevista-e-metas.md), com cada diferença e a decisão. O que já estava certo não mudou.
+- **Evidência:** commits `9850bf6` e `8f2d732`; 58 testes do plano passaram com PostgreSQL e login, cobrindo CA1.1 a CA1.4, CA2.1 a CA2.4 e os três papéis.
+- **Atenção:** antes do fim da entrevista, incluir objetivo ou meta pela matriz devolve 409 `pergunta_fora_de_ordem`.
+- **Próximo passo:** revisão do Backend.
+
+#### IA-02 · Feita, falta revisão · 12/12/2026, 14h36
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** o assistente passou a usar a semana da BE-04 e as lacunas da BE-03, sem cálculo próprio.
+- **Evidência:** commit `ba48725`; os testes do contexto passaram em memória e no PostgreSQL.
+- **Próximo passo:** revisão por outra pessoa.
+
 #### FE-02 · Em andamento · 12/12/2026, 14h31
 
 - **Responsável:** Frontend.
@@ -102,6 +230,15 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Como foi feito:** conferência das rotas `GET /api/plano` e `PUT /api/entrevista/{pergunta}`, da rota de sessão e dos tipos gerados em `origin/develop`. A reaplicação preservou os registros da equipe e renumerou o prompt da FE-01 para P31.
 - **Evidência:** `e55c11a` como base do backend, `06d19e6` com a FE-01, 15 testes do Frontend aprovados e compilação aprovada. O código da FE-01 foi preservado na reaplicação.
 - **Próximo passo:** revisar a proposta de fluxo e implementar a tela conforme CA1.1 a CA1.4. A integração ponta a ponta com PostgreSQL ainda será verificada.
+
+#### BE-06 · Feita, falta revisão · 12/12/2026, 14h27
+
+- **Responsável:** Backend
+- **O que foi feito:** rotas para listar, criar e atualizar contas e consultar auditoria, protegidas para Administração. Trocas de papel, redefinição de senha, desativação/reativação, bloqueio da última Administração e encerramento das sessões necessárias estão implementados.
+- **Como foi feito:** casos de uso gravam as alterações e eventos de auditoria na mesma transação. As respostas passam por modelos sem hash; senha e conta continuam usando os módulos já existentes. Testes de rota usam o repositório em memória.
+- **Evidência:** `Backend/tests/test_contas.py`: 6 testes passaram. `python -m compileall -q` nos módulos alterados passou.
+- **Bloqueio:** a suíte completa não pôde ser executada por falta de `POSTGRES_PASSWORD` em `Backend/.env`; 80 casos que precisam da configuração falharam na preparação. Na execução completa, 119 passaram; entre os 3 resultados marcados como falha, um era expectativa do teste novo já corrigida, e dois são testes de configuração afetados pela mesma ausência.
+- **Próximo passo:** revisão por outra pessoa e execução da suíte completa com a configuração PostgreSQL local.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 
@@ -146,157 +283,6 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** `npm test` com 15 testes aprovados e `npm run build` com compilação aprovada. Os testes de componente simulam a API e cobrem os três papéis, as credenciais recusadas, a saída 204, a expiração durante a consulta da Semana e um 401 tardio depois de novo login.
 - **Bloqueio na branch original:** a API publicava apenas `/api/modelos`. O navegador de controle estava indisponível para conferir o layout em 360 px.
 - **Próximo passo:** conferir o login com as contas e o cookie da BE-02, agora publicada na `develop`, e testar o layout em 360 px.
-
-#### FE-07 · Feita, falta revisão · 12/12/2026, 14h43
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** pergunta com exemplos, aviso de envio a um serviço de IA, resposta com fontes e origem, e avaliação "Útil" ou "Não útil".
-- **Como foi feito:** [MS-14](mini-specs/MS-14-tela-do-assistente.md). A resposta aparece como texto puro. O limite de 500 caracteres fica na API, e o erro aparece junto ao campo.
-- **Evidência:** commit `f4ef15b`, 7 testes da tela. No navegador, "O que preciso fazer nesta semana?" recebeu resposta do Groq com três fontes, e a avaliação foi gravada. Com todas as telas juntas, os 57 testes da web e o build passaram.
-- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
-
-#### FE-06 · Feita, falta revisão · 12/12/2026, 14h43
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** lista de contas, criação, troca de papel, redefinição de senha, desativação com confirmação e reativação.
-- **Como foi feito:** [MS-13](mini-specs/MS-13-tela-de-acesso.md). A lista só muda com a resposta da API, e a regra da última Administração fica na API.
-- **Evidência:** commits `7085c15` e `6f38f18`, 13 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
-- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
-
-#### FE-05 · Feita, falta revisão · 12/12/2026, 14h43
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** total geral, avanço dos objetivos, metas com lacunas, registros com filtro por tipo e formulário de ata e atendimento.
-- **Como foi feito:** [MS-12](mini-specs/MS-12-tela-do-painel.md). Ordem, lacunas e avanço vêm da API. A tela mostra formulário e registros conforme as permissões.
-- **Evidência:** commit `0696547`, 13 testes da tela. No navegador, um atendimento de 12 levou o total de 18 para 30. Com todas as telas juntas, os 57 testes da web e o build passaram.
-- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
-
-#### FE-04 · Feita, falta revisão · 12/12/2026, 14h43
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** gerar o plano por modelo e data do evento, grupos da semana, troca de semana, avanço por objetivo, plano completo, concluir, reabrir e informar nova data.
-- **Como foi feito:** [MS-11](mini-specs/MS-11-tela-da-semana.md). Na falha, a tarefa volta à situação anterior, com "Tentar de novo" (CA4.3).
-- **Evidência:** commit `5595772`, 12 testes da tela. No navegador, a feira de 19/12/2026 gerou 6 tarefas, e concluir uma mostrou 1 de 6. Com todas as telas juntas, os 57 testes da web e o build passaram.
-- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
-
-#### FE-03 · Feita, falta revisão · 12/12/2026, 14h43
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** missão, visão, objetivos e metas, com as lacunas em palavras, para completar metas e incluir objetivos e metas.
-- **Como foi feito:** segue a [MS-10](mini-specs/MS-10-entrevista-e-metas.md). Prazo e lacunas são decididos pela API. "Sugerir redação" não aparece, porque a rota da IA-05 não existe.
-- **Evidência:** commit `b0357fc`, 11 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
-- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
-
-#### FE-07 · Feita, falta revisão · 12/12/2026, 14h45
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** a tela do assistente, com exemplos de perguntas, aviso sobre o envio à IA, resposta com fontes e origem, avaliação "Útil" ou "Não útil" e tratamento de erros.
-- **Como foi feito:** `Frontend/src/telas/Assistente.tsx` usa os componentes e o cliente da API que já existiam, sem dependência nova. A resposta aparece como texto puro, nunca como HTML. O limite de 500 caracteres é conferido só pela API, e o erro aparece junto ao campo, sem cortar o texto.
-- **Evidência:** commits `f4ef15b` e `c53c8d9`. Os 14 testes da web passaram, com API simulada, inclusive as três origens e a resposta "Não encontrei", e a compilação terminou sem erro. No navegador, às 14h42, com a API real e um banco temporário com o cenário fictício, funcionaram as três perguntas de exemplo, a avaliação "Não útil", gravada no banco, os erros no campo, a queda da API com "Tentar de novo" e a largura de 360 px.
-- **Pendência:** no navegador, todas as respostas vieram da regra do sistema, porque não havia chaves de IA. A espera longa só foi vista no teste automático. Não houve teste com leitor de tela nem entrada pela tela de login (FE-01), que ainda não existia nesta branch.
-- **Próximo passo:** revisão por outra pessoa e conferência na tela de uma resposta do Groq.
-
-#### BE-06 · Feita, falta revisão · 12/12/2026, 14h36
-
-- **Responsável:** Backend, que fez a tarefa (PR 5). A revisão e as correções são de IA e Dados, a pedido da coordenação.
-- **O que foi feito:** a junção do PR 5 tirou de `principal.py` a importação do assistente, e a API deixou de iniciar na `develop`. A importação voltou, junto com as rotas da BE-04 e da BE-05.
-- **Como foi feito:** também foram alinhados à especificação o código `nao_encontrado` para conta inexistente, a retirada de espaços do nome de usuário e as mensagens de senha e de nome inválidos.
-- **Evidência:** os testes da BE-06 ganharam oito casos de recusa e um fluxo completo na aplicação com PostgreSQL: criar, entrar, trocar papel, desativar e proteger a última Administração. Com BE-03 a BE-06 juntas, os 391 testes da API passaram.
-- **Próximo passo:** revisão do Backend. A tela de acesso (FE-06) já usa as rotas.
-
-#### BE-04 · Feita, falta revisão · 12/12/2026, 14h36
-
-- **Responsável:** IA e Dados, por cessão do Backend
-- **O que foi feito:** `POST /objetivos/{id}/plano-de-acao`, `GET /semana` e `PATCH /tarefas/{id}`, com as regras RN9 a RN17. Atende CA3.1 a CA3.3, CA4.1, CA4.2, CA4.4 e, na parte dos dados, CA3.4.
-- **Como foi feito:** [MS-8](mini-specs/MS-8-plano-de-acao-e-semana.md) antes do código. Prazos e grupos são funções puras, com hoje como parâmetro. A geração reserva o objetivo, para que dois pedidos juntos não criem dois planos.
-- **Evidência:** commits `183f608` e `1f4fd83`; 37 testes novos, entre eles um que reproduz a tabela inteira do exemplo de referência.
-- **Próximo passo:** revisão por outra pessoa. A CA4.3 é da tela Semana (FE-04).
-
-#### BE-05 · Feita, falta revisão · 12/12/2026, 14h36
-
-- **Responsável:** IA e Dados, por cessão do Backend
-- **O que foi feito:** `POST /registros`, para atas e relatórios de atendimento, e `GET /painel`, com objetivos, metas, registros e total geral. O papel Consulta recebe metas e total, sem o conteúdo dos registros.
-- **Como foi feito:** [MS-9](mini-specs/MS-9-registros-e-painel.md) antes do código. As validações conferem o valor como chegou: `12.0`, `"12"` e `true` são recusados com `total_invalido`. O conteúdo é descartado na API, antes de montar a resposta.
-- **Evidência:** commits `ce14d4d` e `25a15e7`; 51 testes novos: total 30 com 18 e 12, cada papel, totais inválidos e data futura.
-- **Próximo passo:** revisão por outra pessoa. O filtro por tipo e o aviso da RN21 são da tela Painel (FE-05).
-
-#### BE-03 · Feita, falta revisão · 12/12/2026, 14h36
-
-- **Responsável:** Backend, que fez a tarefa (PR 4). As correções são de IA e Dados, a pedido da coordenação.
-- **O que foi feito:** dez diferenças em relação à especificação foram corrigidas, como códigos de erro, "Ainda não sei" em pergunta já respondida e inclusão de metas antes do fim da entrevista.
-- **Como foi feito:** [MS-10](mini-specs/MS-10-entrevista-e-metas.md), com cada diferença e a decisão. O que já estava certo não mudou.
-- **Evidência:** commits `9850bf6` e `8f2d732`; 58 testes do plano passaram com PostgreSQL e login, cobrindo CA1.1 a CA1.4, CA2.1 a CA2.4 e os três papéis.
-- **Atenção:** antes do fim da entrevista, incluir objetivo ou meta pela matriz devolve 409 `pergunta_fora_de_ordem`.
-- **Próximo passo:** revisão do Backend.
-
-#### IA-02 · Feita, falta revisão · 12/12/2026, 14h36
-
-- **Responsável:** IA e Dados
-- **O que foi feito:** o assistente passou a usar a semana da BE-04 e as lacunas da BE-03, sem cálculo próprio.
-- **Evidência:** commit `ba48725`; os testes do contexto passaram em memória e no PostgreSQL.
-- **Próximo passo:** revisão por outra pessoa.
-
-#### BE-06 · Feita, falta revisão · 12/12/2026, 14h27
-
-- **Responsável:** Backend
-- **O que foi feito:** rotas para listar, criar e atualizar contas e consultar auditoria, protegidas para Administração. Trocas de papel, redefinição de senha, desativação/reativação, bloqueio da última Administração e encerramento das sessões necessárias estão implementados.
-- **Como foi feito:** casos de uso gravam as alterações e eventos de auditoria na mesma transação. As respostas passam por modelos sem hash; senha e conta continuam usando os módulos já existentes. Testes de rota usam o repositório em memória.
-- **Evidência:** `Backend/tests/test_contas.py`: 6 testes passaram. `python -m compileall -q` nos módulos alterados passou.
-- **Bloqueio:** a suíte completa não pôde ser executada por falta de `POSTGRES_PASSWORD` em `Backend/.env`; 80 casos que precisam da configuração falharam na preparação. Na execução completa, 119 passaram; entre os 3 resultados marcados como falha, um era expectativa do teste novo já corrigida, e dois são testes de configuração afetados pela mesma ausência.
-- **Próximo passo:** revisão por outra pessoa e execução da suíte completa com a configuração PostgreSQL local.
-
-#### FE-04 · Feita, falta revisão · 12/12/2026, 14h45
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** a tela Semana: gerar o plano por modelo e data do evento; grupos "Para reprogramar", "Atrasadas" e "Nesta semana"; troca de semana; avanço por objetivo; plano completo por semana; concluir, reabrir e informar nova data. Consulta vê tudo, sem os controles de alterar.
-- **Como foi feito:** a tela lê `/sessao`, `/plano` e `/semana` juntos e os recarrega depois de cada mudança. A nova situação aparece durante o envio e volta à anterior na falha, com "Tentar de novo" (CA4.3). As contas com datas usam UTC, para o fuso não mudar o dia. Sem dependências novas.
-- **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida.
-- **Atenção:** a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. Sem sessão, a tela mostra "Entre para continuar.".
-- **Próximo passo:** revisão por outra pessoa e repetir o percurso a partir da tela de login (FE-01).
-
-#### FE-05 · Feita, falta revisão · 12/12/2026, 14h47
-
-- **Responsável:** IA e Dados, em apoio ao Frontend
-- **O que foi feito:** tela Painel com total geral de atendimentos, avanço dos objetivos, metas com situação, lacunas, prazo, medida e resultado, registros com filtro por tipo e formulário de ata e atendimento.
-- **Como foi feito:** a tela lê `GET /sessao` e `GET /painel` e mostra formulário e registros conforme as permissões. A ordem, as lacunas e o avanço vêm da API. O total só aceita algarismos e vai como número; os outros erros vêm da API e aparecem no campo indicado. Depois de salvar, o painel é lido de novo. As datas são formatadas sem `Date`, para não mudar o dia pelo fuso.
-- **Evidência:** commits `0696547`, `fc442b0` e `069e456`; `npm test` com 18 testes aprovados, 14 deles do painel; `npm run build` sem erro; conferência no navegador com a API real e banco descartável, em 360 px, com as contas Gestão e Consulta. Menu, ata, atendimento e filtro também foram usados só pelo teclado, com o foco visível.
-- **Pendência:** a API desligada foi testada só com `fetch` falso.
-- **Próximo passo:** revisão de outra pessoa.
-
-#### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
-
-- **Responsável:** IA e Dados
-- **O que foi feito:** as três rotas do assistente: perguntar, avaliar a resposta e ver as métricas. Todas exigem login, e cada uma confere a própria permissão.
-- **Como foi feito:** `rotas/assistente.py` chama o caso de uso que já existia. O assistente passou a listar todas as tarefas da semana, e a validação confere "concluída" na tarefa de que cada linha fala. Antes, uma resposta certa com tarefas concluídas e pendentes era recusada.
-- **Evidência:** 241 testes da API, 227 de `IA/` e 4 da web passaram. Com o servidor, o PostgreSQL e o Groq reais, as 20 perguntas fictícias da IA-06 foram respondidas sem mudar o plano. A conta de Consulta não recebeu nada das atas.
-- **Pendência:** o Gemini continua recusando a chave (erro 403), e a regra responde no lugar dele. A relevância das respostas ainda precisa dos dois avaliadores da IA-06.
-- **Próximo passo:** revisão por outra pessoa. A tela do assistente (FE-07) já pode usar a rota.
-
-#### IA-02 · Parcial · 12/12/2026, 14h26
-
-- **Responsável:** IA e Dados
-- **O que foi feito:** contexto do assistente por assunto e por permissão, com até 8 itens e 4.000 caracteres.
-- **Como foi feito:** `aplicacao/contexto.py` usa as lacunas da BE-03. A pedido da coordenação, começou antes da BE-04 e da BE-05, e por isso calcula a semana pelas regras da especificação.
-- **Evidência:** testes em memória e no PostgreSQL, entre eles um que falha se a conta de Consulta tentar ler registros.
-- **Próximo passo:** trocar o cálculo da semana pelo da BE-04 e conferir que o assistente e as telas mostram o mesmo (critério MS3.6).
-
-#### BE-03 · Feita, falta revisão · 12/12/2026, 14h14
-
-- **Responsável:** Backend
-- **O que foi feito:** regras e rotas da entrevista, leitura do plano, inclusão de objetivos e criação/atualização de metas, com situação e lacunas calculadas.
-- **Como foi feito:** casos de uso usam a porta `RepositorioDoPlano`; data atual vem de `Relogio`; a serialização entrega a matriz no contrato publicado. O repositório em memória testa os casos sem depender do PostgreSQL.
-- **Evidência:** `python -m pytest tests/test_plano.py` passou com 10 testes; `python -m compileall` dos módulos alterados passou.
-- **Pendência:** falta revisão por outra pessoa. A suíte geral e a integração com PostgreSQL não foram executadas nesta sessão.
-- **Próximo passo:** revisão do Backend e conferir fluxo integrado quando FE-02 e FE-03 forem ligados.
-
-#### BE-02 · Feita, falta revisão · 12/12/2026, 14h12
-
-- **Responsável:** Backend, que fez o login e o levou à `develop` pelo PR 3 (`6a51246`). IA e Dados corrigiu as pendências da conferência das 14h06, com autorização da coordenação.
-- **O que foi feito:** as cinco pendências foram resolvidas. O hash da sessão fica em `request.state.sessao`, para a IA-04. Os tipos da web já incluem a sessão.
-- **Como foi feito:** a conferência de `Origin` virou uma função única, usada também ao entrar e ao sair. O Vite trocava o endereço repassado à API, o que faria toda gravação ser recusada no modo de desenvolvimento; `vite.config.ts` foi ajustado.
-- **Evidência:** commit `6d23115`. Passaram 186 testes da API, com PostgreSQL, e 4 da web. Um deles percorre todas as rotas do OpenAPI e espera 401. Em um esquema temporário, entrar, consultar e sair funcionaram pela API e pelo Vite.
-- **Atenção:** a tela Semana recebe 401 até a tela de login existir (FE-01). Em `Frontend/src/api/cliente.ts`, `pedir` ainda não aceita `DELETE` nem resposta sem corpo, e sair usa os dois.
-- **Próximo passo:** o Backend revisa as correções. A FE-01 e a parte da IA-04 que dependia do login podem começar.
 
 #### Conferência geral · 12/12/2026, 14h06
 
@@ -541,6 +527,7 @@ Até haver resposta, vale a especificação.
 Copie, preencha e coloque no início de [Registros](#registros). Depois, ajuste a linha da tarefa em [Situação por tarefa](#situação-por-tarefa).
 
 ```markdown
+
 #### ID-00 · Status · DD/MM/AAAA, HHhMM
 
 - **Responsável:** função de quem executou

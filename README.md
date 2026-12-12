@@ -26,7 +26,7 @@ As outras duas, a fiscalização de editais e o investimento social privado, con
 
 O arquivo também descreve funções que **não fazem parte deste protótipo**, como controle financeiro, notas fiscais, dossiê de prestação de contas e painel para financiadores. O que entra está na [especificação](docs/spec.md#escopo).
 
-## Fluxo previsto
+## Como funciona
 
 1. Entrar com uma conta, cujo papel define as telas.
 2. Responder a sete perguntas simples, uma por vez.
@@ -87,7 +87,7 @@ cd ../Backend
 uv run uvicorn --factory planejamento.principal:criar_app
 ```
 
-Abra <http://127.0.0.1:8000>. O sistema inicia vazio.
+Abra <http://127.0.0.1:8000>. O sistema inicia vazio e sem contas. Para entrar, carregue o cenário fictício.
 
 Para carregar o cenário fictício e as contas de demonstração, preencha `SENHA_DEMO` em `Backend/.env` com uma senha criada por você, de 10 a 128 caracteres, com letras e números. O projeto não tem senha padrão: sem ela, a carga é recusada e nada é apagado.
 

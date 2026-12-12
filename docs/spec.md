@@ -1,6 +1,6 @@
 # Especificação e requisitos
 
-> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). Nenhuma das histórias H1 a H13 funciona de ponta a ponta ainda. Existem a base da API e da web, o banco, os repositórios, a carga do cenário com as contas de demonstração e, em `IA/`, os provedores, a validação e a resposta por regra do assistente e a sugestão de redação, ainda sem rota nem tela. O detalhe de cada parte do assistente e dos dados está nas [mini-specs](mini-specs/).
+> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). Em 12/12/2026, login, papéis, entrevista, matriz, semana, painel, assistente e contas de acesso funcionam da tela ao banco. A sugestão de redação (H7) tem só a parte interna, sem rota nem tela. A auditoria e as métricas da IA têm rota, mas não tela. O identificador de requisição da CA13.4 não foi implementado. O detalhe de cada parte do assistente e dos dados está nas [mini-specs](mini-specs/).
 
 **Fontes.** `[E 7.1]`: item do edital nº 01/2026. `[D1.2]`: requisito 2 do Desafio 1. `[ONG 2]`: slide 2 da apresentação da organização. O que não tem fonte é proposta da equipe.
 
@@ -249,7 +249,7 @@ Como pessoa pouco habituada à tecnologia, quero usar sem treinamento.
 
 ### H7. Sugestão de redação com IA (RF7, opcional)
 
-Em 12/12/2026, a equipe decidiu manter esta história no MVP. A parte de `IA/` e o registro de uso estão prontos, conforme a [MS-7](mini-specs/MS-7-sugestao-de-redacao.md). A rota e a tela dependem do login, das metas e da matriz.
+Em 12/12/2026, a equipe decidiu manter esta história no MVP. A parte de `IA/` e o registro de uso estão prontos, conforme a [MS-7](mini-specs/MS-7-sugestao-de-redacao.md). A rota e a tela ainda não existem.
 
 Como gestão, quero uma sugestão de texto para deixar a meta mais clara.
 
@@ -574,7 +574,7 @@ compose.yaml                    PostgreSQL local
 - **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), guardada como `scrypt$16384$8$5$<sal>$<hash>`, e o cálculo também é feito para usuário inexistente.
 - `IA/` não importa `Backend/`: recebe o contexto já filtrado pela permissão e devolve a resposta. Quem liga as duas partes é a API.
 - A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0` no Groq e `1` no Gemini, em que `0` ativaria o padrão de cinco). A porta e os adaptadores ficam em `IA/`. A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. A sugestão de redação usa a mesma porta e o mesmo fluxo, com outras instruções, e o aceite usa `PUT /metas/{id}`.
-- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A configuração da API já as lê; falta a rota que usa os provedores. Os adaptadores foram testados com servidores falsos; o teste com os provedores reais está pendente.
+- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). As rotas do assistente já usam os provedores. O Groq foi testado com respostas reais; o Gemini recusou a chave usada (erro 403), e a regra respondeu no lugar dele.
 - Cada requisição gera uma linha de registro com identificador, método, rota, status, duração e papel. Corpo, cookie, chave e texto nunca são registrados.
 - Sem roteador, biblioteca visual ou gerenciador de estado na web: são poucas telas.
 - Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`, com `groq`, `httpx`, `httpx2`, `langsmith` e `pydantic` declarados em `IA/`; `psycopg[binary]` e `python-dotenv`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
