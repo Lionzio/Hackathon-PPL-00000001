@@ -194,18 +194,21 @@ def _afirma_uma_acao(texto: str, contexto: str, citados: list[ItemDeContexto]) -
     def no_contexto(palavra: str) -> bool:
         return re.search(rf"\b{palavra}\b", contexto) is not None
 
-    def em_todas_as_fontes(radical: str) -> bool:
-        padrao = rf"\b{normalizar(radical)}[ao]s?\b"
-        return bool(citados) and all(
-            re.search(padrao, normalizar(f"{item.titulo}\n{item.texto}"))
-            for item in citados
+    def nas_fontes_da_linha(achado: re.Match) -> bool:
+        """Confere as fontes com o título na mesma linha ou, sem nenhuma, todas."""
+        inicio = texto.rfind("\n", 0, achado.start()) + 1
+        linha = normalizar(texto[inicio:].split("\n", 1)[0])
+        fontes = [item for item in citados if normalizar(item.titulo) in linha] or citados
+        padrao = rf"\b{normalizar(achado[1])}[ao]s?\b"
+        return bool(fontes) and all(
+            re.search(padrao, normalizar(f"{item.titulo}\n{item.texto}")) for item in fontes
         )
 
     # Em primeira pessoa, só vale repetir uma palavra que já está no contexto.
     if any(not no_contexto(a[1]) for a in sem_negacao(_PRIMEIRA_PESSOA)):
         return True
-    # "Concluída" e semelhantes precisam estar em todas as fontes citadas.
-    if any(not em_todas_as_fontes(a[1]) for a in sem_negacao(_PARTICIPIO)):
+    # "Concluída" e semelhantes precisam estar nas fontes de que a linha fala.
+    if any(not nas_fontes_da_linha(a) for a in sem_negacao(_PARTICIPIO)):
         return True
     if any(sem_negacao(_PROMESSA)):
         return True

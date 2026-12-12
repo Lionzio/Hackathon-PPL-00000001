@@ -74,6 +74,10 @@ class RepositorioDeRegistros(Protocol):
         """Do mais recente ao mais antigo, na ordem da RN20."""
         ...
 
+    def somar_atendimentos(self) -> int:
+        """Total geral (RN20). Não traz atividade nem texto: todo papel pode ver (RN24)."""
+        ...
+
     def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
         """Registros com qualquer um dos termos, no texto da ata ou na atividade.
 

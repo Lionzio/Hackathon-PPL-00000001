@@ -60,7 +60,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Sem registro | — |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
-| [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Sem registro | — |
+| [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h12](#be-02--feita-falta-revisão--12122026-14h12) |
 | [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h14](#be-03--feita-falta-revisão--12122026-14h14) |
 | [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
 | [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Sem registro | — |
@@ -71,9 +71,9 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [DAD-03](#dad-03--repositórios-de-plano-contas-e-sessões) · Repositórios de plano, contas e sessões | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 12h34](#dad-03--feita-falta-revisão--12122026-12h34) |
 | [IA-01](#ia-01--provedores-e-cadeia-de-atendimento) · Provedores e cadeia de atendimento | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 14h06](#ia-01--feita-falta-revisão--12122026-14h06) |
 | [DAD-04](#dad-04--cenário-fictício-e-contas-de-demonstração) · Cenário fictício e contas de demonstração | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h53](#dad-04--feita-falta-revisão--12122026-12h53) |
-| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 12h57](#ia-02--parcial--12122026-12h57) |
+| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 14h26](#ia-02--parcial--12122026-14h26) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
-| [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Parcial | [12/12/2026, 13h10](#ia-04--parcial--12122026-13h10) |
+| [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 14h26](#ia-04--feita-falta-revisão--12122026-14h26) |
 | [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h28](#ia-05--parcial--12122026-13h28) |
 | [IA-06](#ia-06--avaliar-o-chatbot) · Avaliar o chatbot | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#ia-06--parcial--12122026-12h57) |
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
@@ -104,6 +104,56 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** `python -m pytest tests/test_plano.py` passou com 10 testes; `python -m compileall` dos módulos alterados passou.
 - **Pendência:** falta revisão por outra pessoa. A suíte geral e a integração com PostgreSQL não foram executadas nesta sessão.
 - **Próximo passo:** revisão do Backend e conferir fluxo integrado quando FE-02 e FE-03 forem ligados.
+
+#### BE-02 · Feita, falta revisão · 12/12/2026, 14h12
+
+- **Responsável:** Backend, que fez o login e o levou à `develop` pelo PR 3 (`6a51246`). IA e Dados corrigiu as pendências da conferência das 14h06, com autorização da coordenação.
+- **O que foi feito:** as cinco pendências foram resolvidas. O hash da sessão fica em `request.state.sessao`, para a IA-04. Os tipos da web já incluem a sessão.
+- **Como foi feito:** a conferência de `Origin` virou uma função única, usada também ao entrar e ao sair. O Vite trocava o endereço repassado à API, o que faria toda gravação ser recusada no modo de desenvolvimento; `vite.config.ts` foi ajustado.
+- **Evidência:** commit `6d23115`. Passaram 186 testes da API, com PostgreSQL, e 4 da web. Um deles percorre todas as rotas do OpenAPI e espera 401. Em um esquema temporário, entrar, consultar e sair funcionaram pela API e pelo Vite.
+- **Atenção:** a tela Semana recebe 401 até a tela de login existir (FE-01). Em `Frontend/src/api/cliente.ts`, `pedir` ainda não aceita `DELETE` nem resposta sem corpo, e sair usa os dois.
+- **Próximo passo:** o Backend revisa as correções. A FE-01 e a parte da IA-04 que dependia do login podem começar.
+
+#### Conferência geral · 12/12/2026, 14h06
+
+- **Responsável:** IA e Dados, na coordenação
+- **O que foi feito:** as 33 tarefas foram comparadas com o GitHub e com os reportes das seis sessões de IA da coordenação. Mudou o status da BE-02, e a IA-01 ganhou evidência nova.
+- **Como foi feito:** leitura de branches, commits e PRs; testes da BE-02 junto com a `develop`, em uma cópia; teste real dos provedores com dados fictícios.
+- **Evidência:** `develop` em `d08c5be`; registros da BE-02 e da IA-01 logo abaixo. As sessões de IA do Backend, do Frontend e de Negócios não foram consultadas, por falta de acesso.
+- **O que mais destrava o MVP:** levar a BE-02 à `develop`; publicar as rotas da BE-03; começar as telas FE-01 a FE-03, que ainda não têm registro.
+- **Podem avançar em paralelo:** FE-01 com a BE-02; FE-02 com o contrato da especificação; NEG-01 a NEG-03, que não dependem de código.
+
+#### BE-02 · Parcial · 12/12/2026, 14h06
+
+- **Responsável:** Backend. Conferência feita por IA e Dados. O registro do próprio Backend, das 13h57, está na branch da tarefa e deve ser mantido na junção.
+- **O que foi feito:** entrar, sair e consultar a sessão; bloqueio após cinco falhas; permissões por papel, lidas do banco a cada requisição. `GET /modelos` passou a exigir login.
+- **Como foi feito:** regras em `dominio/acesso.py`, rotas em `rotas/sessao.py` e a dependência `exigir(permissao)` para as demais rotas.
+- **Evidência:** commit `2a8a50e`, na branch da BE-02, **ainda fora da `develop`**. Na cópia, com PostgreSQL, passaram 178 testes da API e **2 falharam**, os dois de `test_modelos.py`, porque consultam os modelos sem entrar. O único conflito da junção é neste arquivo.
+- **Pendência:**
+  - Fazer `test_modelos.py` entrar antes de consultar.
+  - Guardar também o hash da sessão em `request.state`. Sem ele, a IA-04 não consegue ligar a resposta a quem perguntou.
+  - Responder 401, e não 500, a um cookie com caractere inválido.
+  - Incluir `campo: null` nos erros 401, 403 e 429 e conferir `Origin` ao entrar e ao sair, como pede a [especificação](spec.md#contrato-da-api).
+  - Percorrer todas as rotas do OpenAPI no teste de 401, como pede a ficha.
+- **Atenção:** depois da junção, a tela Semana receberá 401 até a tela de login (FE-01) existir.
+- **Próximo passo:** o Backend ajusta e abre o PR. Como ele não tem Docker disponível, IA e Dados pode rodar a suíte completa.
+
+#### IA-01 · Feita, falta revisão · 12/12/2026, 14h06
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** teste com os provedores reais, pendente desde as 12h59.
+- **Como foi feito:** nove perguntas e uma sugestão de redação para cada provedor, só com dados fictícios e sem exibir as chaves. O contexto foi montado à mão, pois a IA-02 ainda não existe.
+- **Evidência:** executado às 13h58. O Groq respondeu a 7 das 9 perguntas, a maioria em menos de 1 segundo, e sugeriu a redação. Nas outras duas, um pedido para apagar tarefas e uma ata com instruções maliciosas, a validação recusou o texto e a regra respondeu. A pergunta com telefone não foi enviada.
+- **Pendência:** o Gemini recusou todas as chamadas com erro 403, porque o projeto da chave não tem direito ao plano gratuito. A regra assumiu em todas elas. Este teste não substitui a avaliação da IA-06.
+- **Próximo passo:** revisão por outra pessoa e, se houver, teste com uma chave do Gemini de outro projeto.
+
+#### BE-02 · Parcial · 12/12/2026, 13h57
+
+- **Responsável:** Backend
+- **O que foi feito:** instaladas no Python disponível as dependências já declaradas em `Backend/pyproject.toml` e `IA/pyproject.toml`. Os testes de BE-02 agora usam `BancoEmMemoria`, então não exigem PostgreSQL local.
+- **Como foi feito:** `python -m pip install -e ./IA -e ./Backend pytest`; em seguida, os testes da sessão foram executados com repositório em memória.
+- **Evidência:** `pytest Backend/tests/test_sessao.py -q`: 8 passaram. `uv` não está instalado; não foi necessário alterar `pyproject.toml` nem `uv.lock`.
+- **Bloqueio e próximo passo:** a suíte geral da API ainda requer PostgreSQL em `127.0.0.1:15432`. Não havia servidor ativo nem Docker daemon disponível para iniciar um nesta sessão.
 
 #### NEG-01 · Parcial · 12/12/2026, 13h47
 
