@@ -30,7 +30,7 @@ async function lerErro(resposta: Response): Promise<Erro> {
 /** Única porta de saída da web. As telas não chamam `fetch` diretamente. */
 export async function pedir<T>(
   caminho: string,
-  opcoes: { metodo?: "GET" | "POST" | "PUT" | "PATCH"; corpo?: unknown; sinal?: AbortSignal } = {},
+  opcoes: { metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; corpo?: unknown; sinal?: AbortSignal } = {},
 ): Promise<T> {
   const { metodo = "GET", corpo, sinal } = opcoes;
   let resposta: Response;
@@ -46,5 +46,7 @@ export async function pedir<T>(
     throw new ErroDaApi(SEM_RESPOSTA);
   }
   if (!resposta.ok) throw new ErroDaApi(await lerErro(resposta));
+  // Sair e avaliar respondem 204, sem corpo.
+  if (resposta.status === 204) return undefined as T;
   return resposta.json() as Promise<T>;
 }
