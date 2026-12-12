@@ -1,6 +1,6 @@
 # Hackathon: Juntas Somos Mais Fortes
 
-> **Situação: em construção.** A base da API e da web funciona e mostra os modelos de plano de ação. Login, entrevista, matriz, semana e painel ainda não foram implementados. As partes internas do assistente de IA estão prontas, mas ainda sem rota nem tela.
+> **Situação: em construção.** A API publica os modelos de plano de ação. A tela de login e o menu por permissões estão implementados na web e aguardam a rota de sessão. Entrevista, matriz, gestão das tarefas da semana e painel ainda estão em construção. O assistente de IA tem módulos internos e aguarda rota e tela.
 
 ## Propósito
 
@@ -35,7 +35,7 @@ O arquivo também descreve funções que **não fazem parte deste protótipo**, 
 5. Ver o que fazer na semana e concluir ou reprogramar tarefas.
 6. Acompanhar metas, atas e atendimentos no painel e fazer perguntas ao assistente.
 
-Hoje, só a consulta aos modelos funciona, na tela Semana. A situação de cada parte está no [acompanhamento](docs/blueprint-mvp.md#situação-por-tarefa).
+A tela Semana consulta os modelos da API. Na versão com login, abrir essa tela depende da rota de sessão. A situação de cada parte está no [acompanhamento](docs/blueprint-mvp.md#situação-por-tarefa).
 
 ## Tecnologias
 

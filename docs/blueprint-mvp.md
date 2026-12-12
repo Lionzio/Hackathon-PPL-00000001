@@ -51,7 +51,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [NEG-04](#neg-04--aceite-de-produto-e-teste-com-pessoa-externa) · Aceite de produto e teste com pessoa externa | Negócios | S3 | Sem registro | — |
 | [NEG-05](#neg-05--enviar-a-entrega) · Enviar a entrega | Negócios | S4 | Sem registro | — |
 | [NEG-06](#neg-06--preparar-a-defesa-com-star) · Preparar a defesa com STAR | Negócios | S5 | Sem registro | — |
-| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Sem registro | — |
+| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
 | [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Sem registro | — |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Sem registro | — |
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Sem registro | — |
@@ -83,7 +83,16 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 ### Registros
 
-O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+O mais recente vem primeiro. A referência histórica a "testes da `develop`" aponta para o commit `0f9389a`. Às 13h10, passaram 168 testes da API e 186 de `IA/`. Os 4 testes da web passaram às 13h01 e cobrem a base anterior à FE-01.
+
+#### FE-01 · Parcial · 12/12/2026, 14h12
+
+- **Responsável:** Frontend.
+- **O que foi feito:** tela de login, recuperação e encerramento de sessão, menu baseado nas permissões retornadas pela API e retorno ao login quando uma chamada autenticada recebe 401.
+- **Como foi feito:** `Login.tsx` usa Campo e Botao. `useSessao.ts` segue o formato de `GET`, `POST` e `DELETE /api/sessao` da especificação. A API gerencia o cookie. A interface guarda os dados da sessão em memória e limpa o campo de senha após erro. Assistente e Acesso aparecem como telas em construção para os papéis autorizados.
+- **Evidência:** `npm test` com 15 testes aprovados e `npm run build` com compilação aprovada. Os testes de componente simulam a API e cobrem os três papéis, as credenciais recusadas, a saída 204, a expiração durante a consulta da Semana e um 401 tardio depois de novo login.
+- **Bloqueio:** a API desta branch publica apenas `/api/modelos`. O teste com cookie e contas da demonstração depende da entrega de `/api/sessao` pelo Backend. O navegador de controle estava indisponível para conferir o layout em 360 px.
+- **Próximo passo:** colher a revisão da interface, gerar os tipos pelo OpenAPI quando a rota for publicada e testar o fluxo com a API real.
 
 #### NEG-01 · Parcial · 12/12/2026, 13h47
 
