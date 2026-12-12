@@ -2,7 +2,7 @@
 
 from collections.abc import Iterator
 from dataclasses import replace
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
 
@@ -20,6 +20,9 @@ from planejamento.principal import criar_app
 class RelogioFixo:
     def hoje(self) -> date:
         return date(2026, 12, 12)
+
+    def agora(self) -> datetime:
+        return datetime(2026, 12, 12, 12, tzinfo=timezone(timedelta(hours=-3)))
 
 
 @pytest.fixture

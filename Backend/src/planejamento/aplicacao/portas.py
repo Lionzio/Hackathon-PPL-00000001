@@ -1,18 +1,134 @@
 """Portas: o que a aplicação precisa do mundo externo."""
 
-from datetime import date
+from collections.abc import Callable, Iterable
+from contextlib import AbstractContextManager
+from dataclasses import dataclass
+from datetime import date, datetime
 from typing import Protocol
 
+from planejamento.dominio.conta import Conta, EventoDeAuditoria, Sessao
 from planejamento.dominio.modelo import Modelo
+from planejamento.dominio.plano import Meta, Objetivo, Plano
+from planejamento.dominio.registro import Registro
+from planejamento.dominio.tarefa import Tarefa
 
 
 class Relogio(Protocol):
-    """Informa a data de hoje. Nos testes, a data é fixa."""
+    """Informa a data e a hora atuais. Nos testes, são fixas."""
 
     def hoje(self) -> date: ...
+
+    def agora(self) -> datetime:
+        """Data e hora com fuso."""
+        ...
 
 
 class CatalogoDeModelos(Protocol):
     """Fornece os modelos de plano de ação."""
 
     def listar(self) -> list[Modelo]: ...
+
+
+# Nos repositórios, `incluir` devolve o item com `id`, `obter` devolve `None`
+# quando ele não existe e `alterar` substitui o item inteiro. Alterar um item
+# que não existe é erro de programação e levanta `LookupError`.
+
+
+class RepositorioDoPlano(Protocol):
+    def ler(self) -> Plano:
+        """Plano completo, com objetivos, metas e tarefas na ordem de inclusão."""
+        ...
+
+    def salvar_textos(
+        self, missao: str | None, visao: str | None, perguntas_puladas: Iterable[str]
+    ) -> None:
+        """Salva o que pertence ao plano, sem mexer nos objetivos."""
+        ...
+
+    def incluir_objetivo(self, titulo: str) -> Objetivo: ...
+
+    def obter_objetivo(self, id: int) -> Objetivo | None:
+        """Reserva o objetivo até o fim da operação, para não gerar dois planos (RN12)."""
+        ...
+
+    def renomear_objetivo(self, id: int, titulo: str) -> None: ...
+
+    def incluir_meta(self, meta: Meta) -> Meta: ...
+
+    def obter_meta(self, id: int) -> Meta | None: ...
+
+    def alterar_meta(self, meta: Meta) -> None: ...
+
+    def incluir_tarefas(self, tarefas: Iterable[Tarefa]) -> list[Tarefa]: ...
+
+    def obter_tarefa(self, id: int) -> Tarefa | None: ...
+
+    def alterar_tarefa(self, tarefa: Tarefa) -> None: ...
+
+
+class RepositorioDeRegistros(Protocol):
+    def incluir(self, registro: Registro) -> Registro: ...
+
+    def listar(self) -> list[Registro]:
+        """Do mais recente ao mais antigo, na ordem da RN20."""
+        ...
+
+
+class RepositorioDeContas(Protocol):
+    def incluir(self, conta: Conta) -> Conta:
+        """Levanta `Conflito` com `usuario_existente` se o nome já estiver em uso."""
+        ...
+
+    def listar(self) -> list[Conta]: ...
+
+    def obter(self, id: int) -> Conta | None: ...
+
+    def obter_por_usuario(self, usuario: str) -> Conta | None:
+        """Reserva a conta até o fim da operação, para contar todas as falhas (RN27)."""
+        ...
+
+    def alterar(self, conta: Conta) -> None:
+        """Salva senha, papel, situação e tentativas. O nome de usuário não muda."""
+        ...
+
+    def contar_administracoes_ativas(self) -> int:
+        """Reserva essas contas até o fim da operação, para proteger a última (RN28)."""
+        ...
+
+
+class RepositorioDeSessoes(Protocol):
+    def incluir(self, sessao: Sessao) -> None: ...
+
+    def obter(self, token_hash: str) -> Sessao | None:
+        """Devolve também sessão vencida: quem chama compara com o relógio."""
+        ...
+
+    def excluir(self, token_hash: str) -> None: ...
+
+    def excluir_da_conta(self, conta_id: int) -> None: ...
+
+    def excluir_vencidas(self, agora: datetime) -> None: ...
+
+
+class RepositorioDeAuditoria(Protocol):
+    def incluir(self, evento: EventoDeAuditoria) -> None: ...
+
+    def listar(self, limite: int = 100) -> list[EventoDeAuditoria]:
+        """Do mais recente ao mais antigo."""
+        ...
+
+
+@dataclass(frozen=True)
+class Repositorios:
+    """Repositórios que participam da mesma transação."""
+
+    plano: RepositorioDoPlano
+    registros: RepositorioDeRegistros
+    contas: RepositorioDeContas
+    sessoes: RepositorioDeSessoes
+    auditoria: RepositorioDeAuditoria
+
+
+# Uso: `with abrir_repositorios() as repositorios: ...`, uma vez por caso de uso.
+# Tudo é salvo no fim do bloco; se houver erro, nada é salvo (RN22, RN29).
+AbrirRepositorios = Callable[[], AbstractContextManager[Repositorios]]

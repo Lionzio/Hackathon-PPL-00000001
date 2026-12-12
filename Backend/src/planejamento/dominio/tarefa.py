@@ -16,13 +16,15 @@ class Tarefa:
     """Etapa de um modelo aplicada a um objetivo.
 
     `id` é `None` até a tarefa ser salva. `prazo` é `None` quando a tarefa
-    precisa ser reprogramada (RN11).
+    precisa ser reprogramada (RN11). `concluida_em` só existe na tarefa
+    concluída (RN17).
     """
 
     objetivo_id: int
     titulo: str
     prazo: date | None
     situacao: Situacao = Situacao.A_FAZER
+    concluida_em: date | None = None
     id: int | None = None
 
 

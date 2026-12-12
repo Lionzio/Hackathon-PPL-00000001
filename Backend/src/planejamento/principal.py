@@ -1,5 +1,7 @@
 """Composição da aplicação: liga as rotas às implementações das portas."""
 
+from functools import partial
+
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
@@ -8,6 +10,7 @@ from planejamento.configuracao import Configuracao, ler_configuracao
 from planejamento.infra.banco import preparar
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.relogio import RelogioDoSistema
+from planejamento.infra.repositorios_postgres import abrir_repositorios
 from planejamento.rotas import modelos
 from planejamento.rotas.erros import Erro, registrar_erros
 
@@ -19,7 +22,7 @@ def criar_app(
     preparar(configuracao.banco)
 
     app = FastAPI(title="Planejamento da ONG", version="0.1.0")
-    app.state.banco = configuracao.banco
+    app.state.abrir_repositorios = partial(abrir_repositorios, configuracao.banco)
     app.state.relogio = relogio or RelogioDoSistema()
     app.state.catalogo = CatalogoJson(configuracao.modelos)
 
