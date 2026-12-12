@@ -74,7 +74,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 12h57](#ia-02--parcial--12122026-12h57) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
 | [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Parcial | [12/12/2026, 13h10](#ia-04--parcial--12122026-13h10) |
-| [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h18](#ia-05--parcial--12122026-13h18) |
+| [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h26](#ia-05--parcial--12122026-13h26) |
 | [IA-06](#ia-06--avaliar-o-chatbot) · Avaliar o chatbot | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#ia-06--parcial--12122026-12h57) |
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
 | [INT-02](#int-02--validar-o-clone-limpo-e-o-fluxo-completo) · Validar o clone limpo e o fluxo completo | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#int-02--parcial--12122026-12h57) |
@@ -84,6 +84,24 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 ### Registros
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### IA-05 · Parcial · 12/12/2026, 13h26
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** coluna `tipo` em `interacoes_ia`, que separa sugestão de pergunta. Métricas e avaliação consideram só as perguntas.
+- **Como foi feito:** coluna em `Database/esquema.sql`, com acréscimo automático em bancos antigos quando a API inicia, e ajuste nos repositórios em memória e no PostgreSQL.
+- **Evidência:** commit `aafa33f`, em branch local; 172 testes da API passaram às 13h26, entre eles o de um banco antigo que recebe a coluna sem perder dados.
+- **Bloqueio:** a rota e a tela esperam o login (BE-02), as metas (BE-03) e a matriz (FE-03).
+- **Próximo passo:** levar a branch à `develop` e criar a rota quando BE-02 e BE-03 chegarem.
+
+#### IA-05 · Parcial · 12/12/2026, 13h22
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** decisão da equipe sobre o registro das sugestões: elas ficam em `interacoes_ia`, separadas das perguntas por uma coluna `tipo`. A coluna ainda não foi criada.
+- **Como foi feito:** decisão escrita na [MS-7](mini-specs/MS-7-sugestao-de-redacao.md). `GET /ia/metricas` continua contando só perguntas, para não mudar os indicadores do assistente.
+- **Evidência:** commit `c961fd1`, em branch local, junto com `b65b2dc`; 222 testes de `IA/` passaram depois de trazer a `develop`, sem internet.
+- **Bloqueio:** a rota e a tela esperam o login (BE-02), as metas (BE-03) e a matriz (FE-03).
+- **Próximo passo:** levar a branch à `develop` e criar a coluna em `Database/esquema.sql` e nos repositórios, antes da rota.
 
 #### BE-01 · Parcial · 12/12/2026, 13h21
 

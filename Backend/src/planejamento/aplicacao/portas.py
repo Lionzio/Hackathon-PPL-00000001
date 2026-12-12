@@ -134,10 +134,12 @@ class RepositorioDeInteracoes(Protocol):
         ...
 
     def avaliar(self, id: int, sessao: str, util: bool) -> bool:
-        """Marca só se a interação for dessa sessão. Devolve se marcou."""
+        """Marca só se for uma pergunta dessa sessão. Devolve se marcou."""
         ...
 
-    def medir(self) -> Metricas: ...
+    def medir(self) -> Metricas:
+        """Conta só as perguntas, e não as sugestões de redação."""
+        ...
 
 
 @dataclass(frozen=True)

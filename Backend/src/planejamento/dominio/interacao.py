@@ -5,6 +5,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
+from enum import StrEnum
 
 from planejamento.dominio.conta import Papel
 
@@ -22,6 +23,12 @@ class Preco:
         return (tokens_entrada * self.entrada + tokens_saida * self.saida) / 1_000_000
 
 
+class TipoDeInteracao(StrEnum):
+    PERGUNTA = "pergunta"
+    SUGESTAO = "sugestao"
+    """Sugestão de redação de uma meta (H7)."""
+
+
 @dataclass(frozen=True)
 class Interacao:
     """`sessao` liga à pessoa só enquanto a sessão existe. `util` é `None` até a avaliação."""
@@ -37,11 +44,14 @@ class Interacao:
     custo_usd: Decimal = Decimal(0)
     fontes: tuple[str, ...] = ()
     util: bool | None = None
+    tipo: TipoDeInteracao = TipoDeInteracao.PERGUNTA
     id: int | None = None
 
 
 @dataclass(frozen=True)
 class Metricas:
+    """Conta só as perguntas. As sugestões mudariam os indicadores do assistente."""
+
     interacoes: int
     por_origem: dict[str, int]
     """Traz sempre as três origens, mesmo com zero."""
@@ -56,7 +66,7 @@ class Metricas:
 
 
 def medir(interacoes: Iterable[Interacao]) -> Metricas:
-    interacoes = list(interacoes)
+    interacoes = [i for i in interacoes if i.tipo is TipoDeInteracao.PERGUNTA]
     por_origem = Counter(i.origem for i in interacoes)
     latencias = sorted(i.latencia_ms for i in interacoes)
     return Metricas(

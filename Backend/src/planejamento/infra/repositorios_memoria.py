@@ -11,7 +11,7 @@ from planejamento.aplicacao.portas import Repositorios
 from planejamento.dominio.busca import radicais
 from planejamento.dominio.conta import Conta, EventoDeAuditoria, Papel, Sessao
 from planejamento.dominio.erros import Conflito
-from planejamento.dominio.interacao import Interacao, Metricas, medir
+from planejamento.dominio.interacao import Interacao, Metricas, TipoDeInteracao, medir
 from planejamento.dominio.plano import Meta, Objetivo, Plano
 from planejamento.dominio.registro import Registro
 from planejamento.dominio.tarefa import Tarefa
@@ -211,6 +211,8 @@ class InteracoesEmMemoria:
     def avaliar(self, id: int, sessao: str, util: bool) -> bool:
         interacao = self._dados.interacoes.get(id)
         if interacao is None or interacao.sessao != sessao:
+            return False
+        if interacao.tipo is not TipoDeInteracao.PERGUNTA:
             return False
         self._dados.interacoes[id] = replace(interacao, util=util)
         return True

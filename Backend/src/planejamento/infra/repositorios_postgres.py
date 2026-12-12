@@ -377,9 +377,9 @@ class InteracoesPostgres:
         # nulo; se ainda existe, ela fica reservada até o fim da gravação.
         linha = self._conexao.execute(
             "INSERT INTO interacoes_ia (sessao, quando, papel, origem, gatilhos, latencia_ms,"
-            " tokens_entrada, tokens_saida, custo_usd, fontes, util)"
+            " tokens_entrada, tokens_saida, custo_usd, fontes, util, tipo)"
             " VALUES ((SELECT token_hash FROM sessoes WHERE token_hash = %s FOR KEY SHARE),"
-            " %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id, sessao",
+            " %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id, sessao",
             (
                 interacao.sessao,
                 interacao.quando,
@@ -392,13 +392,15 @@ class InteracoesPostgres:
                 interacao.custo_usd,
                 list(interacao.fontes),
                 interacao.util,
+                interacao.tipo,
             ),
         ).fetchone()
         return replace(interacao, **linha)
 
     def avaliar(self, id: int, sessao: str, util: bool) -> bool:
         cursor = self._conexao.execute(
-            "UPDATE interacoes_ia SET util = %s WHERE id = %s AND sessao = %s",
+            "UPDATE interacoes_ia SET util = %s"
+            " WHERE id = %s AND sessao = %s AND tipo = 'pergunta'",
             (util, id, sessao),
         )
         return cursor.rowcount == 1
@@ -409,18 +411,21 @@ class InteracoesPostgres:
             " COUNT(*) FILTER (WHERE util) AS uteis,"
             " COALESCE(SUM(custo_usd), 0) AS custo_total_usd,"
             " percentile_disc(0.95) WITHIN GROUP (ORDER BY latencia_ms) AS latencia_p95_ms"
-            " FROM interacoes_ia"
+            " FROM interacoes_ia WHERE tipo = 'pergunta'"
         ).fetchone()
-        por_origem = self._contar("SELECT origem AS nome FROM interacoes_ia")
+        por_origem = self._contar("origem")
         return Metricas(
             **totais,
             por_origem={origem: por_origem.get(origem, 0) for origem in ORIGENS},
-            por_gatilho=self._contar("SELECT unnest(gatilhos) AS nome FROM interacoes_ia"),
+            por_gatilho=self._contar("unnest(gatilhos)"),
         )
 
-    def _contar(self, nomes: str) -> dict[str, int]:
+    def _contar(self, nome: str) -> dict[str, int]:
+        """`nome` é sempre um trecho fixo do código, nunca um valor recebido."""
         linhas = self._conexao.execute(
-            f"SELECT nome, COUNT(*) AS n FROM ({nomes}) AS nomes GROUP BY nome ORDER BY nome"
+            "SELECT nome, COUNT(*) AS n"
+            f" FROM (SELECT {nome} AS nome FROM interacoes_ia WHERE tipo = 'pergunta') AS nomes"
+            " GROUP BY nome ORDER BY nome"
         )
         return {linha["nome"]: linha["n"] for linha in linhas}
 

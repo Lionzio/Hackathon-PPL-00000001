@@ -5,9 +5,11 @@ from decimal import Decimal
 from functools import partial
 
 import pytest
+from psycopg import errors
 
 from planejamento.dominio.conta import Conta, Papel, Sessao
-from planejamento.dominio.interacao import Interacao, Metricas
+from planejamento.dominio.interacao import Interacao, Metricas, TipoDeInteracao
+from planejamento.infra.banco import abrir as conectar
 from planejamento.infra.banco import preparar
 from planejamento.infra.repositorios_memoria import BancoEmMemoria
 from planejamento.infra.repositorios_postgres import abrir_repositorios
@@ -118,3 +120,50 @@ def test_metricas_com_20_interacoes(abrir):
             custo_total_usd=12 * custo,
             latencia_p95_ms=190,
         )
+
+
+def test_sugestao_fica_fora_das_metricas_e_da_avaliacao(abrir):
+    with abrir() as r:
+        pergunta = r.interacoes.incluir(interacao(latencia_ms=10))
+        antes = r.interacoes.medir()
+        sugestao = r.interacoes.incluir(
+            interacao(
+                "gemini", ("G4",), 9_000, custo_usd=Decimal("0.5"), tipo=TipoDeInteracao.SUGESTAO
+            )
+        )
+
+    with abrir() as r:
+        assert r.interacoes.medir() == antes
+        assert not r.interacoes.avaliar(sugestao.id, "sessao-a", True)
+        assert r.interacoes.avaliar(pergunta.id, "sessao-a", True)
+
+
+def test_banco_guarda_o_tipo_e_recusa_outro(banco):
+    preparar(banco)
+    sugestao = interacao(sessao=None, tipo=TipoDeInteracao.SUGESTAO)
+    with abrir_repositorios(banco) as r:
+        r.interacoes.incluir(interacao(sessao=None))
+        r.interacoes.incluir(sugestao)
+
+    with conectar(banco) as conexao:
+        linhas = conexao.execute("SELECT tipo FROM interacoes_ia ORDER BY id").fetchall()
+    assert [linha["tipo"] for linha in linhas] == ["pergunta", "sugestao"]
+    with pytest.raises(errors.CheckViolation), conectar(banco) as conexao:
+        conexao.execute("UPDATE interacoes_ia SET tipo = 'outro'")
+
+
+def test_banco_antigo_recebe_a_coluna_sem_perder_dados(banco):
+    preparar(banco)
+    with abrir_repositorios(banco) as r:
+        r.interacoes.incluir(interacao(sessao=None))
+    with conectar(banco) as conexao:
+        conexao.execute("ALTER TABLE interacoes_ia DROP COLUMN tipo")
+
+    preparar(banco)
+    preparar(banco)
+
+    with conectar(banco) as conexao:
+        [linha] = conexao.execute("SELECT tipo, latencia_ms FROM interacoes_ia").fetchall()
+    assert linha == {"tipo": "pergunta", "latencia_ms": 100}
+    with pytest.raises(errors.CheckViolation), conectar(banco) as conexao:
+        conexao.execute("UPDATE interacoes_ia SET tipo = 'outro'")
