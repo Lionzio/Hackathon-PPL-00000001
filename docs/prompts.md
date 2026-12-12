@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
 
 ## Registro de prompts
@@ -759,6 +759,117 @@ Entregue os arquivos no repositório. Na resposta, indique o caminho do Markdown
 
 Depois da conversão, a IA perguntou se podia criar no repositório do GitHub uma versão sem os nomes da equipe. A equipe respondeu "Sim, pode criar".
 
+### P28: personas e impacto no MVP
+
+- **Data:** 12/12/2026, às 13h44
+- **Origem:** pedido da equipe à sessão de coordenação.
+
+````text
+PERSONA
+
+Assuma o papel de um líder técnico de produto com 10 anos de experiência em sincronização de repositórios Git, análise de personas e planejamento de MVPs com Spec-Driven Development (SDD). Escreva em português brasileiro para a equipe do Hackathon. Fundamente as mudanças em evidências do repositório e transforme a análise de produto em itens verificáveis para a próxima implementação.
+
+CONTEXTO
+
+Estamos trabalhando no MVP do Desafio 1 aplicado à organização “Juntas somos mais fortes”. O repositório de trabalho é “Hackathon PPL-00000001”, dentro do workspace do Hackathon. [integrante de negócios], responsável por Negócios, vai publicar um commit com as personas. Quero sincronizar minha cópia local, entender o impacto dessas personas no MVP e atualizar o `README.md` e o `docs/blueprint-mvp.md`.
+
+Siga o `AGENTS.md` do próprio repositório. O blueprint público em `docs/blueprint-mvp.md` é o registro de acompanhamento da equipe.
+
+TAREFA
+
+1. Sincronize o repositório local. Confirme a raiz Git, a branch de trabalho, o remoto de integração, o upstream e as alterações locais existentes. Busque as referências remotas e incorpore as mudanças da branch de integração pertinente quando a atualização puder preservar o trabalho local e o histórico. Se houver divergência ou sobreposição de alterações, identifique o bloqueio e use as referências remotas para avançar com a análise que for possível. No fim, informe a branch e o commit que ficaram na cópia local.
+
+2. Localize o commit das personas. Procure pelo conteúdo nas referências remotas pertinentes. Confirme o hash, a branch e os arquivos alterados antes de analisar. Se o commit estiver publicado em outra branch, leia o conteúdo a partir dessa referência e indique se ele já entrou na branch de integração. Se ainda não estiver disponível, prossiga com a sincronização e as atualizações documentais sustentadas pelas fontes atuais e deixe a análise das novas personas explicitamente pendente.
+
+3. Traduza as personas em implicações para o MVP. Para cada persona, identifique seu objetivo, suas necessidades e os obstáculos registrados. Relacione esses elementos às histórias, aos requisitos e aos fluxos existentes. Verifique, conforme aplicável, acesso por papel, linguagem, acessibilidade e critérios de aceite. Diferencie o que já está coberto, o que precisa de ajuste para o MVP e o que merece discussão para uma etapa posterior. Para cada ajuste necessário, indique a tarefa ou história afetada, a frente responsável e uma forma de verificar o resultado. Trate mudanças de escopo sem decisão registrada como propostas.
+
+4. Atualize o `README.md`. Incorpore o público atendido, os fluxos relevantes e as referências às personas quando o conteúdo estiver confirmado e acessível na branch documentada. Preserve os comandos e pré-requisitos já corretos. Atualize instruções de execução somente quando uma mudança no repositório as tiver tornado desatualizadas. Descreva como disponível apenas o que puder verificar.
+
+5. Atualize o `docs/blueprint-mvp.md`. Registre o trabalho conforme o `AGENTS.md`, com a função responsável, data e hora de Brasília, status e evidência. Ajuste a linha da tarefa correspondente quando houver uma tarefa existente aplicável. Preserve o planejamento a partir do “Resumo executivo” e os registros anteriores. Use “Mudanças desde o PDF” para alterações de planejamento confirmadas. Registre decisões ainda abertas como pendências, com o impacto e o próximo passo.
+
+6. Confira a entrega. Revise o diff dos dois documentos, verifique os links alterados e confira se as afirmações sobre as personas e sobre o estado do MVP correspondem às fontes. Indique quais próximos itens de implementação estão claros e quais ainda dependem de uma decisão ou integração.
+
+RESTRIÇÕES
+
+- Preserve alterações locais, histórico e branches em uso. Evite reset destrutivo, descarte de arquivos, reescrita de histórico, publicação remota e integração indiscriminada de branches.
+- Limite as edições desta etapa ao README e ao blueprint. A análise deve orientar a implementação posterior.
+- Evite inventar personas, requisitos, status ou evidências. Nos documentos públicos, identifique responsáveis pela função e mantenha dados pessoais e segredos fora dos registros.
+
+FORMATO DE SAÍDA
+
+Faça a sincronização e as edições no repositório. Entregue um resumo curto em quatro partes:
+
+1. Sincronização local — branch, commit e eventuais pendências.
+2. Personas e impacto no MVP — referência do commit e uma tabela compacta com persona, necessidade, cobertura atual, ação e critério de aceite.
+3. Documentos atualizados — links para o README e o blueprint, com o que mudou e o que foi conferido.
+4. Próximos passos — itens de implementação em ordem de dependência e decisões que ainda precisam ser tomadas.
+
+Se o commit das personas estiver indisponível, identifique a pendência e apresente as etapas que foi possível concluir.
+
+Feche as branchs que não estão sendo usadas ou já foram mergeadas.
+````
+
+### P29: andamento das quatro frentes
+
+- **Data:** 12/12/2026, às 14h03
+- **Origem:** pedido da equipe à sessão de coordenação.
+
+````text
+PERSONA
+
+Assuma o papel de um coordenador técnico de produto e projeto com 10 anos de experiência em acompanhamento de sprints, integração de frentes paralelas e revisão de entregas com Spec-Driven Development (SDD). Escreva em português brasileiro. Use evidências para consolidar o andamento e indique próximos passos que cada responsável possa executar.
+
+CONTEXTO
+
+Estamos executando o MVP do Desafio 1 do Hackathon, aplicado à organização “Juntas somos mais fortes”. A equipe está dividida em quatro frentes:
+
+- [integrante de IA e Dados] — IA e Dados.
+- [integrante de backend] — Backend.
+- [integrante de frontend] — Frontend.
+- [integrante de negócios] — Negócios, Produto e Projeto.
+
+Consulte a sessão “Coordenação Hackathon”, todas as sessões de execução acessíveis e o planejamento do projeto. Use “Estudos Hackathon” como fonte de consulta. No repositório “Hackathon PPL-00000001”, siga o `AGENTS.md` vigente e use `docs/blueprint-mvp.md` para registrar o acompanhamento.
+
+TAREFA
+
+1. Levante as tarefas dos quatro integrantes. Consulte o backlog, as sprints, as mini-specs, os reportes das sessões e os registros do blueprint. Use o planejamento para confirmar escopo e responsabilidade. Cruze os reportes com evidências disponíveis, como commits, branches, arquivos e resultados de testes. Consolide duplicatas pelo identificador da tarefa e indique quais sessões ou fontes ficaram fora da consulta por falta de acesso.
+
+2. Classifique o que falta e o que está parcial para cada integrante. Use os status oficiais do blueprint no registro e aplique os seguintes critérios para organizar a resposta:
+   - Faltam — tarefas que ainda exigem execução e para as quais não foi identificado um resultado parcial verificável. Se o início não puder ser confirmado, indique “sem registro” ou “status a confirmar”.
+   - Parciais — tarefas com artefato, implementação ou outro resultado verificável que ainda dependa de trabalho, integração, teste, revisão ou aceite. Diga qual etapa falta. Quando a implementação estiver pronta, use a indicação “feita, falta revisão” ou o status equivalente no blueprint.
+   - Indique bloqueios dentro da categoria correspondente e aponte a dependência. Use uma única linha por tarefa e exclua das listas de pendências as entregas cuja conclusão esteja confirmada.
+
+3. Priorize os próximos passos. Para cada tarefa aberta, informe identificador, sprint, status, o que já existe, o que falta, evidência e próximo passo. Destaque quais entregas desbloqueiam outras frentes e quais podem avançar em paralelo. Se duas fontes divergirem e a evidência não resolver a diferença, descreva o conflito e indique quem pode confirmá-lo. Preserve as responsabilidades definidas para cada frente.
+
+4. Atualize `docs/blueprint-mvp.md`. Em “Registros”, acrescente no início o que esta sessão efetivamente conferiu, com evidência, data e hora de Brasília e a função do responsável. Em “Situação por tarefa”, atualize o status e a data apenas quando houver evidência que sustente a mudança. Preserve registros anteriores e o planejamento a partir do “Resumo executivo”. Use “Mudanças desde o PDF” apenas para mudanças de planejamento confirmadas. Nos registros públicos, use as funções da equipe no lugar dos nomes.
+
+5. Redija uma mensagem para eu enviar ao grupo do Discord. Escreva na minha voz, em primeira pessoa do singular e em linguagem natural. Resuma o que avancei e o que ainda falta na minha frente. Explique as dependências que afetam o MVP e diga pelo nome o que preciso que [integrante de backend], [integrante de frontend] ou [integrante de negócios] façam ou confirmem, quando houver um pedido concreto. Termine com o que vou retomar ou acompanhar depois dessas contribuições. Entregue a mensagem pronta para copiar e colar.
+
+RESTRIÇÕES
+
+- Evite inventar status, atribuições, avanços, prazos ou resultados de testes. Uma mini-spec pronta comprova a especificação. Uma branch ou um commit, por si só, não comprova integração, teste ou aceite.
+- Preserve o histórico do blueprint e os registros dos demais integrantes. Limite as edições ao arquivo solicitado.
+- Mantenha senhas, chaves e dados pessoais fora dos registros públicos. Entregue a mensagem para que eu a envie ao Discord.
+- Na mensagem, use um tom colaborativo e concentre os pedidos no que destrava o MVP.
+
+FORMATO DE SAÍDA
+
+Entregue três seções em Markdown:
+
+1. Andamento por integrante. Use quatro subseções, uma para [integrante de IA e Dados], [integrante de backend], [integrante de frontend] e [integrante de negócios]. Em cada uma, separe “Faltam” e “Parciais”. Use tabelas compactas com ID, sprint, status, o que falta, evidência e próximo passo. Indique quando uma categoria estiver vazia. Abra com as dependências prioritárias.
+2. Blueprint atualizado. Inclua o link do arquivo, as mudanças de status registradas e as verificações que continuam pendentes.
+3. Mensagem para o Discord. Entregue um único texto de cerca de 120 a 220 palavras, com parágrafos curtos e pedidos concretos.
+````
+
+### P30: correções do login
+
+- **Data:** 12/12/2026, às 14h08
+- **Origem:** depois de conferir a BE-02 (P27), a IA perguntou se podia corrigir as pendências do login e juntá-lo à `develop`. A equipe respondeu:
+
+```text
+Sim, corrija e junte
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -908,3 +1019,17 @@ Depois da conversão, a IA perguntou se podia criar no repositório do GitHub um
 
 - **Resultado:** `docs/blueprint-mvp.md`, com o conteúdo do PDF e o acompanhamento por tarefa, e `AGENTS.md`, com a regra de atualizá-lo ao terminar cada tarefa. O PDF e a primeira conversão, que citam nomes, ficam fora deste repositório.
 - **Conferido:** os 192 identificadores do PDF aparecem o mesmo número de vezes no Markdown, e nenhum link interno está quebrado.
+
+### P28
+
+- **Resultado:** README com público e fluxo previsto, e blueprint com o impacto de cada persona, ajustes propostos e decisões abertas. Escopo e papéis não mudaram.
+
+### P29
+
+- **Resultado:** situação das 33 tarefas conferida no GitHub e registrada no blueprint.
+- **Conferido:** o Groq respondeu a perguntas fictícias em um teste real. O Gemini recusou a chave, e a regra do sistema respondeu no lugar.
+
+### P30
+
+- **Resultado:** login ajustado para o assistente, a web e o formato único de erro (`6d23115`).
+- **Testes:** 186 da API e 4 da web passaram. Entrar, consultar e sair funcionaram pela API e pelo Vite.
