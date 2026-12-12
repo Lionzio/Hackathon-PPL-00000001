@@ -10,7 +10,8 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12) |
+| Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação |
 
 ## Registro de prompts
 
@@ -160,6 +161,118 @@ Rentabilidade.
 E similares/correlatos que serão validados com [integrante de negócios].
 ```
 
+### P08: resultado alcançado da meta
+
+- **Data:** 12/12/2026, às 10h10
+- **Origem:** o estudo de negócio apontou que o sistema mostrava tarefas feitas, mas não se a meta foi alcançada. A IA perguntou se incluía o campo "resultado alcançado" na meta. A equipe respondeu:
+
+```text
+Sim, inclua na spec
+```
+
+### P09: IA obrigatória no MVP
+
+- **Data:** 12/12/2026
+- **Origem:** pedido feito pela equipe em outra sessão do Claude Code, que o repassou à sessão do repositório. A outra sessão perguntou se avisava esta para tornar a IA obrigatória na especificação.
+
+```text
+A solução tem que conter IA, inclua modelos de llms gratuitos
+```
+
+```text
+Sim, avise
+```
+
+Depois, na mesma sessão, a equipe definiu o tipo de modelo, e a correção também foi repassada:
+
+```text
+Usaremos uma chave de API gratuita, como Gemini e/ou Groq com esquema de fallback.
+```
+
+### P10: assistente com RAG e PostgreSQL
+
+- **Data:** 12/12/2026, por volta das 11h40
+- **Origem:** pedido feito pela equipe em outra sessão do Claude Code, que o repassou à sessão do repositório com uma proposta de desenho.
+
+```text
+Confira se a spec já usa Groq e Gemini. e inclua RAG, Langchain, Langgraph e Postgress para o chatbot com IA usar como banco de dados acessível.
+```
+
+### P11: blueprint do MVP
+
+- **Data:** 12/12/2026, recebido por volta das 12h
+- **Origem:** pedido da equipe. Os nomes dos integrantes foram trocados por marcas entre colchetes.
+
+````text
+PERSONA
+
+Assuma o papel de um líder de produto e arquitetura de software com 10 anos de experiência em planejar MVPs para equipes pequenas, organizar monorrepositórios, aplicar Spec-Driven Development (SDD) e projetar integrações com LLMs. Escreva em português brasileiro para uma equipe que usará o documento para executar e validar o MVP. Explicite as decisões e as evidências necessárias para verificá-las.
+
+CONTEXTO
+
+O projeto é o MVP do Desafio 1 aplicado à organização “Juntas somos mais fortes”, com foco em apoiar o planejamento e o acompanhamento de metas em ONGs e OSCs. Trabalhe com a stack já definida de Python, FastAPI, React, Vite, TypeScript, JavaScript, HTML e CSS.
+
+Use esta divisão de responsabilidades:
+- Negócios, produto e projeto — [integrante de negócios].
+- Frontend — [integrante de frontend].
+- Backend — [integrante de backend].
+- IA e Dados — [integrante de IA e Dados].
+
+O MVP deve incluir login, um painel de administração de acesso com RBAC e um chatbot de apoio que siga esta ordem de atendimento — Groq, depois Gemini e, por fim, uma resposta determinística.
+
+TAREFA
+
+1. Consolide as fontes do projeto. Leia o edital, o enunciado do Desafio 1, os documentos relevantes da pasta e as decisões das sessões às quais você tiver acesso. Localize a pasta de estudos. Use o edital como referência para exigências obrigatórias e a instrução atual como referência para o escopo e a equipe. Cite arquivos, seções ou páginas que fundamentem decisões relevantes. Registre conflitos, lacunas e premissas. Quando uma lacuna afetar apenas parte do plano, explicite a condição e avance com as demais partes.
+
+2. Renomeie o repositório local e remoto para “Hackathon PPL-00000001”. Antes de alterar, identifique a raiz do repositório, a pasta de destino e qual remoto corresponde ao projeto. Verifique se já existe um destino com o nome solicitado e preserve o histórico, as branches e as alterações de trabalho existentes. Use o nome literal na pasta local e no nome de exibição remoto, quando disponível. Se o provedor exigir um identificador sem espaços, use a variante válida mais próxima na URL e registre a diferença. Obtenha a URL canônica após a renomeação, atualize o remoto correspondente no Git local e verifique se ele aponta para o mesmo repositório. Se uma etapa estiver bloqueada por permissão, colisão ou limitação do provedor, prossiga com o blueprint e informe o estado exato da renomeação.
+
+3. Defina produto, escopo e design. Identifique as personas a partir das fontes, descreva as jornadas prioritárias e delimite o MVP. Especifique fluxos, telas, componentes, estados de carregamento, vazio e erro, além de responsividade e acessibilidade. Liste os requisitos funcionais e não funcionais com identificador, prioridade e condição verificável. Vincule cada exigência aplicável do edital ao requisito e à evidência que demonstrará seu atendimento.
+
+4. Especifique a arquitetura. Mostre a árvore do monorrepositório conforme o edital, as responsabilidades dos módulos, o fluxo entre frontend, API, armazenamento e chatbot e o mínimo necessário para rodar o sistema. Defina quais dados persistem, quem pode acessá-los e como os templates serão armazenados, selecionados, preenchidos e validados, caso façam parte do escopo. Aplique Clean Code, Clean Architecture, SOLID, DRY, KISS, atomização e componentização às fronteiras e decisões que a equipe precisa implementar. Para gestão de APIs, especifique contratos, validação, respostas de erro, compatibilidade e observabilidade na medida exigida pelo MVP.
+
+5. Especifique login, autorização e painel. Defina o fluxo de autenticação, a sessão, os papéis, as permissões no backend e as operações que o painel permitirá. Apresente uma matriz de papéis por recurso e ação. Inclua critérios de aceite e testes para acesso permitido, acesso negado e alterações de permissões. Se o produto atender mais de uma organização na mesma instância, especifique o isolamento dos dados.
+
+6. Especifique o chatbot e seus fallbacks. Defina onde ele participa da jornada, como o contexto será montado, quais dados podem ser enviados a cada provedor e como a resposta será validada. Descreva os gatilhos para passar de Groq a Gemini e de Gemini ao fluxo determinístico, incluindo timeout, indisponibilidade e falhas de validação pertinentes. Defina o conteúdo e os limites da resposta determinística, os pontos de supervisão humana e os registros necessários para medir qualidade, custo e falhas. Inclua testes para o fluxo normal, cada transição, a proteção de dados e o comportamento quando nenhuma resposta útil puder ser entregue.
+
+7. Construa o roadmap, as sprints e o backlog por foco. Use os prazos do edital e a capacidade conhecida da equipe. Quando faltarem datas ou disponibilidade, identifique as estimativas como propostas e preserve a ordem de dependência. Para cada sprint, indique objetivo, responsáveis, dependências, trabalho em paralelo, entregável integrado e critério de saída.
+
+   Cada história deve ter identificador, persona, objetivo, valor esperado, requisitos vinculados e critérios de aceite. Cada tarefa deve apontar para uma ou mais histórias. Requisitos de infraestrutura, integração, testes e observabilidade também precisam dessa ligação. Quando o vínculo for indireto, explicite qual história a tarefa viabiliza.
+
+   Para cada tarefa, inclua identificador, foco, responsável, sprint, prioridade, dependências, especificação SDD, resultado esperado e forma de verificação. Acrescente um proto-prompt curto e editável para IA, específico para a tarefa, com contexto de entrada, objetivo, restrições e formato da resposta esperada. Inclua uma recomendação prática de implementação ou validação. Use os mesmos identificadores no roadmap, no backlog e no plano de testes.
+
+8. Defina testes e Definition of Done. Relacione os critérios de aceite aos testes pertinentes, cobrindo o fluxo completo do MVP, integração, UX e acessibilidade, RBAC e fallbacks do chatbot. Especifique dados de teste, resultado esperado e evidência a registrar. Defina a Definition of Done comum à equipe, incluindo especificação atualizada, revisão, testes, integração e evidência de aceite, conforme o tipo de tarefa.
+
+9. Defina KPIs e resultados esperados. Inclua satisfação no uso da IA, aderência do planejamento ao acompanhamento das metas, relevância das recomendações, custo por interação e taxa de exposição indevida de dados. Selecione indicadores adicionais de privacidade, segurança, rastreabilidade, observabilidade, supervisão humana e equidade quando houver uma forma viável de medi-los. Para cada KPI, informe método de cálculo, fonte, frequência, responsável e linha de base ou meta, quando fundamentadas. Especifique o denominador da taxa de exposição e como incidentes e testes controlados serão registrados.
+
+   Para os resultados esperados, cubra melhoria da governança das ONGs e OSCs, execução de projetos e processos orientada a dados, aumento da produtividade administrativa e redução do tempo de elaboração do planejamento estratégico. Relacione cada resultado a um indicador, à situação de referência e ao método de comparação. Calcule ROI financeiro quando houver dados de custos e benefícios monetizáveis. Identifique separadamente o que é hipótese, projeção ou resultado observado.
+
+10. Prepare o material de gestão para [integrante de negócios]. Use a matriz SWOT para transformar forças, fraquezas, oportunidades e ameaças em decisões de prioridade, ações de mitigação ou hipóteses a validar. Estruture a apresentação à banca e a retrospectiva com STAR — Situação, Tarefa, Ação e Resultado. Para entregas futuras, indique qual evidência permitirá preencher o resultado depois da execução.
+
+RESTRIÇÕES
+
+- Evite atribuir à organização dados, personas, processos, metas ou capacidades sem apoio nas fontes. Identifique propostas e premissas com impacto na execução.
+- Mantenha o blueprint dentro do Desafio 1 e da capacidade da equipe. Amplie ou corrija o plano quando isso resolver uma lacuna, atender ao edital ou reduzir um risco concreto. Justifique as mudanças relevantes.
+- Preserve credenciais e dados pessoais fora do PDF, dos proto-prompts e dos exemplos de configuração. Especifique regras de minimização de dados e de acesso a registros.
+- Limite as mudanças no repositório à renomeação, aos ajustes diretamente necessários para manter o acesso e à criação do PDF solicitado. Evite commits, pushes e alterações no código como parte desta entrega.
+
+FORMATO DE SAÍDA
+
+Gere um único PDF pesquisável chamado “blueprint-mvp.pdf” na pasta de estudos do repositório. Se a pasta estiver definida nos documentos, use o caminho indicado. Se não houver uma pasta identificável, use “estudos/” na raiz e informe essa decisão.
+
+Organize o documento com um resumo executivo de até duas páginas, seguido por seções detalhadas de fontes e escopo, personas e UX/UI, requisitos, arquitetura e dados, RBAC e chatbot, roadmap e sprints, backlog por foco, testes e Definition of Done, KPIs e resultados esperados, SWOT e STAR. Use tabelas para requisitos, sprints, permissões e indicadores. Apresente cada tarefa em uma ficha com seu proto-prompt. Dê ao detalhamento a extensão necessária para cobrir o backlog com legibilidade.
+
+Antes de entregar, confira se cada tarefa tem responsável, sprint, proto-prompt e vínculo com pelo menos uma história associada a uma persona. Verifique se cada requisito obrigatório tem uma entrega e evidência de aceite e se todas as páginas do PDF estão legíveis. Na mensagem final, disponibilize o PDF e informe o estado das renomeações local e remota, a URL final verificada quando disponível e as pendências que afetam a execução.
+````
+
+### P12: especificação com login, papéis e assistente
+
+- **Data:** 12/12/2026, às 12h15
+- **Origem:** a IA perguntou se começava pela atualização e pelo envio da especificação, primeira tarefa do blueprint. A equipe respondeu:
+
+```text
+Sim, comece
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -200,3 +313,30 @@ E similares/correlatos que serão validados com [integrante de negócios].
 ### P07
 
 - **Resultado parcial:** o estudo de negócio começou em uma sessão própria e fica fora deste repositório até a validação. As sessões de código ainda não tinham começado quando este registro foi escrito.
+
+### P08
+
+- **Resultado:** `docs/spec.md` com a regra RN23, o critério CA2.4, o campo `resultado` no contrato da meta e a decisão V7. O código ainda não tem o campo.
+- **Conferido por script:** exemplos JSON válidos, regras RN1 a RN23 e 24 critérios de aceite sem identificador repetido.
+- **Pendência:** validação de produto da decisão V7.
+
+### P09
+
+- **Resultado:** `docs/spec.md` com RF7 obrigatório, H7 sem a condição das 13h30 (CA7.1 a CA7.3 mantidos), API gratuita com fallback (Groq e Gemini), no lugar do modelo local proposto antes, contrato da sugestão, variáveis e decisão V8. Nenhum código foi alterado.
+- **Pendência:** nenhuma chave foi criada e nenhum provedor foi testado; validação de produto da decisão V8.
+
+### P10
+
+- **Resultado:** `docs/spec.md` com RF8 e H8 (assistente com RAG, LangChain e LangGraph), PostgreSQL no lugar do SQLite, contrato `POST /assistente`, regras de privacidade e decisões V9 a V11. Nenhum código foi alterado.
+- **Pendência:** PostgreSQL, bibliotecas e provedores não foram instalados nem testados; validação das decisões V9 a V11.
+
+### P11
+
+- **Resultado:** PDF de 26 páginas com requisitos, arquitetura, papéis, chatbot, sprints e 33 tarefas com proto-prompt, mantido fora deste repositório. O repositório passou a se chamar `Hackathon-PPL-00000001`; o endereço antigo redireciona.
+- **Conferido:** por script, toda tarefa tem responsável, sprint, proto-prompt e história, e todo requisito obrigatório tem tarefa e teste previsto. Histórico e branches iguais antes e depois da mudança de nome.
+
+### P12
+
+- **Resultado:** `docs/spec.md` com login, três papéis, painel de acesso, assistente obrigatório com resposta do sistema quando os provedores falham, regras RN24 a RN33, histórias H9 a H13 e contrato das novas rotas. A sugestão de redação passou a opcional. Nenhum código foi alterado.
+- **Conferido por script:** exemplos JSON válidos, regras em sequência, critérios sem repetição e sem referência a critério inexistente.
+- **Pendência:** validação de produto das decisões V1 a V13 e escolha do banco (V9).
