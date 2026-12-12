@@ -395,8 +395,8 @@ Toda rota exige sessão, exceto `POST /sessao`. Sem sessão válida, a resposta 
 | `DELETE /sessao` | Nenhuma | 204 | Nenhuma prevista |
 | `GET /plano` | Nenhuma | 200 `Plano` | Nenhuma prevista |
 | `PUT /entrevista/{pergunta}` | `{"resposta": "texto"}` ou `{"resposta": null}` para pular | 200 `Plano` | 404 `pergunta_inexistente`; 409 `pergunta_fora_de_ordem`; 422 |
-| `POST /objetivos` | `{"titulo"}` | 201 `Objetivo` | 422 |
-| `POST /objetivos/{id}/metas` | `{"descricao", "medida", "prazo", "responsavel", "resultado"}`; só a descrição é obrigatória | 201 `Meta` | 404; 422 |
+| `POST /objetivos` | `{"titulo"}` | 201 `Objetivo` | 409 `pergunta_fora_de_ordem`, antes do fim da entrevista (RN3); 422 |
+| `POST /objetivos/{id}/metas` | `{"descricao", "medida", "prazo", "responsavel", "resultado"}`; só a descrição é obrigatória | 201 `Meta` | 404; 409 `pergunta_fora_de_ordem` (RN3); 422 |
 | `PUT /metas/{id}` | Igual à anterior; substitui a meta inteira | 200 `Meta` | 404; 422 |
 | `POST /metas/{id}/sugestao` | Nenhuma | 200 `{"sugestao": "texto"}`, ou `{"sugestao": null}` se não houver sugestão válida; não grava | 404 |
 | `GET /modelos` | Nenhuma | 200 lista de modelos com etapas | Nenhuma prevista |

@@ -1,25 +1,86 @@
-.modelos {
+.estado {
+  min-height: 1.5em;
+  margin: 0 0 var(--espaco-2);
+}
+
+.secao {
+  margin-top: var(--espaco-4);
+}
+
+.grupo {
+  margin-top: var(--espaco-4);
+}
+
+.grupo h4 {
+  margin: 0 0 var(--espaco-2);
+}
+
+.lista {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: var(--espaco-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.modelo {
+.tarefa,
+.objetivo {
+  min-width: 0;
   padding: var(--espaco-3);
   border: 1px solid var(--cor-divisoria);
   border-radius: var(--raio);
   background: var(--cor-superficie);
+  overflow-wrap: anywhere;
 }
 
-.modelo h3 {
-  margin-bottom: var(--espaco-2);
-  font-size: 1.125rem;
-}
-
-.modelo ol {
+.titulo {
   margin: 0;
+  font-weight: 600;
+}
+
+.detalhe {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  margin: var(--espaco-2) 0;
+}
+
+.formulario {
+  max-width: 30rem;
+  margin: var(--espaco-3) 0;
+}
+
+.rotulo {
+  display: block;
+  margin: 0 0 var(--espaco-1);
+  font-weight: 600;
+}
+
+.selecao {
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: var(--espaco-3);
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+}
+
+.etapas {
+  margin: 0 0 var(--espaco-3);
   padding-left: var(--espaco-4);
+}
+
+.progresso {
+  display: block;
+  width: 100%;
+  height: 1rem;
+  margin-bottom: var(--espaco-3);
+  accent-color: var(--cor-principal);
 }
