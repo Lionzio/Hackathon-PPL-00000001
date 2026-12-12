@@ -60,7 +60,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Sem registro | — |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
-| [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Sem registro | — |
+| [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Parcial | [12/12/2026, 13h57](#be-02--parcial--12122026-13h57) |
 | [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Sem registro | — |
 | [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
 | [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Sem registro | — |
@@ -84,6 +84,14 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 ### Registros
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### BE-02 · Parcial · 12/12/2026, 13h57
+
+- **Responsável:** Backend
+- **O que foi feito:** instaladas no Python disponível as dependências já declaradas em `Backend/pyproject.toml` e `IA/pyproject.toml`. Os testes de BE-02 agora usam `BancoEmMemoria`, então não exigem PostgreSQL local.
+- **Como foi feito:** `python -m pip install -e ./IA -e ./Backend pytest`; em seguida, os testes da sessão foram executados com repositório em memória.
+- **Evidência:** `pytest Backend/tests/test_sessao.py -q`: 8 passaram. `uv` não está instalado; não foi necessário alterar `pyproject.toml` nem `uv.lock`.
+- **Bloqueio e próximo passo:** a suíte geral da API ainda requer PostgreSQL em `127.0.0.1:15432`. Não havia servidor ativo nem Docker daemon disponível para iniciar um nesta sessão.
 
 #### IA-05 · Parcial · 12/12/2026, 13h28
 
