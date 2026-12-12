@@ -1,0 +1,22 @@
+# PostgreSQL local do protótipo. A porta só aceita conexões deste computador.
+name: juntas-planejamento
+
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: planejamento
+      POSTGRES_USER: planejamento
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD em Backend/.env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORTA:-15432}:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "planejamento", "-d", "planejamento"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  dados:
