@@ -61,7 +61,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
 | [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h12](#be-02--feita-falta-revisão--12122026-14h12) |
-| [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Sem registro | — |
+| [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h14](#be-03--feita-falta-revisão--12122026-14h14) |
 | [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
 | [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Sem registro | — |
 | [BE-06](#be-06--contas-papéis-e-auditoria) · Contas, papéis e auditoria | Backend | S2 | Sem registro | — |
@@ -86,6 +86,15 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### BE-03 · Feita, falta revisão · 12/12/2026, 14h14
+
+- **Responsável:** Backend
+- **O que foi feito:** regras e rotas da entrevista, leitura do plano, inclusão de objetivos e criação/atualização de metas, com situação e lacunas calculadas.
+- **Como foi feito:** casos de uso usam a porta `RepositorioDoPlano`; data atual vem de `Relogio`; a serialização entrega a matriz no contrato publicado. O repositório em memória testa os casos sem depender do PostgreSQL.
+- **Evidência:** `python -m pytest tests/test_plano.py` passou com 10 testes; `python -m compileall` dos módulos alterados passou.
+- **Pendência:** falta revisão por outra pessoa. A suíte geral e a integração com PostgreSQL não foram executadas nesta sessão.
+- **Próximo passo:** revisão do Backend e conferir fluxo integrado quando FE-02 e FE-03 forem ligados.
 
 #### BE-02 · Feita, falta revisão · 12/12/2026, 14h12
 

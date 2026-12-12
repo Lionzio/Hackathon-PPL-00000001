@@ -5,6 +5,33 @@ from datetime import date
 
 from planejamento.dominio.tarefa import Tarefa
 
+PERGUNTAS = ("missao", "visao", "objetivo", "meta", "medida", "prazo", "responsavel")
+PERGUNTAS_PULAVEIS = frozenset(("medida", "prazo", "responsavel"))
+
+
+def proxima_pergunta(plano: "Plano") -> str | None:
+    respondidas = {"missao": plano.missao, "visao": plano.visao}
+    primeiro_objetivo = plano.objetivos[0] if plano.objetivos else None
+    respondidas["objetivo"] = primeiro_objetivo.titulo if primeiro_objetivo else None
+    primeira_meta = primeiro_objetivo.metas[0] if primeiro_objetivo and primeiro_objetivo.metas else None
+    respondidas.update({
+        "meta": primeira_meta.descricao if primeira_meta else None,
+        "medida": primeira_meta.medida if primeira_meta else None,
+        "prazo": primeira_meta.prazo if primeira_meta else None,
+        "responsavel": primeira_meta.responsavel if primeira_meta else None,
+    })
+    for pergunta in PERGUNTAS:
+        if pergunta in plano.perguntas_puladas:
+            continue
+        valor = respondidas[pergunta]
+        if valor is None or (isinstance(valor, str) and not valor.strip()):
+            return pergunta
+    return None
+
+
+def lacunas(meta: "Meta") -> list[str]:
+    return [campo for campo, valor in (("medida", meta.medida), ("prazo", meta.prazo), ("responsavel", meta.responsavel)) if valor is None]
+
 
 @dataclass(frozen=True)
 class Meta:

@@ -1,8 +1,8 @@
 """Contexto do assistente: o que a pergunta pede e a permissão deixa ler (MS-3).
 
-Provisório: os grupos da semana e as lacunas são calculados aqui, pelas regras da
-especificação, porque os casos de uso das telas (BE-03 a BE-05) ainda não existem.
-Quando existirem, este módulo deve usá-los, para o assistente e as telas não divergirem.
+Provisório: os grupos da semana são calculados aqui, pelas regras da especificação,
+até a BE-04 chegar. Depois, este módulo deve usar os dela, para o assistente e a tela
+não divergirem.
 """
 
 import re
@@ -19,7 +19,7 @@ from assistente_ia.contrato import (
 
 from planejamento.aplicacao.portas import Relogio, Repositorios
 from planejamento.dominio.busca import extrair_termos, radicais
-from planejamento.dominio.plano import Meta, Objetivo, Plano
+from planejamento.dominio.plano import Meta, Objetivo, Plano, lacunas
 from planejamento.dominio.registro import Registro, TipoDeRegistro
 from planejamento.dominio.tarefa import Situacao, Tarefa, calcular_avanco
 
@@ -211,9 +211,8 @@ def _tarefas(plano: Plano) -> list[Tarefa]:
 
 
 def _o_que_falta(meta: Meta) -> list[str]:
-    """Lacunas na ordem da RN6."""
-    campos = (("medida", meta.medida), ("prazo", meta.prazo), ("responsável", meta.responsavel))
-    return [nome for nome, valor in campos if not valor]
+    """As mesmas lacunas da matriz, escritas como a pessoa lê."""
+    return [campo.replace("responsavel", "responsável") for campo in lacunas(meta)]
 
 
 def _data(data: date) -> str:
