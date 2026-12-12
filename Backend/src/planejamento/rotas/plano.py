@@ -5,7 +5,7 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request, status
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, BeforeValidator, ConfigDict
 
 from planejamento.aplicacao import plano as casos
 from planejamento.aplicacao.portas import AbrirRepositorios, Relogio
@@ -17,6 +17,19 @@ from planejamento.rotas.sessao import exigir
 rotas = APIRouter(tags=["plano"])
 exigir_leitura = exigir("plano:ler")
 exigir_edicao = exigir("plano:editar")
+
+
+def _conferir_prazo(valor: object) -> date | None:
+    if valor is None:
+        return None
+    # O erro de negócio atravessa o Pydantic e chega à tela como `data_invalida`.
+    return casos.ler_data(valor.strip() if isinstance(valor, str) else "", "prazo")
+
+
+class MetaRecebida(MetaEntrada):
+    """Entrada do contrato, com o prazo só em `AAAA-MM-DD`."""
+
+    prazo: Annotated[date | None, BeforeValidator(_conferir_prazo)] = None
 
 
 class MetaMatriz(BaseModel):
@@ -129,7 +142,7 @@ def responder(
     status_code=status.HTTP_201_CREATED,
     response_model=ObjetivoMatriz,
     dependencies=[Depends(exigir_edicao)],
-    responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 409: {"model": Erro}, 422: {"model": Erro}},
 )
 def criar_objetivo(
     entrada: CriarObjetivo,
@@ -143,11 +156,11 @@ def criar_objetivo(
     status_code=status.HTTP_201_CREATED,
     response_model=MetaCriada,
     dependencies=[Depends(exigir_edicao)],
-    responses={401: {"model": Erro}, 403: {"model": Erro}, 404: {"model": Erro}, 422: {"model": Erro}},
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 404: {"model": Erro}, 409: {"model": Erro}, 422: {"model": Erro}},
 )
 def criar_meta(
     objetivo_id: int,
-    entrada: MetaEntrada,
+    entrada: MetaRecebida,
     abrir: Annotated[AbrirRepositorios, Depends(obter_repositorios)],
     relogio: Annotated[Relogio, Depends(obter_relogio)],
 ) -> dict:
@@ -163,7 +176,7 @@ def criar_meta(
 )
 def atualizar_meta(
     meta_id: int,
-    entrada: MetaEntrada,
+    entrada: MetaRecebida,
     abrir: Annotated[AbrirRepositorios, Depends(obter_repositorios)],
     relogio: Annotated[Relogio, Depends(obter_relogio)],
 ) -> dict:
