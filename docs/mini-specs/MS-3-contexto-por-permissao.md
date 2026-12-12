@@ -57,4 +57,4 @@ MS3.1 a MS3.3 rodam em memória e no PostgreSQL e formam a primeira entrega, já
 1. **Fonte do total geral.** Novo tipo de fonte `painel`, com `painel:0` e título "Total de atendimentos".
 2. **Aviso de corte.** Fora do MVP. O corte em 8 itens e 4.000 caracteres continua, sem informar quantos ficaram fora.
 3. **Dado pessoal dentro da ata.** O filtro dos itens do contexto fica no fluxo de `IA/` (IA-01), e não no Backend.
-4. **Início.** `contexto.py` só começa depois da entrega de BE-02 a BE-05.
+4. **Início.** `contexto.py` só começa depois da entrega de BE-02 a BE-05. **Revista às 14h13:** a coordenação pediu para começar com o login pronto. Até a BE-04 chegar, a semana é calculada em `contexto.py`, pela RN13 e pela RN14. O total vem de `somar_atendimentos`, que não lê o texto dos registros.

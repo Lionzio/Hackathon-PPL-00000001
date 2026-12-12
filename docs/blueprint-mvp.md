@@ -71,9 +71,9 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [DAD-03](#dad-03--repositórios-de-plano-contas-e-sessões) · Repositórios de plano, contas e sessões | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 12h34](#dad-03--feita-falta-revisão--12122026-12h34) |
 | [IA-01](#ia-01--provedores-e-cadeia-de-atendimento) · Provedores e cadeia de atendimento | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 14h06](#ia-01--feita-falta-revisão--12122026-14h06) |
 | [DAD-04](#dad-04--cenário-fictício-e-contas-de-demonstração) · Cenário fictício e contas de demonstração | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h53](#dad-04--feita-falta-revisão--12122026-12h53) |
-| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 12h57](#ia-02--parcial--12122026-12h57) |
+| [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 14h26](#ia-02--parcial--12122026-14h26) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
-| [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Parcial | [12/12/2026, 13h10](#ia-04--parcial--12122026-13h10) |
+| [IA-04](#ia-04--rota-do-chatbot-registro-e-métricas) · Rota do chatbot, registro e métricas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 14h26](#ia-04--feita-falta-revisão--12122026-14h26) |
 | [IA-05](#ia-05--sugestão-de-redação-da-meta) · Sugestão de redação da meta | IA e Dados | S2 | Parcial | [12/12/2026, 13h28](#ia-05--parcial--12122026-13h28) |
 | [IA-06](#ia-06--avaliar-o-chatbot) · Avaliar o chatbot | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#ia-06--parcial--12122026-12h57) |
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
@@ -86,6 +86,23 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** as três rotas do assistente: perguntar, avaliar a resposta e ver as métricas. Todas exigem login, e cada uma confere a própria permissão.
+- **Como foi feito:** `rotas/assistente.py` chama o caso de uso que já existia. O assistente passou a listar todas as tarefas da semana, e a validação confere "concluída" na tarefa de que cada linha fala. Antes, uma resposta certa com tarefas concluídas e pendentes era recusada.
+- **Evidência:** 241 testes da API, 227 de `IA/` e 4 da web passaram. Com o servidor, o PostgreSQL e o Groq reais, as 20 perguntas fictícias da IA-06 foram respondidas sem mudar o plano. A conta de Consulta não recebeu nada das atas.
+- **Pendência:** o Gemini continua recusando a chave (erro 403), e a regra responde no lugar dele. A relevância das respostas ainda precisa dos dois avaliadores da IA-06.
+- **Próximo passo:** revisão por outra pessoa. A tela do assistente (FE-07) já pode usar a rota.
+
+#### IA-02 · Parcial · 12/12/2026, 14h26
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** contexto do assistente por assunto e por permissão, com até 8 itens e 4.000 caracteres.
+- **Como foi feito:** `aplicacao/contexto.py` usa as lacunas da BE-03. A pedido da coordenação, começou antes da BE-04 e da BE-05, e por isso calcula a semana pelas regras da especificação.
+- **Evidência:** testes em memória e no PostgreSQL, entre eles um que falha se a conta de Consulta tentar ler registros.
+- **Próximo passo:** trocar o cálculo da semana pelo da BE-04 e conferir que o assistente e as telas mostram o mesmo (critério MS3.6).
 
 #### BE-03 · Feita, falta revisão · 12/12/2026, 14h14
 
