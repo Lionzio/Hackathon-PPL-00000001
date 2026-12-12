@@ -42,4 +42,6 @@ Um comando recria o cenário e uma conta por papel. O hash de senha é gerado e 
 | MS2.7 | Depois da carga, a senha confere nas três contas, cada uma com seu papel | `test_semear.py` |
 | MS2.8 | `SENHA_DEMO` não aparece no `repr` da configuração nem na saída do comando | `test_semear.py` |
 
+O custo real do cálculo foi de cerca de 1 s por senha no computador da equipe, com o Python instalado pelo uv. Testes que criam contas usam a fixture `scrypt_rapido`; um deles mantém o custo real.
+
 Os testes geram a senha na hora; nenhuma fica escrita no repositório.

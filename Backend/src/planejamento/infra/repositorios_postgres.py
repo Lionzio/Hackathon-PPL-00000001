@@ -8,6 +8,7 @@ from psycopg import Connection, Cursor, errors
 from psycopg.rows import DictRow
 
 from planejamento.aplicacao.portas import Repositorios
+from planejamento.dominio.busca import normalizar
 from planejamento.dominio.conta import Acao, Conta, EventoDeAuditoria, Papel, Sessao
 from planejamento.dominio.erros import Conflito
 from planejamento.dominio.plano import Meta, Objetivo, Plano
@@ -182,6 +183,31 @@ class PlanoPostgres:
 
 
 class RegistrosPostgres:
+    # A parte interna repete `normalizar`, de `dominio/busca.py`. Cada termo conta um
+    # ponto, e `plainto_tsquery` trata o termo como texto, sem interpretar operadores.
+    _BUSCA = r"""
+        SELECT registros.*
+        FROM registros
+        CROSS JOIN LATERAL (
+            SELECT lower(regexp_replace(
+                normalize(coalesce(texto, atividade), NFD), '[\u0300-\u036f]', '', 'g'
+            )) AS sem_acento
+        ) AS passo1
+        CROSS JOIN LATERAL (
+            SELECT regexp_replace(regexp_replace(regexp_replace(
+                sem_acento, '[^a-z0-9]+', ' ', 'g'
+            ), '(oes|aos)\M', 'ao', 'g'), 'aes\M', 'ae', 'g') AS normalizado
+        ) AS passo2
+        CROSS JOIN LATERAL (
+            SELECT count(*) AS pontos
+            FROM unnest(%s::text[]) AS termo
+            WHERE to_tsvector('portuguese', normalizado) @@ plainto_tsquery('portuguese', termo)
+        ) AS contagem
+        WHERE pontos > 0
+        ORDER BY pontos DESC, data DESC, id DESC
+        LIMIT %s
+    """
+
     def __init__(self, conexao: Conexao) -> None:
         self._conexao = conexao
 
@@ -203,6 +229,11 @@ class RegistrosPostgres:
         linhas = self._conexao.execute(
             "SELECT * FROM registros ORDER BY data DESC, id DESC"
         )
+        return [_registro(linha) for linha in linhas]
+
+    def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
+        normalizados = [normalizar(termo) for termo in termos]
+        linhas = self._conexao.execute(self._BUSCA, (normalizados, limite))
         return [_registro(linha) for linha in linhas]
 
 

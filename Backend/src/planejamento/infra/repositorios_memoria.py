@@ -8,6 +8,7 @@ from datetime import datetime
 from itertools import count
 
 from planejamento.aplicacao.portas import Repositorios
+from planejamento.dominio.busca import radicais
 from planejamento.dominio.conta import Conta, EventoDeAuditoria, Papel, Sessao
 from planejamento.dominio.erros import Conflito
 from planejamento.dominio.plano import Meta, Objetivo, Plano
@@ -104,6 +105,17 @@ class RegistrosEmMemoria:
         return sorted(
             self._dados.registros.values(), key=lambda r: (r.data, r.id), reverse=True
         )
+
+    def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
+        procurados = [radicais(termo) for termo in termos]
+
+        def contar(registro: Registro) -> int:
+            presentes = radicais(registro.texto or registro.atividade or "")
+            return sum(bool(termo) and termo <= presentes for termo in procurados)
+
+        encontrados = [registro for registro in self.listar() if contar(registro)]
+        # `sorted` mantém a ordem da RN20 entre os que empatam.
+        return sorted(encontrados, key=contar, reverse=True)[:limite]
 
 
 class ContasEmMemoria:

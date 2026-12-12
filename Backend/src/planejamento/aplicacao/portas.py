@@ -73,6 +73,15 @@ class RepositorioDeRegistros(Protocol):
         """Do mais recente ao mais antigo, na ordem da RN20."""
         ...
 
+    def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
+        """Registros com qualquer um dos termos, no texto da ata ou na atividade.
+
+        Vêm primeiro os que têm mais termos e, no empate, a ordem da RN20. Os termos
+        saem de `extrair_termos`; sem nenhum, devolve vazio. Não confere permissão:
+        só chame para quem tem `registros:ler` (CA8.6).
+        """
+        ...
+
 
 class RepositorioDeContas(Protocol):
     def incluir(self, conta: Conta) -> Conta:
