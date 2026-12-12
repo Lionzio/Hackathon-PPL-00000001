@@ -11,7 +11,7 @@ from planejamento.infra.banco import preparar
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.relogio import RelogioDoSistema
 from planejamento.infra.repositorios_postgres import abrir_repositorios
-from planejamento.rotas import modelos, plano, sessao
+from planejamento.rotas import modelos, plano, sessao, usuarios
 from planejamento.rotas.sessao import exigir
 from planejamento.rotas.erros import Erro, registrar_erros
 
@@ -29,6 +29,11 @@ def criar_app(
 
     registrar_erros(app)
     app.include_router(sessao.rotas, prefix="/api", responses={422: {"model": Erro}})
+    app.include_router(
+        usuarios.rotas,
+        prefix="/api",
+        responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+    )
     app.include_router(
         modelos.rotas,
         prefix="/api",

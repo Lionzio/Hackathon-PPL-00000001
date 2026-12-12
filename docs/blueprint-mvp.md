@@ -64,7 +64,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h14](#be-03--feita-falta-revisão--12122026-14h14) |
 | [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
 | [BE-05](#be-05--registros-e-painel) · Registros e painel | Backend | S2 | Sem registro | — |
-| [BE-06](#be-06--contas-papéis-e-auditoria) · Contas, papéis e auditoria | Backend | S2 | Sem registro | — |
+| [BE-06](#be-06--contas-papéis-e-auditoria) · Contas, papéis e auditoria | Backend | S2 | Feita, falta revisão | [12/12/2026, 14h27](#be-06--feita-falta-revisão--12122026-14h27) |
 | [BE-07](#be-07--readme-observabilidade-e-segredos) · README, observabilidade e segredos | Backend | S3 | Sem registro | — |
 | [DAD-01](#dad-01--atualizar-e-publicar-a-especificação) · Atualizar e publicar a especificação | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h18](#dad-01--feita-falta-revisão--12122026-12h18) |
 | [DAD-02](#dad-02--definir-o-banco-e-criar-as-tabelas) · Definir o banco e criar as tabelas | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h25](#dad-02--feita-falta-revisão--12122026-12h25) |
@@ -86,6 +86,15 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### BE-06 · Feita, falta revisão · 12/12/2026, 14h27
+
+- **Responsável:** Backend
+- **O que foi feito:** rotas para listar, criar e atualizar contas e consultar auditoria, protegidas para Administração. Trocas de papel, redefinição de senha, desativação/reativação, bloqueio da última Administração e encerramento das sessões necessárias estão implementados.
+- **Como foi feito:** casos de uso gravam as alterações e eventos de auditoria na mesma transação. As respostas passam por modelos sem hash; senha e conta continuam usando os módulos já existentes. Testes de rota usam o repositório em memória.
+- **Evidência:** `Backend/tests/test_contas.py`: 6 testes passaram. `python -m compileall -q` nos módulos alterados passou.
+- **Bloqueio:** a suíte completa não pôde ser executada por falta de `POSTGRES_PASSWORD` em `Backend/.env`; 80 casos que precisam da configuração falharam na preparação. Na execução completa, 119 passaram; entre os 3 resultados marcados como falha, um era expectativa do teste novo já corrigida, e dois são testes de configuração afetados pela mesma ausência.
+- **Próximo passo:** revisão por outra pessoa e execução da suíte completa com a configuração PostgreSQL local.
 
 #### BE-03 · Feita, falta revisão · 12/12/2026, 14h14
 
