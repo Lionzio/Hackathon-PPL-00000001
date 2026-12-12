@@ -54,6 +54,16 @@ export function Semana() {
     };
   }, [carregar]);
 
+  // Os botões desativados durante a espera perdem o foco. Depois dela, ele volta ao mesmo
+  // botão ou, se a tarefa saiu da semana, ao título da tela.
+  const titulo = useRef<HTMLHeadingElement>(null);
+  const ultimoFoco = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (carregando || !ultimoFoco.current || document.activeElement !== document.body) return;
+    const destino = ultimoFoco.current.isConnected ? ultimoFoco.current : titulo.current;
+    destino?.focus({ preventScroll: true });
+  }, [carregando]);
+
   function irPara(novoInicio: string | null) {
     inicio.current = novoInicio;
     setMensagem("");
@@ -68,8 +78,14 @@ export function Semana() {
   }
 
   return (
-    <>
-      <h1>Semana</h1>
+    <div
+      onFocus={(evento) => {
+        ultimoFoco.current = evento.target;
+      }}
+    >
+      <h1 ref={titulo} tabIndex={-1}>
+        Semana
+      </h1>
       <p role="status" className={estilos.estado}>
         {carregando ? "Carregando…" : mensagem}
       </p>
@@ -83,7 +99,7 @@ export function Semana() {
           aoMudar={aoMudar}
         />
       )}
-    </>
+    </div>
   );
 }
 

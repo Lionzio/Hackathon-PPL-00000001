@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { ErroDaApi, pedir } from "../api/cliente";
 import type { components } from "../api/tipos.gerado";
@@ -29,6 +29,16 @@ export function SemanaTarefa({ tarefa, objetivo, podeEditar, aoMudar }: Props) {
   const concluida = (envio?.situacao ?? tarefa.situacao) === "concluida";
   const enviando = envio !== null;
 
+  // O botão desativado perde o foco. Ao terminar, devolve a quem usa o teclado.
+  const item = useRef<HTMLLIElement>(null);
+  const enviou = useRef(false);
+  useEffect(() => {
+    if (enviou.current && !enviando && document.activeElement === document.body) {
+      item.current?.querySelector("button")?.focus();
+    }
+    enviou.current = enviando;
+  }, [enviando]);
+
   async function enviar(alteracao: Alteracao) {
     setEnvio(alteracao);
     setFalha(null);
@@ -53,7 +63,7 @@ export function SemanaTarefa({ tarefa, objetivo, podeEditar, aoMudar }: Props) {
   }
 
   return (
-    <li className={estilos.tarefa}>
+    <li ref={item} className={estilos.tarefa}>
       <p className={estilos.titulo}>{tarefa.titulo}</p>
       {objetivo && <p className={estilos.detalhe}>Objetivo: {objetivo}</p>}
       <p className={estilos.detalhe}>

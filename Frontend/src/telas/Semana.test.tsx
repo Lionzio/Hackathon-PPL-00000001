@@ -132,6 +132,8 @@ test("concluir atualiza o avanço para 1 de 6, e reabrir volta a 0 de 6 (CA4.2)"
   expect(grupo("Nesta semana").getByText("Concluída")).toBeTruthy();
   expect(api.pedidos).toContain('PATCH /api/tarefas/2 {"situacao":"concluida"}');
 
+  const reabrir = await screen.findByRole("button", { name: "Reabrir: Convidar expositores" });
+  await waitFor(() => expect((reabrir as HTMLButtonElement).disabled).toBe(false));
   fireEvent.click(await screen.findByRole("button", { name: "Reabrir: Convidar expositores" }));
   expect(await screen.findByText("0 de 6 tarefas concluídas")).toBeTruthy();
 });
