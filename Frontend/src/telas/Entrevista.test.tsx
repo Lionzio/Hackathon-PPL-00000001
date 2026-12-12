@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import type { components } from "../api/tipos.gerado";
@@ -63,7 +63,8 @@ test("inicia na missão, com uma única pergunta e foco no campo", async () => {
   render(<Entrevista />);
 
   expect(screen.getByRole("status").textContent).toBe("Carregando…");
-  expect(await screen.findByRole("textbox", { name: MISSAO })).toBe(document.activeElement);
+  const campo = await screen.findByRole("textbox", { name: MISSAO });
+  await waitFor(() => expect(document.activeElement).toBe(campo));
   expect(screen.getAllByRole("textbox")).toHaveLength(1);
   expect(screen.getByRole("status").textContent).toBe("Pergunta 1 de 7");
   expect(screen.queryByRole("button", { name: "Voltar" })).toBeNull();
