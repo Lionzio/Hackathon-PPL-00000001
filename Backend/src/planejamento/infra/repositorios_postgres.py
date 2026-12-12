@@ -233,6 +233,11 @@ class RegistrosPostgres:
         )
         return [_registro(linha) for linha in linhas]
 
+    def somar_atendimentos(self) -> int:
+        return self._conexao.execute(
+            "SELECT coalesce(sum(total), 0)::bigint AS soma FROM registros"
+        ).fetchone()["soma"]
+
     def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
         normalizados = [normalizar(termo) for termo in termos]
         linhas = self._conexao.execute(self._BUSCA, (normalizados, limite))

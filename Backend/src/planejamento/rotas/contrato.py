@@ -6,7 +6,7 @@ As rotas de produto serão ligadas aos casos de uso nas tarefas BE-02 em diante.
 from datetime import date, datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictBool
 
 
 class ModeloEntrada(BaseModel):
@@ -57,7 +57,7 @@ class AssistenteEntrada(ModeloEntrada):
 
 
 class AvaliacaoEntrada(ModeloEntrada):
-    util: bool
+    util: StrictBool
 
 
 class SessaoEntrada(ModeloEntrada):

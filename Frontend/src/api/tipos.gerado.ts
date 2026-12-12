@@ -40,10 +40,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/assistente": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Perguntar */
+        post: operations["perguntar_api_assistente_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/assistente/{id}/avaliacao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Avaliar */
+        post: operations["avaliar_api_assistente__id__avaliacao_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ia/metricas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Medir */
+        get: operations["medir_api_ia_metricas_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AssistenteEntrada */
+        AssistenteEntrada: {
+            /** Pergunta */
+            pergunta: string;
+        };
+        /** AssistenteResposta */
+        AssistenteResposta: {
+            /** Id */
+            id: number;
+            /** Resposta */
+            resposta: string;
+            /** Fontes */
+            fontes: components["schemas"]["FonteResposta"][];
+            /**
+             * Origem
+             * @enum {string}
+             */
+            origem: "groq" | "gemini" | "sistema";
+        };
+        /** AvaliacaoEntrada */
+        AvaliacaoEntrada: {
+            /** Util */
+            util: boolean;
+        };
         /** EntradaLogin */
         EntradaLogin: {
             /** Usuario */
@@ -66,6 +141,39 @@ export interface components {
             titulo: string;
             /** Semanas Antes */
             semanas_antes: number;
+        };
+        /** FonteResposta */
+        FonteResposta: {
+            /**
+             * Tipo
+             * @enum {string}
+             */
+            tipo: "meta" | "tarefa" | "objetivo" | "registro" | "painel";
+            /** Id */
+            id: number;
+            /** Titulo */
+            titulo: string;
+        };
+        /** MetricasResposta */
+        MetricasResposta: {
+            /** Interacoes */
+            interacoes: number;
+            /** Por Origem */
+            por_origem: {
+                [key: string]: number;
+            };
+            /** Por Gatilho */
+            por_gatilho: {
+                [key: string]: number;
+            };
+            /** Avaliadas */
+            avaliadas: number;
+            /** Uteis */
+            uteis: number;
+            /** Custo Total Usd */
+            custo_total_usd: number;
+            /** Latencia P95 Ms */
+            latencia_p95_ms: number | null;
         };
         /** ModeloResposta */
         ModeloResposta: {
@@ -239,6 +347,164 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ModeloResposta"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    perguntar_api_assistente_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssistenteEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistenteResposta"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    avaliar_api_assistente__id__avaliacao_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AvaliacaoEntrada"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    medir_api_ia_metricas_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetricasResposta"];
                 };
             };
             /** @description Unauthorized */

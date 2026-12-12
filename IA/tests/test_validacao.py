@@ -155,3 +155,23 @@ def test_recusa_concluida_sem_fonte():
     texto = "Não encontrei isso, mas a tarefa foi concluída."
 
     assert not validar(RespostaGerada(texto), PEDIDO)
+
+
+@pytest.mark.parametrize(
+    "texto, aceita",
+    [
+        ("Convidar expositores – Concluída.\nConfirmar local – A fazer.", True),
+        ("Convidar expositores – A fazer.\nConfirmar local – Concluída.", False),
+        ("Convidar expositores e Confirmar local: concluídas.", False),
+        ("As duas tarefas foram concluídas.", False),
+    ],
+)
+def test_conclusao_e_conferida_na_tarefa_citada_em_cada_linha(texto, aceita):
+    contexto = (
+        ItemDeContexto(
+            "tarefa:2", TipoDeItem.TAREFA, "Convidar expositores", "Prazo: 12/12/2026. Concluída."
+        ),
+        ItemDeContexto("tarefa:1", TipoDeItem.TAREFA, "Confirmar local", "Sem data. A fazer."),
+    )
+    pedido = Pedido("O que fazer nesta semana?", Intencao.SEMANA, contexto)
+    assert validar(RespostaGerada(texto, ("tarefa:2", "tarefa:1")), pedido) is aceita

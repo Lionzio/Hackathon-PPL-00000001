@@ -108,6 +108,9 @@ class RegistrosEmMemoria:
             self._dados.registros.values(), key=lambda r: (r.data, r.id), reverse=True
         )
 
+    def somar_atendimentos(self) -> int:
+        return sum(registro.total or 0 for registro in self._dados.registros.values())
+
     def buscar(self, termos: Iterable[str], limite: int = 3) -> list[Registro]:
         procurados = [radicais(termo) for termo in termos]
 

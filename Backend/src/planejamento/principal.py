@@ -2,16 +2,24 @@
 
 from functools import partial
 
+from assistente_ia.dados_pessoais import RESPOSTA_PARA_DADO_PESSOAL, tem_dado_pessoal
+from assistente_ia.fluxo import criar_atendente
+from assistente_ia.intencoes import identificar_intencao
+from assistente_ia.provedores import criar_provedores
+from assistente_ia.regra import responder_por_regra
+from assistente_ia.validacao import validar
 from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from planejamento.aplicacao.assistente import Assistente
+from planejamento.aplicacao.contexto import montar_contexto
 from planejamento.aplicacao.portas import Relogio
-from planejamento.configuracao import Configuracao, ler_configuracao
+from planejamento.configuracao import PRECOS, Configuracao, ler_configuracao
 from planejamento.infra.banco import preparar
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.relogio import RelogioDoSistema
 from planejamento.infra.repositorios_postgres import abrir_repositorios
-from planejamento.rotas import modelos, sessao
+from planejamento.rotas import assistente, modelos, sessao
 from planejamento.rotas.sessao import exigir
 from planejamento.rotas.erros import Erro, registrar_erros
 
@@ -26,6 +34,20 @@ def criar_app(
     app.state.abrir_repositorios = partial(abrir_repositorios, configuracao.banco)
     app.state.relogio = relogio or RelogioDoSistema()
     app.state.catalogo = CatalogoJson(configuracao.modelos)
+    app.state.assistente = Assistente(
+        app.state.abrir_repositorios,
+        app.state.relogio,
+        identificar_intencao,
+        partial(montar_contexto, app.state.relogio),
+        criar_atendente(
+            criar_provedores(configuracao.ia),
+            tem_dado_pessoal,
+            RESPOSTA_PARA_DADO_PESSOAL,
+            validar,
+            responder_por_regra,
+        ),
+        PRECOS,
+    )
 
     registrar_erros(app)
     app.include_router(sessao.rotas, prefix="/api", responses={422: {"model": Erro}})
@@ -33,6 +55,12 @@ def criar_app(
         modelos.rotas,
         prefix="/api",
         dependencies=[Depends(exigir("plano:ler"))],
+        responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+    )
+    # Cada rota do assistente exige a própria permissão.
+    app.include_router(
+        assistente.rotas,
+        prefix="/api",
         responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
     )
 
