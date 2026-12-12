@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
 
 ## Registro de prompts
@@ -666,6 +666,90 @@ Depois dos ajustes, a IA perguntou se podia enviar as quatro branches à `develo
 atualize a situação do projeto no charter
 ```
 
+### P24: registro de uso do assistente
+
+- **Data:** 12/12/2026, às 13h00
+- **Origem:** na sessão de provedores (P18), a equipe respondeu "Aprovar MS-5" depois de ler a mini-spec. Ela separa o que depende do login do que pode ser feito antes. Às 13h05, a coordenação enviou o texto abaixo.
+
+````text
+MS-5: parecer da Coordenação e nova base na develop.
+
+Vi que a equipe aprovou a MS-5 na sua sessão às 13h00 e que P1 a P5 já estão no commit afb1fc3. A Coordenação concorda com as três recomendações:
+1. Custo estimado pelo preço do plano pago. Já está em `docs/spec.md`, com `latencia_p95_ms` nulo sem interações e o filtro de dado pessoal nos itens.
+2. P1 a P5 antes do backend: de acordo. Só acrescente a `portas.py`, `configuracao.py` e repositórios; não renomeie nem mude o que já existe.
+3. A dependência de acesso deve entregar o hash da sessão, o papel e as permissões. O pedido ao responsável pelo backend vai pela equipe.
+
+A develop no GitHub está em 7183469: as quatro frentes (3980e2a) mais a spec e o histórico atualizados. Teste a junção da sua branch com ela, em cópia descartável. Não comece P6 a P8 nem crie rota sem login.
+
+Continuam valendo: commits só na sua branch, sem push e sem merge na develop.
+
+Devolva: commit final, resultado dos testes de `Backend/` e `IA/` já com a develop junto, a lista de arquivos de `Backend/` alterados e o que ficou pendente.
+````
+
+Às 13h07, a equipe pediu à coordenação:
+
+```text
+Revise o commit afb1fc3 e envie à develop
+```
+
+### P25: sugestão de redação da meta
+
+- **Data:** 12/12/2026, às 13h13
+- **Origem:** a coordenação sugeriu cortar a função, e a equipe respondeu "Não tire. Por que deveríamos tirar?". Depois, autorizou a execução com "Sim, pode liberar". O texto abaixo foi redigido pela coordenação e enviado à sessão de provedores.
+
+````text
+IA-05 (sugestão de redação) liberada pela equipe: faça agora só a parte de `IA/`.
+
+Parta da develop atual (0f9389a ou mais nova), em branch nova. Leia em `docs/spec.md` a H7 (CA7.1 a CA7.3), o contrato da sugestão e as regras RN30 a RN33.
+
+1. Escreva `docs/mini-specs/MS-7-sugestao-de-redacao.md`, com no máximo uma página: entrada, saída, validação, o que acontece quando os dois provedores falham (o texto original permanece), o que espera a rota e a tela, critérios e testes. A equipe já autorizou a execução; não pare para aprovação, a menos que a spec deixe uma decisão de produto em aberto.
+2. Programe em `IA/`, reaproveitando os provedores, o limite de 8 s, a ordem Groq e Gemini e o filtro de dado pessoal já prontos. Não mude o comportamento do assistente.
+3. Teste sem internet: sucesso, cada provedor falhando, os dois falhando, sugestão reprovada e texto com dado pessoal.
+
+Fora desta etapa: rota, tela e qualquer arquivo de `Backend/` ou `Frontend/`. Continuam valendo: commits só na sua branch, sem push, sem nomes de integrantes, sem chaves e sem linhas de coautoria. Não edite `docs/spec.md` nem `docs/prompts.md`.
+
+Devolva: commit, resultado de todos os testes de `IA/`, o que falta para a rota e a tela, e textos curtos para `spec.md` e `prompts.md`.
+````
+
+Na mesma sessão, a IA perguntou como separar as sugestões das perguntas no registro de uso e se podia criar a coluna naquele momento. A equipe respondeu "Sim, com coluna" e "Criar agora". À coordenação, respondeu "Sim, revise e junte" e, depois da correção, "Sim, pode enviar".
+
+### P26: blueprint em Markdown e regra de atualização
+
+- **Data:** 12/12/2026, às 13h13
+- **Origem:** pedido da equipe à sessão de coordenação.
+
+````text
+PERSONA
+
+Assuma o papel de um engenheiro de software com 10 anos de experiência em documentação técnica versionada e acompanhamento de projetos. Escreva em português brasileiro, com linguagem objetiva para os integrantes do Hackathon que vão usar e manter o blueprint durante a execução do MVP.
+
+CONTEXTO
+
+O planejamento do MVP está em `[pasta do hackathon]\Estudos\blueprint-mvp.pdf`. Quero uma versão Markdown no mesmo repositório para servir de contexto para novas sessões de trabalho e acompanhar o que está sendo feito, como está sendo feito e o que já foi validado.
+
+TAREFA
+
+1. Leia o PDF inteiro e converta seu conteúdo para `Estudos/blueprint-mvp.md`. Preserve a hierarquia de títulos, as tabelas, os identificadores, as sprints, as tarefas, as histórias de usuário, os requisitos, os critérios de aceite, os testes e as demais seções que constarem no original. Ajuste a formatação para a leitura em Markdown e adicione um link relativo para o PDF. Quando algum trecho for ilegível ou ambíguo, sinalize o ponto e a página de origem.
+
+2. Inclua no Markdown uma seção de acompanhamento da execução. Use os identificadores do blueprint para vincular os registros ao planejamento. Para cada atualização, registre a tarefa, o responsável, a data, o status, o que foi feito, como foi feito e a evidência disponível. Acrescente bloqueios ou próximos passos quando forem relevantes. Use apenas evidências verificáveis para preencher o estado inicial. Se o Markdown já existir, preserve as atualizações feitas pela equipe.
+
+3. Registre uma regra de colaboração no `AGENTS.md` da raiz ou no arquivo equivalente de instruções gerais já adotado pelo repositório. Se esse arquivo não existir, use o `AGENTS.md` da raiz. A regra deve determinar que o integrante que executou uma tarefa atualize `Estudos/blueprint-mvp.md` assim que concluir o trabalho, antes de marcar ou comunicar a tarefa como concluída. A atualização deve descrever o que foi feito, a abordagem usada e a validação realizada. Se houve avanço parcial ou a tarefa ficou bloqueada, registre o ponto em que parou, a pendência e o próximo passo. Inclua no blueprint um link para essa regra.
+
+4. Confira a entrega. Compare os títulos, as tabelas e os identificadores do Markdown com o PDF. Verifique se os links relativos funcionam e se a regra indica o arquivo correto, o responsável, o momento da atualização e os campos a preencher.
+
+RESTRIÇÕES
+
+- Preserve o PDF original e as instruções existentes no repositório.
+- Evite resumir o blueprint, inferir conclusões a partir do planejamento ou apresentar validações previstas como executadas.
+- Limite as alterações ao Markdown do blueprint e ao arquivo que registra a regra de colaboração.
+
+FORMATO DE SAÍDA
+
+Entregue os arquivos no repositório. Na resposta, indique o caminho do Markdown, onde a regra foi registrada, o que foi conferido e quais trechos, se houver, ficaram pendentes de verificação.
+````
+
+Depois da conversão, a IA perguntou se podia criar no repositório do GitHub uma versão sem os nomes da equipe. A equipe respondeu "Sim, pode criar".
+
 ## Resultados e evidências
 
 ### P01
@@ -796,3 +880,22 @@ atualize a situação do projeto no charter
 - **Resultado:** `docs/charter.md` separa o que está pronto do que falta, conforme a `develop` no commit `7183469`.
 - **Conferido:** a API tem só a rota `/api/modelos`, e as telas Entrevista, Matriz e Painel ainda não têm função. O documento continua em uma página A4.
 - **Pendência:** atualizar de novo antes da entrega.
+
+### P24
+
+- **Resultado:** configuração dos provedores, custo estimado, gravação das interações sem texto e casos de uso de perguntar, avaliar e medir (MS-5). O commit `afb1fc3` foi revisado e entrou na `develop` como `0f9389a`.
+- **Testes depois da junção:** 168 da API e 186 de `IA/` passaram.
+- **Corrigido na revisão:** a mini-spec citava o nome de um integrante, retirado antes do envio.
+- **Pendência:** a rota espera o login, e o contexto real espera as metas, a semana e o painel.
+
+### P25
+
+- **Resultado:** sugestão de redação em `IA/` (MS-7), que reaproveita o fluxo do assistente, e coluna `tipo` em `interacoes_ia`. Bancos antigos recebem a coluna sem perder dados.
+- **Corrigido na revisão:** com certos números de quatro algarismos na meta e no objetivo, a busca por dado pessoal se confundia e a função parava com erro. A correção tem um teste que falhava antes dela (`e58815e`).
+- **Testes depois da junção:** 223 de `IA/`, 172 da API e 4 da web passaram.
+- **Pendência:** rota, tela e teste com os provedores reais.
+
+### P26
+
+- **Resultado:** `docs/blueprint-mvp.md`, com o conteúdo do PDF e o acompanhamento por tarefa, e `AGENTS.md`, com a regra de atualizá-lo ao terminar cada tarefa. O PDF e a primeira conversão, que citam nomes, ficam fora deste repositório.
+- **Conferido:** os 192 identificadores do PDF aparecem o mesmo número de vezes no Markdown, e nenhum link interno está quebrado.

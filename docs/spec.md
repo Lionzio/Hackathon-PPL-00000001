@@ -1,6 +1,6 @@
 # Especificação e requisitos
 
-> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). Nenhuma das histórias H1 a H13 funciona de ponta a ponta ainda. Existem a base da API e da web, o banco, os repositórios, a carga do cenário com as contas de demonstração e, em `IA/`, os provedores, a validação e a resposta por regra do assistente. O detalhe de cada parte do assistente e dos dados está nas [mini-specs](mini-specs/).
+> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). Nenhuma das histórias H1 a H13 funciona de ponta a ponta ainda. Existem a base da API e da web, o banco, os repositórios, a carga do cenário com as contas de demonstração e, em `IA/`, os provedores, a validação e a resposta por regra do assistente e a sugestão de redação, ainda sem rota nem tela. O detalhe de cada parte do assistente e dos dados está nas [mini-specs](mini-specs/).
 
 **Fontes.** `[E 7.1]`: item do edital nº 01/2026. `[D1.2]`: requisito 2 do Desafio 1. `[ONG 2]`: slide 2 da apresentação da organização. O que não tem fonte é proposta da equipe.
 
@@ -161,7 +161,7 @@ Prioridade: **D** deve estar na entrega; **P** pode entrar se houver tempo.
 - **RN30.** A ordem é Groq, Gemini e regra do sistema, com uma tentativa em cada provedor e até 8 segundos de espera em cada um.
 - **RN31.** Pergunta com e-mail, telefone ou CPF não sai do computador. Um item do contexto com esses dados também não é enviado a provedor; a regra do sistema, que é local, ainda pode usá-lo.
 - **RN32.** A resposta de um provedor só é aceita se tiver texto de até 800 caracteres, citar apenas fontes do contexto, usar apenas números e datas do contexto e não afirmar que concluiu, alterou ou apagou algo. Resposta sem fonte só é aceita quando diz que não encontrou. A mesma data em outro formato é aceita. Uma contagem vale se for igual ao número de fontes citadas daquele tipo. "Concluída", "alterada", "apagada" e semelhantes só valem se estiverem em todas as fontes citadas.
-- **RN33.** Perguntas e respostas não são gravadas. São gravados só horário, papel, origem, gatilho, latência, tokens, custo, identificadores das fontes e a marca de útil. A interação fica ligada à sessão de quem perguntou só enquanto a sessão existir, para permitir a avaliação.
+- **RN33.** Perguntas e respostas não são gravadas. São gravados só horário, papel, origem, gatilho, latência, tokens, custo, identificadores das fontes, a marca de útil e o tipo, que separa pergunta de sugestão de redação. A interação fica ligada à sessão de quem perguntou só enquanto a sessão existir, para permitir a avaliação.
 
 ### Modelos de plano de ação
 
@@ -249,7 +249,7 @@ Como pessoa pouco habituada à tecnologia, quero usar sem treinamento.
 
 ### H7. Sugestão de redação com IA (RF7, opcional)
 
-Só começa quando as tarefas obrigatórias estiverem integradas.
+Em 12/12/2026, a equipe decidiu manter esta história no MVP. A parte de `IA/` e o registro de uso estão prontos, conforme a [MS-7](mini-specs/MS-7-sugestao-de-redacao.md). A rota e a tela dependem do login, das metas e da matriz.
 
 Como gestão, quero uma sugestão de texto para deixar a meta mais clara.
 
@@ -261,7 +261,9 @@ Na sugestão de redação, a IA recebe só o texto da meta e o objetivo ligado a
 
 A sugestão vem de uma API gratuita de modelo de linguagem, com alternativa em caso de falha. A proposta é tentar o Groq e depois o Gemini, uma vez cada (decisão V8). Passa ao seguinte se faltar a chave ou houver falha de rede, demora, chave recusada, limite atingido, erro do servidor ou sugestão reprovada. Se nenhum responder, o texto original permanece e o restante do sistema funciona normalmente.
 
-Como o texto sai do computador, a tela mostra o que será enviado e avisa para não incluir nomes nem informações de saúde. Só dados fictícios são enviados aos provedores. As chaves ficam apenas em variáveis de ambiente, nunca no repositório. A integração ainda não foi implementada nem testada.
+É reprovada a sugestão com número ou data que não está na meta, mesmo que esteja no objetivo, com mais de 500 caracteres ou com e-mail, telefone ou CPF. Meta ou objetivo com esses dados não são enviados. Sugestão igual ao original conta como ausência de sugestão. A validação não percebe número retirado, troca de unidade, como "20 famílias" por "20% das famílias", nem compromisso inventado sem número. Por isso a pessoa compara os dois textos antes de aceitar (CA7.1).
+
+Como o texto sai do computador, a tela mostra o que será enviado e avisa para não incluir nomes nem informações de saúde. Só dados fictícios são enviados aos provedores. As chaves ficam apenas em variáveis de ambiente, nunca no repositório. A sugestão foi testada com servidores falsos; o teste com os provedores reais está pendente.
 
 ### H8. Assistente de perguntas (RF8)
 
@@ -527,7 +529,7 @@ Evento de auditoria. `acao`: `criar_conta`, `trocar_papel`, `redefinir_senha`, `
 }
 ```
 
-Os números de `Metricas` são só exemplo de formato. O custo é uma estimativa pelo preço do plano pago; no plano gratuito, o gasto é zero. `latencia_p95_ms` é `null` quando não há interações.
+Os números de `Metricas` são só exemplo de formato. O custo é uma estimativa pelo preço do plano pago; no plano gratuito, o gasto é zero. `latencia_p95_ms` é `null` quando não há interações. `Metricas` conta só as perguntas ao assistente. As sugestões de redação são registradas com o tipo `sugestao`, ficam fora desses números e não recebem avaliação.
 
 Todo erro, inclusive os de validação do FastAPI, usa o mesmo formato:
 
@@ -571,8 +573,8 @@ compose.yaml                    PostgreSQL local
 - Os testes das regras de domínio não dependem do banco. Os de repositório rodam na versão em memória e no PostgreSQL, em esquemas temporários que não tocam nos dados da demonstração.
 - **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), guardada como `scrypt$16384$8$5$<sal>$<hash>`, e o cálculo também é feito para usuário inexistente.
 - `IA/` não importa `Backend/`: recebe o contexto já filtrado pela permissão e devolve a resposta. Quem liga as duas partes é a API.
-- A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0` no Groq e `1` no Gemini, em que `0` ativaria o padrão de cinco). A porta e os adaptadores ficam em `IA/`. A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. Se entrar, a sugestão de redação usa a mesma porta, e o aceite usa `PUT /metas/{id}`.
-- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A API passará a lê-las junto com a rota do assistente. Os adaptadores foram testados com servidores falsos; o teste com os provedores reais está pendente.
+- A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0` no Groq e `1` no Gemini, em que `0` ativaria o padrão de cinco). A porta e os adaptadores ficam em `IA/`. A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. A sugestão de redação usa a mesma porta e o mesmo fluxo, com outras instruções, e o aceite usa `PUT /metas/{id}`.
+- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A configuração da API já as lê; falta a rota que usa os provedores. Os adaptadores foram testados com servidores falsos; o teste com os provedores reais está pendente.
 - Cada requisição gera uma linha de registro com identificador, método, rota, status, duração e papel. Corpo, cookie, chave e texto nunca são registrados.
 - Sem roteador, biblioteca visual ou gerenciador de estado na web: são poucas telas.
 - Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`, com `groq`, `httpx`, `httpx2`, `langsmith` e `pydantic` declarados em `IA/`; `psycopg[binary]` e `python-dotenv`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
