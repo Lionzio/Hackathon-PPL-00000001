@@ -28,7 +28,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 ## Acompanhamento da execução
 
-Última conferência geral: 12/12/2026, 13h21, com a `develop` no commit `fbd7b67`.
+Última conferência geral: 12/12/2026, 14h06, com a `develop` no commit `d08c5be`.
 
 ### Status usados
 
@@ -69,7 +69,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [DAD-01](#dad-01--atualizar-e-publicar-a-especificação) · Atualizar e publicar a especificação | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h18](#dad-01--feita-falta-revisão--12122026-12h18) |
 | [DAD-02](#dad-02--definir-o-banco-e-criar-as-tabelas) · Definir o banco e criar as tabelas | IA e Dados | S0 | Feita, falta revisão | [12/12/2026, 12h25](#dad-02--feita-falta-revisão--12122026-12h25) |
 | [DAD-03](#dad-03--repositórios-de-plano-contas-e-sessões) · Repositórios de plano, contas e sessões | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 12h34](#dad-03--feita-falta-revisão--12122026-12h34) |
-| [IA-01](#ia-01--provedores-e-cadeia-de-atendimento) · Provedores e cadeia de atendimento | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 12h59](#ia-01--feita-falta-revisão--12122026-12h59) |
+| [IA-01](#ia-01--provedores-e-cadeia-de-atendimento) · Provedores e cadeia de atendimento | IA e Dados | S1 | Feita, falta revisão | [12/12/2026, 14h06](#ia-01--feita-falta-revisão--12122026-14h06) |
 | [DAD-04](#dad-04--cenário-fictício-e-contas-de-demonstração) · Cenário fictício e contas de demonstração | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h53](#dad-04--feita-falta-revisão--12122026-12h53) |
 | [IA-02](#ia-02--contexto-do-chatbot-por-permissão) · Contexto do chatbot por permissão | IA e Dados | S2 | Parcial | [12/12/2026, 12h57](#ia-02--parcial--12122026-12h57) |
 | [IA-03](#ia-03--validação-e-respostas-determinísticas) · Validação e respostas determinísticas | IA e Dados | S2 | Feita, falta revisão | [12/12/2026, 12h59](#ia-03--feita-falta-revisão--12122026-12h59) |
@@ -79,7 +79,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
 | [INT-02](#int-02--validar-o-clone-limpo-e-o-fluxo-completo) · Validar o clone limpo e o fluxo completo | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#int-02--parcial--12122026-12h57) |
 
-"Sem registro" não quer dizer que a pessoa não começou. Quer dizer que, até 13h21, não havia commit, branch nem aviso sobre a tarefa.
+"Sem registro" não quer dizer que a pessoa não começou. Quer dizer que, até 14h06, não havia commit nem aviso sobre a tarefa. A BE-03 já tem branch no GitHub, criada pelo Backend, mas ainda sem commits próprios.
 
 ### Registros
 

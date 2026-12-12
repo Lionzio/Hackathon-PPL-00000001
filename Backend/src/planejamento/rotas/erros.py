@@ -1,6 +1,6 @@
 """Formato único de erro da API."""
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -27,6 +27,14 @@ def _status(erro: ErroDeNegocio) -> int:
 
 
 def registrar_erros(app: FastAPI) -> None:
+    @app.exception_handler(HTTPException)
+    async def erro_http(_: Request, erro: HTTPException) -> JSONResponse:
+        if isinstance(erro.detail, dict) and "codigo" in erro.detail:
+            corpo = erro.detail
+        else:
+            corpo = {"codigo": "erro_http", "mensagem": "Não foi possível atender ao pedido."}
+        return JSONResponse(status_code=erro.status_code, content=corpo, headers=erro.headers)
+
     @app.exception_handler(ErroDeNegocio)
     async def erro_de_negocio(_: Request, erro: ErroDeNegocio) -> JSONResponse:
         return _responder(

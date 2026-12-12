@@ -15,6 +15,15 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 ## Registro de prompts
 
+### P27: BE-02 · login, sessão e verificação de permissão
+
+- **Data:** 12/12/2026, 13h51 (horário de Brasília)
+- **Origem:** pedido da função Backend; proto-prompt transcrito da ficha BE-02 em `docs/blueprint-mvp.md`.
+
+````text
+Contexto: matriz de papéis, regras de sessão da seção 5 e rotas existentes. Objetivo: implementar autenticação por cookie e autorização por permissão. Restrições: scrypt da biblioteca padrão; token aleatório, salvo só como hash; papel lido do banco a cada requisição; negar por padrão. Formato: módulos dominio/acesso.py e rotas/sessao.py, com testes por critério.
+````
+
 ### P01: criação do repositório e da estrutura mínima
 
 - **Data:** 12/12/2026, commit às 9h40 (horário de Brasília)
