@@ -2,7 +2,7 @@
 
 from functools import partial
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from planejamento.aplicacao.portas import Relogio
@@ -11,7 +11,8 @@ from planejamento.infra.banco import preparar
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.relogio import RelogioDoSistema
 from planejamento.infra.repositorios_postgres import abrir_repositorios
-from planejamento.rotas import modelos
+from planejamento.rotas import modelos, sessao
+from planejamento.rotas.sessao import exigir
 from planejamento.rotas.erros import Erro, registrar_erros
 
 
@@ -27,7 +28,13 @@ def criar_app(
     app.state.catalogo = CatalogoJson(configuracao.modelos)
 
     registrar_erros(app)
-    app.include_router(modelos.rotas, prefix="/api", responses={422: {"model": Erro}})
+    app.include_router(sessao.rotas, prefix="/api", responses={422: {"model": Erro}})
+    app.include_router(
+        modelos.rotas,
+        prefix="/api",
+        dependencies=[Depends(exigir("plano:ler"))],
+        responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+    )
 
     # A web compilada só existe depois de `npm run build`. Fica por último para
     # não encobrir as rotas da API.
