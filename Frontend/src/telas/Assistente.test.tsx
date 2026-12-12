@@ -141,3 +141,19 @@ test("com a API fora do ar, mantém a pergunta e tenta de novo", async () => {
   expect(screen.queryByText("Fontes")).toBeNull();
   expect(buscar.mock.calls[1]).toEqual(buscar.mock.calls[0]);
 });
+
+test.each([
+  ["groq", "Origem: Groq (IA)"],
+  ["gemini", "Origem: Gemini (IA)"],
+  ["sistema", "Origem: Sistema, sem IA"],
+])("identifica a origem %s, mesmo sem fontes", async (origem, texto) => {
+  const resposta = { id: 8, resposta: "Não encontrei isso nos registros.", fontes: [], origem };
+  vi.stubGlobal("fetch", vi.fn(async () => responder(200, resposta)));
+  render(<Assistente />);
+
+  perguntar("Qual é o telefone da sede?");
+
+  expect(await screen.findByText(texto)).toBeTruthy();
+  expect(screen.getByText("Não encontrei isso nos registros.")).toBeTruthy();
+  expect(screen.queryByText("Fontes")).toBeNull();
+});
