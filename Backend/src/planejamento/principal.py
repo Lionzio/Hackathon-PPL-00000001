@@ -19,7 +19,7 @@ from planejamento.infra.banco import preparar
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.relogio import RelogioDoSistema
 from planejamento.infra.repositorios_postgres import abrir_repositorios
-from planejamento.rotas import assistente, modelos, plano, sessao
+from planejamento.rotas import assistente, modelos, plano, plano_de_acao, sessao
 from planejamento.rotas.sessao import exigir
 from planejamento.rotas.erros import Erro, registrar_erros
 
@@ -60,6 +60,11 @@ def criar_app(
     # Cada rota do plano e do assistente exige a própria permissão.
     app.include_router(
         plano.rotas,
+        prefix="/api",
+        responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+    )
+    app.include_router(
+        plano_de_acao.rotas,
         prefix="/api",
         responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
     )
