@@ -28,7 +28,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 ## Acompanhamento da execução
 
-Última conferência geral: 12/12/2026, 13h22, com a `develop` no commit `0f9389a`.
+Última conferência geral: 12/12/2026, 13h21, com a `develop` no commit `fbd7b67`.
 
 ### Status usados
 
@@ -59,7 +59,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Sem registro | — |
 | [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Sem registro | — |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
-| [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h22](#be-01--parcial--12122026-13h22) |
+| [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
 | [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Sem registro | — |
 | [BE-03](#be-03--regras-e-rotas-da-entrevista-e-das-metas) · Regras e rotas da entrevista e das metas | Backend | S1 | Sem registro | — |
 | [BE-04](#be-04--plano-de-ação-e-tarefas-da-semana) · Plano de ação e tarefas da semana | Backend | S2 | Sem registro | — |
@@ -79,18 +79,18 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [INT-01](#int-01--integrar-login-entrevista-e-matriz) · Integrar login, entrevista e matriz | Backend | S1 | Sem registro | — |
 | [INT-02](#int-02--validar-o-clone-limpo-e-o-fluxo-completo) · Validar o clone limpo e o fluxo completo | IA e Dados | S3 | Parcial | [12/12/2026, 12h57](#int-02--parcial--12122026-12h57) |
 
-"Sem registro" não quer dizer que a pessoa não começou. Quer dizer que, até 13h22, não havia commit, branch nem aviso sobre a tarefa.
+"Sem registro" não quer dizer que a pessoa não começou. Quer dizer que, até 13h21, não havia commit, branch nem aviso sobre a tarefa.
 
 ### Registros
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
 
-#### BE-01 · Parcial · 12/12/2026, 13h22
+#### BE-01 · Parcial · 12/12/2026, 13h21
 
 - **Responsável:** Backend. Registro feito pela coordenação, a partir do código.
 - **O que foi feito:** modelos de entrada e saída de todas as áreas do contrato, com o tipo de fonte `painel`. As rotas ainda não usam esses modelos, e a API continua com uma só rota, `/api/modelos`.
 - **Como foi feito:** classes Pydantic em `Backend/src/planejamento/rotas/contrato.py`. A abordagem deve ser completada por quem executou.
-- **Evidência:** commit `73f47ad`, na branch da BE-01 no GitHub, **ainda fora da `develop`**. Em uma cópia, a junção com a `develop` não teve conflito, e 168 testes da API passaram às 13h22.
+- **Evidência:** commit `73f47ad`, já na `develop` pelo PR 1 (`fbd7b67`). Com tudo junto, 168 testes da API passaram às 13h21, e o OpenAPI gerado só tem `/api/modelos`.
 - **Pendência:** a ficha pede o OpenAPI completo, com respostas de exemplo. Sem as rotas, `npm run tipos` ainda não gera os tipos de que o frontend precisa.
 - **Próximo passo:** criar as rotas com a resposta de exemplo da especificação.
 
@@ -199,7 +199,7 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 
 ### Mudanças desde o PDF
 
-| Ponto do PDF | Como está em 12/12/2026, 13h22 | Onde conferir |
+| Ponto do PDF | Como está em 12/12/2026, 13h21 | Onde conferir |
 | --- | --- | --- |
 | Resumo e seção 4.2: `IA/` só com README, 57 testes na API | `IA/` tem código; 168 testes na API e 186 em `IA/` | Commit `0f9389a` |
 | Seção 5.6: gatilhos G3 e G5 | G3 inclui outros erros 4xx; G5 inclui o erro 400 por chave inválida | Especificação, H8 |
