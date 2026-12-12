@@ -54,7 +54,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
 | [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Parcial | [12/12/2026, 14h38](#fe-02--parcial--12122026-14h38) |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h43](#fe-03--feita-falta-revisão--12122026-14h43) |
-| [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-04--feita-falta-revisão--12122026-14h43) |
+| [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-04--feita-falta-revisão--12122026-14h45) |
 | [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-05--feita-falta-revisão--12122026-14h43) |
 | [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-06--feita-falta-revisão--12122026-14h43) |
 | [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-07--feita-falta-revisão--12122026-14h45) |
@@ -244,6 +244,15 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** `Backend/tests/test_contas.py`: 6 testes passaram. `python -m compileall -q` nos módulos alterados passou.
 - **Bloqueio:** a suíte completa não pôde ser executada por falta de `POSTGRES_PASSWORD` em `Backend/.env`; 80 casos que precisam da configuração falharam na preparação. Na execução completa, 119 passaram; entre os 3 resultados marcados como falha, um era expectativa do teste novo já corrigida, e dois são testes de configuração afetados pela mesma ausência.
 - **Próximo passo:** revisão por outra pessoa e execução da suíte completa com a configuração PostgreSQL local.
+
+#### FE-04 · Feita, falta revisão · 12/12/2026, 14h45
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** a tela Semana: gerar o plano por modelo e data do evento; grupos "Para reprogramar", "Atrasadas" e "Nesta semana"; troca de semana; avanço por objetivo; plano completo por semana; concluir, reabrir e informar nova data. Consulta vê tudo, sem os controles de alterar.
+- **Como foi feito:** a tela lê `/sessao`, `/plano` e `/semana` juntos e os recarrega depois de cada mudança. A nova situação aparece durante o envio e volta à anterior na falha, com "Tentar de novo" (CA4.3). As contas com datas usam UTC, para o fuso não mudar o dia. Sem dependências novas.
+- **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida.
+- **Atenção:** a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. Sem sessão, a tela mostra "Entre para continuar.".
+- **Próximo passo:** revisão por outra pessoa e repetir o percurso a partir da tela de login (FE-01).
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 
