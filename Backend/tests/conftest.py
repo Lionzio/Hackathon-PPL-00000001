@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import pytest
+from assistente_ia.contrato import ConfiguracaoDaIA
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from psycopg import sql
@@ -44,7 +45,10 @@ def banco() -> Iterator[str]:
 
 @pytest.fixture
 def configuracao(banco: str, tmp_path: Path) -> Configuracao:
-    return replace(ler_configuracao(), banco=banco, web=tmp_path / "sem-web")
+    # Sem chaves: nenhum teste chama um provedor de verdade.
+    return replace(
+        ler_configuracao(), banco=banco, web=tmp_path / "sem-web", ia=ConfiguracaoDaIA()
+    )
 
 
 @pytest.fixture

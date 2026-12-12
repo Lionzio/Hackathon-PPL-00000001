@@ -7,6 +7,7 @@ from datetime import date, datetime
 from typing import Protocol
 
 from planejamento.dominio.conta import Conta, EventoDeAuditoria, Sessao
+from planejamento.dominio.interacao import Interacao, Metricas
 from planejamento.dominio.modelo import Modelo
 from planejamento.dominio.plano import Meta, Objetivo, Plano
 from planejamento.dominio.registro import Registro
@@ -127,6 +128,18 @@ class RepositorioDeAuditoria(Protocol):
         ...
 
 
+class RepositorioDeInteracoes(Protocol):
+    def incluir(self, interacao: Interacao) -> Interacao:
+        """Se a sessão já terminou, grava sem ela."""
+        ...
+
+    def avaliar(self, id: int, sessao: str, util: bool) -> bool:
+        """Marca só se a interação for dessa sessão. Devolve se marcou."""
+        ...
+
+    def medir(self) -> Metricas: ...
+
+
 @dataclass(frozen=True)
 class Repositorios:
     """Repositórios que participam da mesma transação."""
@@ -136,6 +149,7 @@ class Repositorios:
     contas: RepositorioDeContas
     sessoes: RepositorioDeSessoes
     auditoria: RepositorioDeAuditoria
+    interacoes: RepositorioDeInteracoes
 
 
 # Uso: `with abrir_repositorios() as repositorios: ...`, uma vez por caso de uso.

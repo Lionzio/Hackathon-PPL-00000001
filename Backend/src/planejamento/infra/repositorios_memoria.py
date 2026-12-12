@@ -11,6 +11,7 @@ from planejamento.aplicacao.portas import Repositorios
 from planejamento.dominio.busca import radicais
 from planejamento.dominio.conta import Conta, EventoDeAuditoria, Papel, Sessao
 from planejamento.dominio.erros import Conflito
+from planejamento.dominio.interacao import Interacao, Metricas, medir
 from planejamento.dominio.plano import Meta, Objetivo, Plano
 from planejamento.dominio.registro import Registro
 from planejamento.dominio.tarefa import Tarefa
@@ -26,6 +27,7 @@ class _Dados:
     contas: dict[int, Conta] = field(default_factory=dict)
     sessoes: dict[str, Sessao] = field(default_factory=dict)
     auditoria: list[EventoDeAuditoria] = field(default_factory=list)
+    interacoes: dict[int, Interacao] = field(default_factory=dict)
 
 
 def _incluir(itens: dict, item):
@@ -157,6 +159,11 @@ class SessoesEmMemoria:
         self._dados.sessoes = {
             token: sessao for token, sessao in self._dados.sessoes.items() if condicao(sessao)
         }
+        # Como no banco, o fim da sessão desliga as interações dela (RN33).
+        self._dados.interacoes = {
+            id: i if i.sessao in self._dados.sessoes else replace(i, sessao=None)
+            for id, i in self._dados.interacoes.items()
+        }
 
     def incluir(self, sessao: Sessao) -> None:
         self._dados.sessoes[sessao.token_hash] = sessao
@@ -165,7 +172,7 @@ class SessoesEmMemoria:
         return self._dados.sessoes.get(token_hash)
 
     def excluir(self, token_hash: str) -> None:
-        self._dados.sessoes.pop(token_hash, None)
+        self._manter(lambda sessao: sessao.token_hash != token_hash)
 
     def excluir_da_conta(self, conta_id: int) -> None:
         self._manter(lambda sessao: sessao.conta_id != conta_id)
@@ -192,6 +199,26 @@ class AuditoriaEmMemoria:
         return eventos[:limite]
 
 
+class InteracoesEmMemoria:
+    def __init__(self, dados: _Dados) -> None:
+        self._dados = dados
+
+    def incluir(self, interacao: Interacao) -> Interacao:
+        if interacao.sessao not in self._dados.sessoes:
+            interacao = replace(interacao, sessao=None)
+        return _incluir(self._dados.interacoes, interacao)
+
+    def avaliar(self, id: int, sessao: str, util: bool) -> bool:
+        interacao = self._dados.interacoes.get(id)
+        if interacao is None or interacao.sessao != sessao:
+            return False
+        self._dados.interacoes[id] = replace(interacao, util=util)
+        return True
+
+    def medir(self) -> Metricas:
+        return medir(self._dados.interacoes.values())
+
+
 class BancoEmMemoria:
     """Cumpre `AbrirRepositorios`. Trabalha em uma cópia, aceita só se não houver erro."""
 
@@ -207,5 +234,6 @@ class BancoEmMemoria:
             contas=ContasEmMemoria(dados),
             sessoes=SessoesEmMemoria(dados),
             auditoria=AuditoriaEmMemoria(dados),
+            interacoes=InteracoesEmMemoria(dados),
         )
         self._dados = dados

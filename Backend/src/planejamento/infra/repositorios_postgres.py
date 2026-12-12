@@ -2,6 +2,7 @@
 
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
+from dataclasses import replace
 from datetime import datetime
 
 from psycopg import Connection, Cursor, errors
@@ -11,6 +12,7 @@ from planejamento.aplicacao.portas import Repositorios
 from planejamento.dominio.busca import normalizar
 from planejamento.dominio.conta import Acao, Conta, EventoDeAuditoria, Papel, Sessao
 from planejamento.dominio.erros import Conflito
+from planejamento.dominio.interacao import ORIGENS, Interacao, Metricas
 from planejamento.dominio.plano import Meta, Objetivo, Plano
 from planejamento.dominio.registro import Registro, TipoDeRegistro
 from planejamento.dominio.tarefa import Situacao, Tarefa
@@ -366,6 +368,63 @@ class AuditoriaPostgres:
         return [EventoDeAuditoria(**{**linha, "acao": Acao(linha["acao"])}) for linha in linhas]
 
 
+class InteracoesPostgres:
+    def __init__(self, conexao: Conexao) -> None:
+        self._conexao = conexao
+
+    def incluir(self, interacao: Interacao) -> Interacao:
+        # A sessão pode terminar durante a resposta. Se terminou, a consulta devolve
+        # nulo; se ainda existe, ela fica reservada até o fim da gravação.
+        linha = self._conexao.execute(
+            "INSERT INTO interacoes_ia (sessao, quando, papel, origem, gatilhos, latencia_ms,"
+            " tokens_entrada, tokens_saida, custo_usd, fontes, util)"
+            " VALUES ((SELECT token_hash FROM sessoes WHERE token_hash = %s FOR KEY SHARE),"
+            " %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id, sessao",
+            (
+                interacao.sessao,
+                interacao.quando,
+                interacao.papel,
+                interacao.origem,
+                list(interacao.gatilhos),
+                interacao.latencia_ms,
+                interacao.tokens_entrada,
+                interacao.tokens_saida,
+                interacao.custo_usd,
+                list(interacao.fontes),
+                interacao.util,
+            ),
+        ).fetchone()
+        return replace(interacao, **linha)
+
+    def avaliar(self, id: int, sessao: str, util: bool) -> bool:
+        cursor = self._conexao.execute(
+            "UPDATE interacoes_ia SET util = %s WHERE id = %s AND sessao = %s",
+            (util, id, sessao),
+        )
+        return cursor.rowcount == 1
+
+    def medir(self) -> Metricas:
+        totais = self._conexao.execute(
+            "SELECT COUNT(*) AS interacoes, COUNT(util) AS avaliadas,"
+            " COUNT(*) FILTER (WHERE util) AS uteis,"
+            " COALESCE(SUM(custo_usd), 0) AS custo_total_usd,"
+            " percentile_disc(0.95) WITHIN GROUP (ORDER BY latencia_ms) AS latencia_p95_ms"
+            " FROM interacoes_ia"
+        ).fetchone()
+        por_origem = self._contar("SELECT origem AS nome FROM interacoes_ia")
+        return Metricas(
+            **totais,
+            por_origem={origem: por_origem.get(origem, 0) for origem in ORIGENS},
+            por_gatilho=self._contar("SELECT unnest(gatilhos) AS nome FROM interacoes_ia"),
+        )
+
+    def _contar(self, nomes: str) -> dict[str, int]:
+        linhas = self._conexao.execute(
+            f"SELECT nome, COUNT(*) AS n FROM ({nomes}) AS nomes GROUP BY nome ORDER BY nome"
+        )
+        return {linha["nome"]: linha["n"] for linha in linhas}
+
+
 @contextmanager
 def abrir_repositorios(banco: str) -> Iterator[Repositorios]:
     """Abre os repositórios em uma só transação."""
@@ -376,4 +435,5 @@ def abrir_repositorios(banco: str) -> Iterator[Repositorios]:
             contas=ContasPostgres(conexao),
             sessoes=SessoesPostgres(conexao),
             auditoria=AuditoriaPostgres(conexao),
+            interacoes=InteracoesPostgres(conexao),
         )

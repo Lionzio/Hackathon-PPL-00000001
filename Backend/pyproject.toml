@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "API do protótipo de planejamento para a ONG Juntas Somos Mais Fortes"
 requires-python = ">=3.12"
 dependencies = [
+    "assistente-ia",
     "fastapi>=0.168.0",
     "psycopg[binary]>=3.3.10",
     "python-dotenv>=1.2.4",
@@ -19,6 +20,9 @@ packages = ["src/planejamento"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.uv.sources]
+assistente-ia = { path = "../IA", editable = true }
 
 [dependency-groups]
 dev = [
