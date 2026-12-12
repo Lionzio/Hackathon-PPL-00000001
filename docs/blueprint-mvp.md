@@ -51,7 +51,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [NEG-04](#neg-04--aceite-de-produto-e-teste-com-pessoa-externa) · Aceite de produto e teste com pessoa externa | Negócios | S3 | Sem registro | — |
 | [NEG-05](#neg-05--enviar-a-entrega) · Enviar a entrega | Negócios | S4 | Sem registro | — |
 | [NEG-06](#neg-06--preparar-a-defesa-com-star) · Preparar a defesa com STAR | Negócios | S5 | Sem registro | — |
-| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Sem registro | — |
+| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
 | [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Sem registro | — |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Sem registro | — |
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Sem registro | — |
@@ -85,7 +85,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
-O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+O mais recente vem primeiro. A referência histórica a "testes da `develop`" aponta para o commit `0f9389a`. Às 13h10, passaram 168 testes da API e 186 de `IA/`. Os 4 testes da web passaram às 13h01 e cobrem a base anterior à FE-01.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 
@@ -121,6 +121,15 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** commit `6d23115`. Passaram 186 testes da API, com PostgreSQL, e 4 da web. Um deles percorre todas as rotas do OpenAPI e espera 401. Em um esquema temporário, entrar, consultar e sair funcionaram pela API e pelo Vite.
 - **Atenção:** a tela Semana recebe 401 até a tela de login existir (FE-01). Em `Frontend/src/api/cliente.ts`, `pedir` ainda não aceita `DELETE` nem resposta sem corpo, e sair usa os dois.
 - **Próximo passo:** o Backend revisa as correções. A FE-01 e a parte da IA-04 que dependia do login podem começar.
+
+#### FE-01 · Parcial · 12/12/2026, 14h12
+
+- **Responsável:** Frontend.
+- **O que foi feito:** tela de login, recuperação e encerramento de sessão, menu baseado nas permissões retornadas pela API e retorno ao login quando uma chamada autenticada recebe 401.
+- **Como foi feito:** `Login.tsx` usa Campo e Botao. `useSessao.ts` segue o formato de `GET`, `POST` e `DELETE /api/sessao` da especificação. A API gerencia o cookie. A interface guarda os dados da sessão em memória e limpa o campo de senha após erro. Assistente e Acesso aparecem como telas em construção para os papéis autorizados.
+- **Evidência:** `npm test` com 15 testes aprovados e `npm run build` com compilação aprovada. Os testes de componente simulam a API e cobrem os três papéis, as credenciais recusadas, a saída 204, a expiração durante a consulta da Semana e um 401 tardio depois de novo login.
+- **Bloqueio na branch original:** a API publicava apenas `/api/modelos`. O navegador de controle estava indisponível para conferir o layout em 360 px.
+- **Próximo passo:** conferir o login com as contas e o cookie da BE-02, agora publicada na `develop`, e testar o layout em 360 px.
 
 #### Conferência geral · 12/12/2026, 14h06
 

@@ -12,6 +12,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 |---|---|---|
 | Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
+| OpenAI Codex | GPT-6 | Tela de login e navegação por permissão (P31) |
 
 ## Registro de prompts
 
@@ -870,6 +871,15 @@ Entregue três seções em Markdown:
 Sim, corrija e junte
 ```
 
+### P31: tela de login e navegação por permissão
+
+- **Data:** 12/12/2026, às 14h
+- **Origem:** pedido da equipe à sessão de Frontend, após a apresentação do plano da FE-01.
+
+```text
+Você é um desenvolvedor front-end, use as informações em todos os arquivos md e a cada plano de execução criado cheque comigo se o resultado está correto e siga com o plano inicia de FE-01
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -1033,3 +1043,9 @@ Sim, corrija e junte
 
 - **Resultado:** login ajustado para o assistente, a web e o formato único de erro (`6d23115`).
 - **Testes:** 186 da API e 4 da web passaram. Entrar, consultar e sair funcionaram pela API e pelo Vite.
+
+### P31
+
+- **Resultado:** formulário de login, recuperação e encerramento de sessão, navegação por permissão e retorno ao login após 401 em uma tela autenticada. A interface segue o contrato de sessão documentado.
+- **Conferido:** 15 testes do Frontend passaram com chamadas simuladas e a aplicação compilou.
+- **Pendência:** revisão da equipe, checagem em 360 px e integração com a rota de sessão e seus tipos gerados pelo OpenAPI.
