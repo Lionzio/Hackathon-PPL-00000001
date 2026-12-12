@@ -6,6 +6,7 @@ from enum import StrEnum
 from typing import Protocol
 
 LIMITE_DA_PERGUNTA = 500
+LIMITE_DA_META = 500
 LIMITE_DA_RESPOSTA = 800
 LIMITE_DE_ITENS = 8
 LIMITE_DO_CONTEXTO = 4_000
@@ -106,6 +107,18 @@ class Atendimento:
 
 
 @dataclass(frozen=True)
+class Sugestao:
+    """Nova redação de uma meta (H7). Só substitui a original se a pessoa aceitar."""
+
+    texto: str | None
+    """`None` quando não há sugestão válida: o texto original permanece."""
+    origem: Origem
+    gatilhos: tuple[Gatilho, ...]
+    latencia_ms: int
+    consumos: tuple[Consumo, ...]
+
+
+@dataclass(frozen=True)
 class TextoGerado:
     """Texto sem tratamento, como o provedor devolveu."""
 
@@ -161,3 +174,6 @@ ResponderPorRegra = Callable[[Pedido], RespostaGerada]
 
 # O que o Backend chama, depois de buscar o contexto.
 Atender = Callable[[Pedido], Atendimento]
+
+# Recebe a descrição da meta e o título do objetivo.
+Sugerir = Callable[[str, str], Sugestao]

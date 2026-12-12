@@ -120,8 +120,8 @@ def _numeros_conferem(
     for identificador in itens:
         texto = re.sub(rf"(?<!\w){re.escape(identificador)}(?!\d)", " ", texto)
 
-    datas, resto = _separar_datas(texto)
-    datas_do_contexto, resto_do_contexto = _separar_datas(contexto)
+    datas, resto = separar_datas(texto)
+    datas_do_contexto, resto_do_contexto = separar_datas(contexto)
 
     for dia, mes, ano in datas:
         if not any(
@@ -129,7 +129,7 @@ def _numeros_conferem(
         ):
             return False
 
-    permitidos = _numeros(resto_do_contexto)
+    permitidos = extrair_numeros(resto_do_contexto)
     permitidos |= {Decimal(a) for _, _, a in datas_do_contexto if a is not None}
     dias = {d for d, _, _ in datas_do_contexto}
     resto = re.sub(
@@ -144,10 +144,10 @@ def _numeros_conferem(
         return achado[2] if int(achado[1]) == total else achado[0]
 
     resto = _CONTAGEM.sub(conferir_contagem, resto)
-    return _numeros(resto) <= permitidos
+    return extrair_numeros(resto) <= permitidos
 
 
-def _separar_datas(texto: str) -> tuple[list[tuple[int, int, int | None]], str]:
+def separar_datas(texto: str) -> tuple[list[tuple[int, int, int | None]], str]:
     """Devolve as datas como (dia, mês, ano) e o texto sem elas."""
     texto = _trocar_extenso(normalizar(texto))
     datas = []
@@ -176,7 +176,7 @@ def _trocar_extenso(texto: str) -> str:
     return _SIMPLES.sub(lambda m: str(_EXTENSO[m[1]]), texto)
 
 
-def _numeros(texto: str) -> set[Decimal]:
+def extrair_numeros(texto: str) -> set[Decimal]:
     return {
         Decimal(n.replace(".", "").replace(",", ".")) for n in _NUMERO.findall(texto)
     }

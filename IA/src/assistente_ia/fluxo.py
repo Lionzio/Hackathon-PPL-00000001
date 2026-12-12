@@ -4,7 +4,7 @@ import json
 import logging
 import operator
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from typing import Annotated, TypedDict
 
@@ -63,14 +63,32 @@ class _Estado(TypedDict, total=False):
     consumos: Annotated[list[Consumo], operator.add]
 
 
+def _montar_conteudo(pedido: Pedido) -> str:
+    return json.dumps(
+        {
+            "pergunta": pedido.pergunta,
+            "contexto": [
+                {"id": item.id, "titulo": item.titulo, "texto": item.texto}
+                for item in pedido.contexto
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+
 def criar_atendente(
     provedores: Sequence[ProvedorDeTexto],
     tem_dado_pessoal: TemDadoPessoal,
     resposta_para_dado_pessoal: RespostaGerada,
     validar: Validar,
     responder_por_regra: ResponderPorRegra,
+    instrucoes: str = INSTRUCOES,
+    montar_conteudo: Callable[[Pedido], str] = _montar_conteudo,
 ) -> Atender:
-    """Monta o fluxo uma vez. A função devolvida pode atender várias pessoas ao mesmo tempo."""
+    """Monta o fluxo uma vez. A função devolvida pode atender várias pessoas ao mesmo tempo.
+
+    `instrucoes` e `montar_conteudo` só mudam na sugestão de redação (MS-7).
+    """
 
     def verificar(estado: _Estado) -> _Estado:
         if tem_dado_pessoal(estado["pedido"].pergunta):
@@ -102,7 +120,7 @@ def criar_atendente(
             "gerada": None,
         }
         try:
-            gerado = provedor.gerar(INSTRUCOES, _montar_conteudo(estado["enviavel"]))
+            gerado = provedor.gerar(instrucoes, montar_conteudo(estado["enviavel"]))
         except FalhaDoProvedor as falha:
             _registrar(provedor.origem, falha.gatilho, falha.detalhe, falha.alerta)
             consumos = [falha.consumo] if falha.consumo else []
@@ -172,19 +190,6 @@ def criar_atendente(
         )
 
     return atender
-
-
-def _montar_conteudo(pedido: Pedido) -> str:
-    return json.dumps(
-        {
-            "pergunta": pedido.pergunta,
-            "contexto": [
-                {"id": item.id, "titulo": item.titulo, "texto": item.texto}
-                for item in pedido.contexto
-            ],
-        },
-        ensure_ascii=False,
-    )
 
 
 def _ler(texto: str) -> RespostaGerada | None:
