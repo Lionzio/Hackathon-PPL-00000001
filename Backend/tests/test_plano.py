@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from planejamento.infra.repositorios_memoria import BancoEmMemoria
 from planejamento.rotas.erros import registrar_erros
-from planejamento.rotas.plano import rotas
+from planejamento.rotas.plano import exigir_edicao, exigir_leitura, rotas
 
 
 class _RelogioFixo:
@@ -21,6 +21,9 @@ def cliente_memoria():
     app = FastAPI()
     app.state.abrir_repositorios = BancoEmMemoria()
     app.state.relogio = _RelogioFixo()
+    # Estes testes isolam regras/rotas do plano; BE-02 tem testes próprios de sessão.
+    app.dependency_overrides[exigir_leitura] = lambda: None
+    app.dependency_overrides[exigir_edicao] = lambda: None
     registrar_erros(app)
     app.include_router(rotas, prefix="/api")
     with TestClient(app) as cliente:

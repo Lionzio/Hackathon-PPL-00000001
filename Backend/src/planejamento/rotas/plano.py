@@ -12,8 +12,11 @@ from planejamento.aplicacao.portas import AbrirRepositorios, Relogio
 from planejamento.dominio.plano import Meta, Objetivo, Plano, lacunas, proxima_pergunta
 from planejamento.rotas.erros import Erro
 from planejamento.rotas.contrato import CriarObjetivo, MetaEntrada, RespostaTexto
+from planejamento.rotas.sessao import exigir
 
 rotas = APIRouter(tags=["plano"])
+exigir_leitura = exigir("plano:ler")
+exigir_edicao = exigir("plano:editar")
 
 
 class MetaMatriz(BaseModel):
@@ -94,14 +97,24 @@ def _plano(plano: Plano) -> dict:
             "proxima_pergunta": proxima_pergunta(plano)}
 
 
-@rotas.get("/plano", response_model=PlanoMatriz, responses={422: {"model": Erro}})
+@rotas.get(
+    "/plano",
+    response_model=PlanoMatriz,
+    dependencies=[Depends(exigir_leitura)],
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+)
 def ler(
     abrir: Annotated[AbrirRepositorios, Depends(obter_repositorios)],
 ) -> dict:
     return _plano(casos.ler_plano(abrir))
 
 
-@rotas.put("/entrevista/{pergunta}", response_model=PlanoMatriz, responses={404: {"model": Erro}, 409: {"model": Erro}, 422: {"model": Erro}})
+@rotas.put(
+    "/entrevista/{pergunta}",
+    response_model=PlanoMatriz,
+    dependencies=[Depends(exigir_edicao)],
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 404: {"model": Erro}, 409: {"model": Erro}, 422: {"model": Erro}},
+)
 def responder(
     pergunta: str,
     entrada: RespostaTexto,
@@ -111,7 +124,13 @@ def responder(
     return _plano(casos.responder(abrir, pergunta, entrada.resposta, relogio.hoje()))
 
 
-@rotas.post("/objetivos", status_code=status.HTTP_201_CREATED, response_model=ObjetivoMatriz, responses={422: {"model": Erro}})
+@rotas.post(
+    "/objetivos",
+    status_code=status.HTTP_201_CREATED,
+    response_model=ObjetivoMatriz,
+    dependencies=[Depends(exigir_edicao)],
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 422: {"model": Erro}},
+)
 def criar_objetivo(
     entrada: CriarObjetivo,
     abrir: Annotated[AbrirRepositorios, Depends(obter_repositorios)],
@@ -119,7 +138,13 @@ def criar_objetivo(
     return _objetivo(casos.incluir_objetivo(abrir, entrada.titulo))
 
 
-@rotas.post("/objetivos/{objetivo_id}/metas", status_code=status.HTTP_201_CREATED, response_model=MetaCriada, responses={404: {"model": Erro}, 422: {"model": Erro}})
+@rotas.post(
+    "/objetivos/{objetivo_id}/metas",
+    status_code=status.HTTP_201_CREATED,
+    response_model=MetaCriada,
+    dependencies=[Depends(exigir_edicao)],
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 404: {"model": Erro}, 422: {"model": Erro}},
+)
 def criar_meta(
     objetivo_id: int,
     entrada: MetaEntrada,
@@ -130,7 +155,12 @@ def criar_meta(
     return _meta(meta)
 
 
-@rotas.put("/metas/{meta_id}", response_model=MetaCriada, responses={404: {"model": Erro}, 422: {"model": Erro}})
+@rotas.put(
+    "/metas/{meta_id}",
+    response_model=MetaCriada,
+    dependencies=[Depends(exigir_edicao)],
+    responses={401: {"model": Erro}, 403: {"model": Erro}, 404: {"model": Erro}, 422: {"model": Erro}},
+)
 def atualizar_meta(
     meta_id: int,
     entrada: MetaEntrada,
