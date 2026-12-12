@@ -657,6 +657,15 @@ Se nenhuma decisão ou mensagem for necessária, diga isso explicitamente e info
 
 Depois dos ajustes, a IA perguntou se podia enviar as quatro branches à `develop` e, em seguida, atualizar a especificação e este histórico. A equipe respondeu "Sim, pode enviar" às duas perguntas.
 
+### P23: situação do projeto no charter
+
+- **Data:** 12/12/2026, às 13h10
+- **Origem:** pedido da equipe.
+
+```text
+atualize a situação do projeto no charter
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -781,3 +790,9 @@ Depois dos ajustes, a IA perguntou se podia enviar as quatro branches à `develo
 - **Resultado:** cinco mini-specs revisadas, quatro conflitos entre elas resolvidos e três falhas reproduzidas e corrigidas. As quatro frentes foram juntadas à `develop` no commit `3980e2a`.
 - **Testes depois da junção:** 186 de `IA/`, 130 da API e 4 da web passaram. O `gitleaks` não encontrou segredos nos commits.
 - **Pendência:** o assistente ainda não funciona de ponta a ponta.
+
+### P23
+
+- **Resultado:** `docs/charter.md` separa o que está pronto do que falta, conforme a `develop` no commit `7183469`.
+- **Conferido:** a API tem só a rota `/api/modelos`, e as telas Entrevista, Matriz e Painel ainda não têm função. O documento continua em uma página A4.
+- **Pendência:** atualizar de novo antes da entrega.

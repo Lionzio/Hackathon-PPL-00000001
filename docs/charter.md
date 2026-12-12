@@ -1,7 +1,7 @@
 # Project Charter
 
 **Projeto:** protótipo de planejamento e gestão para a ONG Juntas Somos Mais Fortes, do Recife (Desafio 1).
-**Situação em 12/12/2026:** em desenvolvimento no hackathon. O que já funciona está no [README](../README.md); os detalhes, na [especificação](spec.md).
+**Situação em 12/12/2026, às 13h10:** em desenvolvimento, ainda sem função completa de ponta a ponta. **Pronto:** base da web e da API, banco de dados, cenário fictício, consulta aos modelos de plano e partes internas do assistente. **Falta:** login, entrevista, matriz, semana, painel, assistente nas telas e teste com os provedores de IA. Detalhes: [README](../README.md) e [especificação](spec.md).
 
 ## Problema
 
@@ -26,7 +26,7 @@ Um sistema web em que a gestão responde a perguntas simples e sai com um plano 
 
 - O protótipo usa somente dados fictícios.
 - Funciona em um computador, sem serviço pago: software aberto e camadas gratuitas de IA. Hospedagem e suporte ficam fora desta etapa e terão custo a estimar.
-- A gestão consegue reservar um momento por semana para atualizar as tarefas (a validar com a ONG).
+- A gestão consegue reservar um momento por semana para atualizar as tarefas (a validar).
 - Perguntas, modelos de plano e papéis são propostas da equipe, a validar com a ONG.
 
 ## Riscos
