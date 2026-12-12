@@ -9,6 +9,10 @@ PERGUNTAS = ("missao", "visao", "objetivo", "meta", "medida", "prazo", "responsa
 PERGUNTAS_PULAVEIS = frozenset(("medida", "prazo", "responsavel"))
 
 
+def _vazio(valor: object) -> bool:
+    return valor is None or (isinstance(valor, str) and not valor.strip())
+
+
 def proxima_pergunta(plano: "Plano") -> str | None:
     respondidas = {"missao": plano.missao, "visao": plano.visao}
     primeiro_objetivo = plano.objetivos[0] if plano.objetivos else None
@@ -23,14 +27,13 @@ def proxima_pergunta(plano: "Plano") -> str | None:
     for pergunta in PERGUNTAS:
         if pergunta in plano.perguntas_puladas:
             continue
-        valor = respondidas[pergunta]
-        if valor is None or (isinstance(valor, str) and not valor.strip()):
+        if _vazio(respondidas[pergunta]):
             return pergunta
     return None
 
 
 def lacunas(meta: "Meta") -> list[str]:
-    return [campo for campo, valor in (("medida", meta.medida), ("prazo", meta.prazo), ("responsavel", meta.responsavel)) if valor is None]
+    return [campo for campo, valor in (("medida", meta.medida), ("prazo", meta.prazo), ("responsavel", meta.responsavel)) if _vazio(valor)]
 
 
 @dataclass(frozen=True)
