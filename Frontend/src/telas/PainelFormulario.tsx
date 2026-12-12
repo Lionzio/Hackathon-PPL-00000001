@@ -41,6 +41,16 @@ export function PainelFormulario({ aoSalvar }: { aoSalvar: (tipo: Tipo) => void 
   const [salvo, setSalvo] = useState("");
   const formulario = useRef<HTMLFormElement>(null);
 
+  // O navegador tira o foco do botão desativado. Ao fim do envio, ele volta para lá.
+  useEffect(() => {
+    if (!enviando) return;
+    return () => {
+      if (document.activeElement === document.body) {
+        formulario.current?.querySelector<HTMLElement>('[type="submit"]')?.focus();
+      }
+    };
+  }, [enviando]);
+
   useEffect(() => {
     if (erro?.campo) formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
   }, [erro]);

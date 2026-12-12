@@ -126,10 +126,13 @@ test("registrar atendimento envia o total como número e atualiza o painel", asy
   expect(enviando.disabled).toBe(true);
   expect(enviados).toEqual([{ tipo: "atendimento", data: "2026-12-11", atividade: "Roda de conversa", total: 12 }]);
 
+  // O navegador faz isto sozinho ao desativar o botão; o jsdom, não.
+  enviando.blur();
   liberar(new Response("{}", { status: 201 }));
   expect(await screen.findByText("30")).toBeTruthy();
   expect(screen.getByText("Atendimento registrado.")).toBeTruthy();
   expect(registros()).toHaveLength(2);
+  expect(document.activeElement?.textContent).toBe("Registrar atendimento");
 });
 
 test("ata registrada aparece no painel e no filtro de atas (CA5.1)", async () => {
