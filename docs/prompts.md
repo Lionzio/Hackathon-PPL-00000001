@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05) |
 
 ## Registro de prompts
 
@@ -65,6 +65,73 @@ Como retirar o "Lionzio and Claude" aplicado para qualquer colaborador e qualque
 Sim, pode fazer as duas partes
 ```
 
+### P04: plano do MVP
+
+- **Data:** 12/12/2026, antes da criação do repositório
+- **Origem:** pedido da equipe, na sessão de planejamento. Os nomes dos integrantes foram trocados por marcas entre colchetes.
+
+````text
+PERSONA
+
+Assuma o papel de um líder técnico e gerente de produto com 10 anos de experiência em planejar MVPs para equipes pequenas, estruturar aplicações web com Python e React e transformar requisitos de edital em entregas demonstráveis. Combine gerenciamento de produto e projeto, arquitetura de software, engenharia de IA, engenharia de contexto e Spec-Driven Development (SDD). Escreva em português brasileiro, com linguagem objetiva e decisões justificadas.
+
+CONTEXTO
+
+Recrie o PDF de análise e planejamento para o Desafio 1 aplicado à organização “Juntas somos mais fortes”. O documento será usado pela equipe para decidir o escopo do MVP, distribuir o trabalho e acompanhar a entrega do hackathon.
+
+A equipe tem quatro integrantes:
+- [integrante de negócios] atua em negócios e cuida de produto e projeto.
+- O solicitante, [dev 2] e [dev 3] são responsáveis pelo desenvolvimento e pelos aspectos técnicos.
+
+A stack deve ser baseada em Python, FastAPI, React, Vite, TypeScript, JavaScript, HTML e CSS.
+
+Use o PDF anterior, quando disponível, para recuperar análises e decisões que ainda se apliquem. Use o edital, o enunciado oficial do Desafio 1 e os materiais fornecidos sobre a organização para fundamentar o conteúdo. Se o PDF anterior estiver indisponível e as fontes oficiais forem suficientes, recrie o documento a partir delas. Se faltar uma informação indispensável para identificar o objetivo do desafio ou suas exigências de entrega, reúna os pedidos de informação em uma única mensagem. Registre as demais lacunas como pendências com impacto explícito no plano.
+
+TAREFA
+
+1. Analise a aplicação do desafio à organização. Sintetize o problema, o público-alvo, o resultado esperado e os critérios do edital. Apresente os prós e contras relevantes para a decisão, considerando valor para o público, aderência à organização, disponibilidade de dados, esforço, dependências, riscos e manutenção. Para cada risco material, indique uma mitigação ou uma condição que afete a viabilidade.
+
+2. Defina o MVP e seu design. Descreva a proposta de valor, a jornada principal, os fluxos e as telas necessários, incluindo estados de erro, vazio e carregamento quando aplicáveis. Priorize o que precisa estar pronto para a demonstração e indique o que fica para depois. Defina como a equipe verificará se o MVP atende ao desafio. Vincule métricas, metas e prazos às fontes disponíveis ou apresente-os como propostas a validar.
+
+3. Projete a arquitetura e o monorrepositório. Use Python e FastAPI no backend, React e Vite no frontend e TypeScript como linguagem principal da aplicação web. Explicite o papel de HTML e CSS na interface e o de JavaScript na execução do frontend e nos pontos em que seu uso direto se justificar. Mostre a árvore das pastas essenciais conforme o edital, as responsabilidades dos módulos, o contrato entre frontend e backend e como rodar, testar e integrar a aplicação. Aplique Clean Code, Clean Architecture, SOLID, DRY, KISS, atomização e componentização às decisões concretas de separação de responsabilidades, reuso e manutenção. Justifique qualquer dependência adicional pelo requisito que ela atende.
+
+4. Converta o escopo em especificações e backlog. Identifique e priorize os requisitos funcionais e não funcionais. Escreva histórias de usuário com critérios de aceite verificáveis e vincule cada história aos requisitos correspondentes. Aplique SDD para especificar o comportamento esperado, as interfaces e as falhas relevantes antes da implementação. Defina uma Definition of Done comum à equipe, com revisão, testes, integração e evidência de aceite.
+
+5. Planeje a execução pelos quatro integrantes. Para cada sprint, informe objetivo, tarefas priorizadas, responsável principal, dependências, trabalho que pode correr em paralelo e entregável verificável. Atribua a [integrante de negócios] a priorização do backlog, a validação de produto, o acompanhamento do projeto e a preparação da demonstração. Distribua as tarefas técnicas entre o solicitante, [dev 2] e [dev 3]. Apresente a divisão como proposta se as especialidades individuais não tiverem sido informadas. Priorize a integração de um fluxo completo e use os prazos do edital. Se os prazos estiverem ausentes, planeje por ordem de dependência e sinalize que o calendário está pendente.
+
+6. Delimite o uso de IA. Indique onde a IA pode apoiar o trabalho da equipe, de que contexto precisa e quais saídas exigem revisão humana. Se houver IA no produto, vincule-a a um requisito e especifique entradas, fontes de contexto, permissões, critérios de avaliação e comportamento em caso de falha. Justifique sua inclusão no MVP com base no desafio, no edital e no esforço disponível.
+
+RESTRIÇÕES
+
+- Mantenha o escopo no Desafio 1 e na organização indicada.
+- Evite inventar características da organização, dados, prazos, critérios do edital ou competências individuais da equipe. Identifique fatos, decisões propostas e pendências.
+- Cite o item, a seção ou a página do edital que fundamenta cada exigência relevante.
+- Evite repetir o backlog no plano de sprints. Use os identificadores das histórias e dos requisitos para relacionar as seções.
+- Mantenha o detalhamento técnico suficiente para a equipe começar a trabalhar. Evite implementar a solução ou incluir código de produção no PDF.
+
+FORMATO DE SAÍDA
+
+Gere e anexe um único PDF em português brasileiro, com texto pesquisável e cerca de 4 a 6 páginas. Organize o documento nesta ordem:
+
+1. Análise do desafio na organização e quadro de prós, contras e riscos.
+2. MVP, design e fluxo de demonstração.
+3. Stack, arquitetura e árvore do monorrepositório.
+4. Requisitos, histórias de usuário e critérios de aceite.
+5. Sprints, responsáveis, dependências e Definition of Done.
+6. Uso de IA e pendências que afetam o plano.
+
+Use tabelas compactas para o backlog e as sprints. Antes de entregar, confira se cada requisito obrigatório tem uma entrega planejada, se cada tarefa tem um responsável e se o fluxo de demonstração pode ser verificado pelos critérios de aceite.
+````
+
+### P05: especificação
+
+- **Data:** 12/12/2026, às 9h51
+- **Origem:** a IA propôs escrever `docs/spec.md` com os requisitos, os critérios de aceite, o contrato da API, as perguntas da entrevista e as etapas dos três modelos. A equipe respondeu:
+
+```text
+Sim, pode escrever
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -72,6 +139,7 @@ Sim, pode fazer as duas partes
 - **Resultado:** commit `ac1fb79`, com `README.md`, `LICENSE`, `.gitignore`, `docs/LICENSE`, `docs/spec.md`, `docs/prompts.md` e `docs/charter.md`. Nenhum código de aplicação foi criado.
 - **Conferido:** repositório público, branch padrão `main`, sete arquivos presentes no GitHub e clone local sincronizado. O `gitleaks` não encontrou segredos nos arquivos do commit.
 - **Pendência:** o link do modelo oficial não foi encontrado nos materiais disponíveis, e o repositório foi criado sem ele. O item 7.2 do edital pode exigir recriá-lo.
+- **Decisão posterior da equipe:** o kit do participante são as informações do guia e do edital, sem um repositório fixo a copiar. Este repositório segue a estrutura mínima do item 7.2.
 
 ### P02
 
@@ -82,3 +150,15 @@ Sim, pode fazer as duas partes
 - **Resultado:** hook `.githooks/commit-msg`, configuração `.claude/settings.json` e instrução de ativação no `README.md`. Os dois primeiros commits foram reescritos sem a linha de coautoria, com autor, datas e arquivos preservados; só o código do commit citado no P01 mudou, de `4aac5e3` para `ac1fb79`.
 - **Conferido:** em um repositório temporário, o hook retirou as linhas de Claude, Copilot, Cursor e de um coautor humano, manteve texto comum que cita essas expressões e o Git recusou uma mensagem que só tinha coautoria.
 - **Limites:** o hook precisa ser ativado em cada clone e não atua em commits feitos pelo site do GitHub nem com `--no-verify`.
+
+### P04
+
+- **Resultado:** PDF de cinco páginas com análise, MVP, arquitetura, histórias e sprints, mantido fora deste repositório.
+- **Conferido:** as 21 tarefas têm responsável, os requisitos obrigatórios têm tarefa e as cenas da demonstração apontam para critérios de aceite.
+
+### P05
+
+- **Resultado:** `docs/spec.md` com 22 regras de negócio, 23 critérios de aceite e o contrato da API. Ainda não há código.
+- **Mudanças em relação ao plano:** uma única operação para responder à entrevista; perguntas que podem ser puladas (CA1.4); plano agrupado por semana (CA3.4); nova data para tarefas a reprogramar (CA4.4); atividade no relatório de atendimento.
+- **Conferido por script:** exemplos JSON válidos, datas do exemplo de referência, sequência das regras e critérios citados no roteiro.
+- **Pendência:** validação de produto das decisões V1 a V6.
