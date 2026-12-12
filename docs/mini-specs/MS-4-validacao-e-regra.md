@@ -52,7 +52,7 @@ Só formata o contexto recebido. Cada item vira `- titulo: texto`, sob o cabeça
 | Intenção | Texto |
 |---|---|
 | `semana` | "Tarefas para acompanhar:" |
-| `lacunas` | "O que falta nas metas:" |
+| `lacunas` | "Metas e o que falta:" |
 | `avanco` | "Avanço dos objetivos:" |
 | `atendimentos` | "Atendimentos registrados:" |
 | `registros` | "Registros encontrados:" (até 3) |
