@@ -55,7 +55,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Parcial | [12/12/2026, 14h38](#fe-02--parcial--12122026-14h38) |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h43](#fe-03--feita-falta-revisão--12122026-14h43) |
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-04--feita-falta-revisão--12122026-14h45) |
-| [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-05--feita-falta-revisão--12122026-14h43) |
+| [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h47](#fe-05--feita-falta-revisão--12122026-14h47) |
 | [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-06--feita-falta-revisão--12122026-14h43) |
 | [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-07--feita-falta-revisão--12122026-14h45) |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
@@ -253,6 +253,15 @@ O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os exe
 - **Evidência:** commits `5595772` e `092127f`; 14 testes da web passaram, 12 deles da tela, com API simulada; `npm run build` sem erros. No navegador, com a API real e um PostgreSQL descartável, foram conferidos CA3.1, CA3.4, CA4.1 a CA4.4, a recusa de data de evento passada, o papel Consulta, 360 px e o uso do teclado. Essa conferência revelou a perda do foco depois de cada mudança, já corrigida.
 - **Atenção:** a tela de login ainda não estava na branch, e a sessão foi aberta direto pela rota. Sem sessão, a tela mostra "Entre para continuar.".
 - **Próximo passo:** revisão por outra pessoa e repetir o percurso a partir da tela de login (FE-01).
+
+#### FE-05 · Feita, falta revisão · 12/12/2026, 14h47
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** tela Painel com total geral de atendimentos, avanço dos objetivos, metas com situação, lacunas, prazo, medida e resultado, registros com filtro por tipo e formulário de ata e atendimento.
+- **Como foi feito:** a tela lê `GET /sessao` e `GET /painel` e mostra formulário e registros conforme as permissões. A ordem, as lacunas e o avanço vêm da API. O total só aceita algarismos e vai como número; os outros erros vêm da API e aparecem no campo indicado. Depois de salvar, o painel é lido de novo. As datas são formatadas sem `Date`, para não mudar o dia pelo fuso.
+- **Evidência:** commits `0696547`, `fc442b0` e `069e456`; `npm test` com 18 testes aprovados, 14 deles do painel; `npm run build` sem erro; conferência no navegador com a API real e banco descartável, em 360 px, com as contas Gestão e Consulta. Menu, ata, atendimento e filtro também foram usados só pelo teclado, com o foco visível.
+- **Pendência:** a API desligada foi testada só com `fetch` falso.
+- **Próximo passo:** revisão de outra pessoa.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 

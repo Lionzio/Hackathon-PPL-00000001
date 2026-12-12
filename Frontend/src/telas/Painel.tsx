@@ -45,6 +45,14 @@ export function Painel() {
   const carregando = painel.estado.situacao === "carregando";
   const dados = painel.estado.situacao === "pronto" ? painel.estado.dados : carregando ? anterior : null;
 
+  const consultas = [painel, sessao];
+  const mensagemDeErro = consultas.map(({ estado }) => (estado.situacao === "erro" ? estado.mensagem : "")).find(Boolean);
+
+  /** Refaz tudo o que falhou, com um só clique. */
+  function tentarDeNovo() {
+    consultas.filter(({ estado }) => estado.situacao === "erro").forEach((consulta) => consulta.tentarDeNovo());
+  }
+
   function aoSalvar(tipo: Tipo) {
     // O registro novo não pode ficar escondido pelo filtro.
     setFiltro((atual) => (atual === tipo ? atual : "todos"));
@@ -57,14 +65,9 @@ export function Painel() {
       {(carregando || sessao.estado.situacao === "carregando") && (
         <p role="status">{dados ? "Carregando os dados atualizados…" : "Carregando…"}</p>
       )}
-      {painel.estado.situacao === "erro" && (
+      {mensagemDeErro && (
         <div className={estilos.espaco}>
-          <AvisoDeErro mensagem={painel.estado.mensagem} aoTentarDeNovo={painel.tentarDeNovo} />
-        </div>
-      )}
-      {sessao.estado.situacao === "erro" && painel.estado.situacao !== "erro" && (
-        <div className={estilos.espaco}>
-          <AvisoDeErro mensagem={sessao.estado.mensagem} aoTentarDeNovo={sessao.tentarDeNovo} />
+          <AvisoDeErro mensagem={mensagemDeErro} aoTentarDeNovo={tentarDeNovo} />
         </div>
       )}
       {dados && (

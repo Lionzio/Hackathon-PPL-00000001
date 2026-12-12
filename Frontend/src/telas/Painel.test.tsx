@@ -126,10 +126,13 @@ test("registrar atendimento envia o total como número e atualiza o painel", asy
   expect(enviando.disabled).toBe(true);
   expect(enviados).toEqual([{ tipo: "atendimento", data: "2026-12-11", atividade: "Roda de conversa", total: 12 }]);
 
+  // O navegador faz isto sozinho ao desativar o botão; o jsdom, não.
+  enviando.blur();
   liberar(new Response("{}", { status: 201 }));
   expect(await screen.findByText("30")).toBeTruthy();
   expect(screen.getByText("Atendimento registrado.")).toBeTruthy();
   expect(registros()).toHaveLength(2);
+  expect(document.activeElement?.textContent).toBe("Registrar atendimento");
 });
 
 test("ata registrada aparece no painel e no filtro de atas (CA5.1)", async () => {
@@ -196,4 +199,18 @@ test("painel vazio explica o que aparecerá ali", async () => {
 
   expect(await screen.findByText(/Nenhum objetivo ainda/)).toBeTruthy();
   expect(await screen.findByText(/Nada registrado ainda/)).toBeTruthy();
+});
+
+test("com a API fora do ar, um só clique em Tentar de novo recupera a tela inteira", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("falha de rede")));
+  render(<Painel />);
+  const botao = await screen.findByRole("button", { name: "Tentar de novo" });
+  await screen.findByText(/Não foi possível falar com o sistema/);
+
+  simularApi([CHEIO]);
+  fireEvent.click(botao);
+
+  expect(await screen.findByText("30")).toBeTruthy();
+  expect(await screen.findByRole("button", { name: "Registrar ata" })).toBeTruthy();
+  expect(screen.queryByRole("alert")).toBeNull();
 });
