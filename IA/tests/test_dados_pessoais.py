@@ -1,6 +1,6 @@
 import pytest
 
-from assistente_ia.dados_pessoais import tem_dado_pessoal
+from assistente_ia.dados_pessoais import RESPOSTA_PARA_DADO_PESSOAL, tem_dado_pessoal
 
 
 @pytest.mark.parametrize(
@@ -51,3 +51,8 @@ def test_reconhece_cpf(texto):
 )
 def test_nao_confunde_datas_anos_e_totais(texto):
     assert not tem_dado_pessoal(texto)
+
+
+def test_resposta_pede_para_refazer_e_nao_cita_fontes():
+    assert "Refaça a pergunta" in RESPOSTA_PARA_DADO_PESSOAL.resposta
+    assert RESPOSTA_PARA_DADO_PESSOAL.fontes == ()

@@ -2,18 +2,8 @@
 
 import re
 import unicodedata
-from enum import StrEnum
 
-
-class Intencao(StrEnum):
-    REGISTROS = "registros"
-    ATENDIMENTOS = "atendimentos"
-    AVANCO = "avanco"
-    LACUNAS = "lacunas"
-    SEMANA = "semana"
-    AJUDA = "ajuda"
-    NENHUMA = "nenhuma"
-
+from assistente_ia.contrato import Intencao
 
 # Já sem acentos. A ordem das intenções resolve o empate.
 _PALAVRAS = {

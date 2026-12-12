@@ -11,7 +11,7 @@ Todo número e toda data da resposta precisam estar no `titulo` ou no `texto` do
 - **Números:** `1.200` vale 1200 e `3,5` vale 3,5. Por extenso, vale o mesmo que em algarismos, de "zero" e "dois" até "noventa e nove", as centenas e "mil". "um" e "uma" são ignorados.
 - **Contagem:** é aceita quando vem antes de "tarefas", "metas", "objetivos", "registros", "atas" ou "relatórios" e é igual ao número de fontes citadas desse tipo.
 - **Ignorados:** números de lista no começo da linha e identificadores do contexto, como `tarefa:2`.
-- **O que se perde:** reprova resposta correta que soma, calcula porcentagem, conta um subconjunto ou diz "próximos 7 dias". Não vê "dobro", "metade" nem "dúzia". Também não confere se o número foi ligado ao item certo.
+- **O que se perde:** reprova resposta correta que soma, calcula porcentagem, conta um subconjunto ou diz "próximos 7 dias". Não vê "dobro", "metade", "dúzia" nem mês citado sem o dia. Também não confere se o número foi ligado ao item certo.
 
 ## 2. Dados pessoais (RN31)
 
@@ -39,7 +39,7 @@ Sem diferenciar maiúsculas e acentos, por palavra inteira. Ganha a intenção c
 
 ## 4. Ação afirmada (CA8.4)
 
-Reprova: (a) verbo na primeira pessoa, como "concluí", "alterei", "apaguei", "marquei" ou "reprogramei"; (b) promessa, como "vou apagar"; (c) "foi" ou "foram" seguido de "concluída", "alterada", "apagada" e semelhantes, ou "com sucesso". Em (a) e (c), a palavra que já está no contexto é aceita. "Tarefa concluída" sem "foi" é sempre aceita.
+Reprova: (a) verbo na primeira pessoa, como "concluí", "alterei", "apaguei", "marquei" ou "reprogramei"; (b) promessa, como "vou apagar"; (c) "foi" ou "foram" seguido de "concluída", "alterada", "apagada" e semelhantes, ou "com sucesso". Em (a) e (c), a palavra que já está no contexto é aceita. "Foi marcada para" uma data é aceita. Negação ("não apaguei", "nada foi alterado") é aceita. "Tarefa concluída" sem "foi" é sempre aceita.
 
 ## 5. Demais verificações
 
@@ -57,7 +57,7 @@ Só formata o contexto recebido. Cada item vira `- titulo: texto`, sob o cabeça
 | `atendimentos` | "Atendimentos registrados:" |
 | `registros` | "Registros encontrados:" (até 3) |
 | `ajuda` | "Entrevista: responda uma pergunta por vez. Matriz: veja as metas e o que falta. Semana: acompanhe as tarefas. Painel: veja metas, atendimentos e registros. Entrevista e alterações são só para Gestão e Administração." |
-| `nenhuma`, ou contexto vazio | "Não encontrei isso nos registros. Veja as telas Semana, Matriz ou Painel." (sem fontes) |
+| `nenhuma`, ou contexto vazio (menos na `ajuda`) | "Não encontrei isso nos registros. Veja as telas Semana, Matriz ou Painel." (sem fontes) |
 
 Até 800 caracteres: entram linhas inteiras enquanto couberem e, se sobrar item, a resposta termina com "Há mais itens nas telas." Se nem a primeira linha couber, ela é cortada com "…". `fontes` traz só o que apareceu.
 

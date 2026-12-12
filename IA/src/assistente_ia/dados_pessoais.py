@@ -5,6 +5,13 @@ Não reconhece nomes nem informações de saúde.
 
 import re
 
+from assistente_ia.contrato import RespostaGerada
+
+RESPOSTA_PARA_DADO_PESSOAL = RespostaGerada(
+    "Sua pergunta parece ter e-mail, telefone ou CPF, e por isso não foi enviada. "
+    "Refaça a pergunta sem esses dados."
+)
+
 _DATA = re.compile(r"(?<!\d)(?:\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2})(?!\d)")
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 _CPF = re.compile(r"(?<!\d)\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}(?!\d)")
