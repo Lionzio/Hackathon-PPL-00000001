@@ -1,6 +1,6 @@
 # Especificação e requisitos
 
-> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). A base da API e da web existe, mas as histórias H1 a H13 ainda não foram implementadas. As tabelas já existem no PostgreSQL.
+> **Situação: proposta, aguardando validação de produto** (ver [Decisões a validar](#decisões-a-validar)). Nenhuma das histórias H1 a H13 funciona de ponta a ponta ainda. Existem a base da API e da web, o banco, os repositórios, a carga do cenário com as contas de demonstração e, em `IA/`, os provedores, a validação e a resposta por regra do assistente. O detalhe de cada parte do assistente e dos dados está nas [mini-specs](mini-specs/).
 
 **Fontes.** `[E 7.1]`: item do edital nº 01/2026. `[D1.2]`: requisito 2 do Desafio 1. `[ONG 2]`: slide 2 da apresentação da organização. O que não tem fonte é proposta da equipe.
 
@@ -137,7 +137,7 @@ Prioridade: **D** deve estar na entrega; **P** pode entrar se houver tempo.
 **Acesso**
 
 - **RN24.** Cada conta tem um só papel. O que não está permitido na tabela abaixo é negado. A API decide a cada requisição, com o papel lido do banco; a tela só esconde o que não se aplica.
-- **RN25.** O nome de usuário é único e indica uma função, como `gestao.eventos`, e não uma pessoa. A senha tem de 10 a 128 caracteres e só o seu hash é guardado. Nenhuma resposta da API traz senha ou hash.
+- **RN25.** O nome de usuário é único e indica uma função, como `gestao.eventos`, e não uma pessoa. A senha tem de 10 a 128 caracteres, mantém os espaços das pontas (exceção à RN1) e só o seu hash é guardado. Nenhuma resposta da API traz senha ou hash.
 - **RN26.** A sessão vale 8 horas e termina ao sair, ao redefinir a senha ou ao desativar a conta.
 - **RN27.** Cinco falhas seguidas bloqueiam a conta por 15 minutos. Entrar com sucesso zera a contagem.
 - **RN28.** Contas não são excluídas, só desativadas. A última Administração ativa não pode ser rebaixada nem desativada.
@@ -159,8 +159,8 @@ Prioridade: **D** deve estar na entrega; **P** pode entrar se houver tempo.
 **Uso da IA**
 
 - **RN30.** A ordem é Groq, Gemini e regra do sistema, com uma tentativa em cada provedor e até 8 segundos de espera em cada um.
-- **RN31.** Pergunta com e-mail, telefone ou CPF não sai do computador.
-- **RN32.** A resposta de um provedor só é aceita se tiver texto de até 800 caracteres, citar apenas fontes do contexto, usar apenas números e datas do contexto e não afirmar que concluiu, alterou ou apagou algo. Resposta sem fonte só é aceita quando diz que não encontrou.
+- **RN31.** Pergunta com e-mail, telefone ou CPF não sai do computador. Um item do contexto com esses dados também não é enviado a provedor; a regra do sistema, que é local, ainda pode usá-lo.
+- **RN32.** A resposta de um provedor só é aceita se tiver texto de até 800 caracteres, citar apenas fontes do contexto, usar apenas números e datas do contexto e não afirmar que concluiu, alterou ou apagou algo. Resposta sem fonte só é aceita quando diz que não encontrou. A mesma data em outro formato é aceita. Uma contagem vale se for igual ao número de fontes citadas daquele tipo. "Concluída", "alterada", "apagada" e semelhantes só valem se estiverem em todas as fontes citadas.
 - **RN33.** Perguntas e respostas não são gravadas. São gravados só horário, papel, origem, gatilho, latência, tokens, custo, identificadores das fontes e a marca de útil. A interação fica ligada à sessão de quem perguntou só enquanto a sessão existir, para permitir a avaliação.
 
 ### Modelos de plano de ação
@@ -281,8 +281,8 @@ O assistente usa RAG: busca os dados do sistema relacionados à pergunta e respo
 **Contexto**
 
 - Tarefas, metas, avanço e totais vêm dos mesmos casos de uso das telas; o modelo de linguagem não os calcula.
-- Atas e relatórios são encontrados por busca textual em português, que aceita registros com qualquer um dos termos da pergunta. Não há embeddings nesta versão.
-- O contexto tem no máximo 8 itens e 4.000 caracteres, cada um com identificador, e só o que o papel da pessoa permite ler.
+- Atas e relatórios são encontrados por busca textual em português, que aceita registros com qualquer um dos termos da pergunta e traz primeiro os que têm mais termos. A comparação ignora acentos e liga o singular ao plural em -ão, como "reunião" e "reuniões". Não há embeddings nesta versão.
+- O contexto tem no máximo 8 itens e 4.000 caracteres, cada um com identificador, e só o que o papel da pessoa permite ler. Sem nenhum item, a regra do sistema responde, sem chamar provedor.
 - O modelo de linguagem não recebe ferramentas, conexão com o banco nem dados da conta. Ele é orientado a tratar o texto das atas como dado, e não como instrução.
 - A pergunta tem até 500 caracteres.
 
@@ -292,24 +292,28 @@ O assistente usa RAG: busca os dados do sistema relacionados à pergunta e respo
 |---|---|---|---|
 | G1 | Chave ausente | Vai ao Gemini | Vai à regra do sistema |
 | G2 | Sem resposta em 8 segundos | Vai ao Gemini | Vai à regra do sistema |
-| G3 | Falha de rede ou erro 5xx | Vai ao Gemini | Vai à regra do sistema |
+| G3 | Falha de rede, erro 5xx ou outro erro 4xx. O 4xx registra alerta, pois indica configuração errada | Vai ao Gemini | Vai à regra do sistema |
 | G4 | Limite atingido (429) | Vai ao Gemini | Vai à regra do sistema |
-| G5 | Chave recusada (401 ou 403) | Vai ao Gemini e registra alerta | Vai à regra do sistema e registra alerta |
+| G5 | Chave recusada (401, 403 ou 400 por chave inválida) | Vai ao Gemini e registra alerta | Vai à regra do sistema e registra alerta |
 | G6 | Resposta vazia ou fora do formato | Vai ao Gemini | Vai à regra do sistema |
 | G7 | Resposta reprovada na validação (RN32) | Vai ao Gemini | Vai à regra do sistema |
 | G8 | Dado pessoal reconhecido na pergunta (RN31) | Não é enviada | Não é enviada |
+
+O limite de 8 segundos conta a chamada inteira, do início ao fim.
 
 **Resposta do sistema, sem IA**
 
 | Intenção | Palavras que ativam (exemplos) | Conteúdo |
 |---|---|---|
 | Semana | semana, hoje, fazer, próxima | Tarefas desta semana, atrasadas e sem data |
-| Lacunas | falta, incompleta, prazo, responsável | Metas incompletas e o que falta em cada uma |
+| Lacunas | falta, incompleta, prazo, responsável, quando | Metas incompletas e o que falta em cada uma; depois, as completas |
 | Avanço | avanço, andamento, progresso | Concluídas sobre o total, por objetivo |
 | Atendimentos | atendimentos, total, quantos | Total geral e, se o papel permitir, os últimos relatórios |
 | Registros | ata, reunião, registrado | Até 3 registros com os termos, se o papel permitir |
 | Ajuda | como, ajuda, começar | O que cada tela faz |
 | Nenhuma | Sem correspondência | "Não encontrei isso nos registros" e atalhos para Semana, Matriz e Painel |
+
+Ganha a intenção com mais palavras diferentes na pergunta, sem diferenciar acentos e maiúsculas. No empate, a ordem é Registros, Atendimentos, Avanço, Lacunas, Semana e Ajuda. "Quantos" e "quantas" só contam quando nenhuma outra palavra ativa uma intenção. A resposta lista os itens do contexto em até 800 caracteres e cita só os que mostrou.
 
 Diferente da sugestão de redação, o assistente envia ao provedor a pergunta e trechos de metas, tarefas, atas e relatórios. Por isso só podem ser usados dados fictícios, e a tela avisa disso. O filtro da RN31 não reconhece com segurança nomes nem informações de saúde. Uso com dados reais exige rever provedor, plano e proteção de dados.
 
@@ -498,7 +502,7 @@ Evento de auditoria. `acao`: `criar_conta`, `trocar_papel`, `redefinir_senha`, `
 { "quando": "2026-12-12T13:40:00-03:00", "autor": "administracao.demo", "acao": "trocar_papel", "alvo": "gestao.demo", "antes": "gestao", "depois": "consulta" }
 ```
 
-`Resposta` do assistente. `origem`: `groq`, `gemini` ou `sistema`. `tipo` da fonte: `meta`, `tarefa`, `objetivo` ou `registro`:
+`Resposta` do assistente. `origem`: `groq`, `gemini` ou `sistema`. `tipo` da fonte: `meta`, `tarefa`, `objetivo`, `registro` ou `painel`. O tipo `painel`, sempre com `id` 0, é o total geral de atendimentos:
 
 ```json
 {
@@ -523,7 +527,7 @@ Evento de auditoria. `acao`: `criar_conta`, `trocar_papel`, `redefinir_senha`, `
 }
 ```
 
-Os números de `Metricas` são só exemplo de formato.
+Os números de `Metricas` são só exemplo de formato. O custo é uma estimativa pelo preço do plano pago; no plano gratuito, o gasto é zero. `latencia_p95_ms` é `null` quando não há interações.
 
 Todo erro, inclusive os de validação do FastAPI, usa o mesmo formato:
 
@@ -547,7 +551,7 @@ Frontend/                       React, Vite e TypeScript
 Backend/                        Python e FastAPI
 ├── src/planejamento/
 │   ├── dominio/                entidades e regras de negócio, sem FastAPI, SQL nem LangChain
-│   ├── aplicacao/              casos de uso e portas (repositórios, relógio, provedor de texto)
+│   ├── aplicacao/              casos de uso, senha e portas (repositórios, relógio)
 │   ├── infra/                  repositórios, leitura dos modelos e relógio
 │   └── rotas/                  HTTP: valida, chama o caso de uso, traduz erros
 ├── modelos/                    feira.json, palestra.json, campanha.json
@@ -556,7 +560,7 @@ IA/                             adaptadores do Groq e do Gemini, fluxo do assist
 Database/
 ├── esquema.sql                 tabelas e restrições
 └── sinteticos/                 cenário da demonstração
-docs/                           especificação, prompts e charter
+docs/                           especificação, mini-specs, prompts e charter
 compose.yaml                    PostgreSQL local
 ```
 
@@ -565,13 +569,13 @@ compose.yaml                    PostgreSQL local
 - **Banco.** PostgreSQL 17, iniciado por `compose.yaml` (imagem `postgres:17-alpine`), sem ORM, com consultas parametrizadas e atrás das portas de repositório. A porta é 15432, para não disputar a 5432 com outros projetos, e só aceita conexões do próprio computador. `POSTGRES_PASSWORD` é obrigatória e `POSTGRES_PORTA` é opcional.
 - Variáveis em `Backend/.env`, fora do Git; o repositório traz só um `.env.example` sem valores. `SENHA_DEMO` é exigida apenas para carregar o cenário.
 - Os testes das regras de domínio não dependem do banco. Os de repositório rodam na versão em memória e no PostgreSQL, em esquemas temporários que não tocam nos dados da demonstração.
-- **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), e o cálculo também é feito para usuário inexistente.
+- **Sessão.** O cookie leva um token aleatório de 32 bytes, e o banco guarda só o hash dele. O cookie é `HttpOnly`, `SameSite=Strict` e `Secure` quando houver HTTPS. As escritas conferem o cabeçalho `Origin`. A senha usa `hashlib.scrypt` (n=2^14, r=8, p=5, sal por conta), guardada como `scrypt$16384$8$5$<sal>$<hash>`, e o cálculo também é feito para usuário inexistente.
 - `IA/` não importa `Backend/`: recebe o contexto já filtrado pela permissão e devolve a resposta. Quem liga as duas partes é a API.
-- A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0`). A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. Se entrar, a sugestão de redação usa a mesma porta, e o aceite usa `PUT /metas/{id}`.
-- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A integração ainda não foi testada.
+- A IA é chamada só pela API, pela porta `ProvedorDeTexto`, com adaptadores LangChain para Groq e Gemini e sem novas tentativas (`max_retries=0` no Groq e `1` no Gemini, em que `0` ativaria o padrão de cinco). A porta e os adaptadores ficam em `IA/`. A ordem de atendimento fica no grafo do LangGraph, e não em `with_fallbacks`, porque a resposta reprovada na validação também precisa passar ao próximo provedor. Se entrar, a sugestão de redação usa a mesma porta, e o aceite usa `PUT /metas/{id}`.
+- Nos testes, provedores falsos cobrem sucesso, cada gatilho e a queda dos dois. Variáveis, todas opcionais: `GROQ_API_KEY`, `GEMINI_API_KEY`, `IA_MODELO_GROQ` (padrão `openai/gpt-oss-20b`), `IA_MODELO_GEMINI` (`gemini-3.5-flash-lite`) e `IA_LIMITE_SEGUNDOS` (8 por provedor). A API passará a lê-las junto com a rota do assistente. Os adaptadores foram testados com servidores falsos; o teste com os provedores reais está pendente.
 - Cada requisição gera uma linha de registro com identificador, método, rota, status, duração e papel. Corpo, cookie, chave e texto nunca são registrados.
 - Sem roteador, biblioteca visual ou gerenciador de estado na web: são poucas telas.
-- Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`; `psycopg[binary]` e `python-dotenv`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
+- Dependências: `fastapi`, `uvicorn`, `langchain-core`, `langgraph`, `langchain-groq` e `langchain-google-genai`, com `groq`, `httpx`, `httpx2`, `langsmith` e `pydantic` declarados em `IA/`; `psycopg[binary]` e `python-dotenv`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
 - Na demonstração, a API também serve a versão compilada da web, em um só endereço local. Ela escuta apenas em `127.0.0.1`: o login protege o uso no computador, mas o protótipo não foi preparado para ficar exposto na internet.
 
 ## Dados sintéticos
@@ -580,7 +584,7 @@ O cenário da demonstração é carregado por um comando próprio, que apaga os 
 
 - Entrevista respondida até a medida, com os valores do exemplo de `Plano`. Próxima pergunta: prazo.
 - Registros: uma ata de 05/12/2026 e um relatório de "Oficina", de 10/12/2026, com total 18.
-- Contas: `administracao.demo`, `gestao.demo` e `consulta.demo`, com a senha lida de `SENHA_DEMO`. Sem essa variável, o comando é recusado e nada é apagado.
+- Contas: `administracao.demo`, `gestao.demo` e `consulta.demo`, com a senha lida de `SENHA_DEMO`. Se ela faltar ou não tiver de 10 a 128 caracteres, o comando é recusado e nada é apagado.
 - Missão, visão e demais textos são exemplos criados pela equipe, não declarações da ONG.
 
 ### Roteiro da demonstração
