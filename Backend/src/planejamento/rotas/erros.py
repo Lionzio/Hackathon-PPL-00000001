@@ -30,10 +30,12 @@ def registrar_erros(app: FastAPI) -> None:
     @app.exception_handler(HTTPException)
     async def erro_http(_: Request, erro: HTTPException) -> JSONResponse:
         if isinstance(erro.detail, dict) and "codigo" in erro.detail:
-            corpo = erro.detail
+            corpo = Erro(**erro.detail)
         else:
-            corpo = {"codigo": "erro_http", "mensagem": "Não foi possível atender ao pedido."}
-        return JSONResponse(status_code=erro.status_code, content=corpo, headers=erro.headers)
+            corpo = Erro(codigo="erro_http", mensagem="Não foi possível atender ao pedido.")
+        resposta = _responder(erro.status_code, corpo)
+        resposta.headers.update(erro.headers or {})
+        return resposta
 
     @app.exception_handler(ErroDeNegocio)
     async def erro_de_negocio(_: Request, erro: ErroDeNegocio) -> JSONResponse:

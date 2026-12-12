@@ -44,6 +44,14 @@ def _erro(status: int, codigo: str, mensagem: str) -> HTTPException:
     return HTTPException(status_code=status, detail={"codigo": codigo, "mensagem": mensagem})
 
 
+def conferir_origem(request: Request) -> None:
+    """Recusa a escrita que não vem da própria aplicação. O navegador sempre envia `Origin`."""
+    if request.method not in {"POST", "PUT", "PATCH", "DELETE"}:
+        return
+    if request.headers.get("origin") != f"{request.url.scheme}://{request.url.netloc}":
+        raise _erro(403, "sem_permissao", "Origem da requisição não permitida.")
+
+
 def _sessao_da_requisicao(request: Request, abrir: AbrirRepositorios, relogio: Relogio) -> tuple[str, Conta]:
     token = request.cookies.get(COOKIE)
     if not token:
@@ -75,21 +83,18 @@ def exigir(permissao: str | None = None) -> Callable:
     """Dependência fail-closed; papel e permissões são consultados no banco em cada chamada."""
     def depend(request: Request, abrir: Annotated[AbrirRepositorios, Depends(obter_repositorios)],
                relogio: Annotated[Relogio, Depends(obter_relogio)]):
-        if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
-            origem = request.headers.get("origin")
-            esperado = f"{request.url.scheme}://{request.url.netloc}"
-            if origem != esperado:
-                raise _erro(403, "sem_permissao", "Origem da requisição não permitida.")
-        autenticada = _sessao_da_requisicao(request, abrir, relogio)
-        _, conta = autenticada
+        conferir_origem(request)
+        token_hash, conta = _sessao_da_requisicao(request, abrir, relogio)
         if permissao is not None and permissao not in permissoes(conta.papel):
             raise _erro(403, "sem_permissao", "Você não tem permissão para esta ação.")
         request.state.conta = conta
+        # O assistente liga cada resposta à sessão que perguntou (RN33).
+        request.state.sessao = token_hash
         return conta
     return depend
 
 
-rotas = APIRouter(tags=["sessão"])
+rotas = APIRouter(tags=["sessão"], dependencies=[Depends(conferir_origem)])
 
 
 @rotas.post("/sessao", response_model=SessaoResposta, responses={401: {"model": Erro}, 429: {"model": Erro}})
