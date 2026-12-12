@@ -58,5 +58,5 @@ Em `tests/test_plano.py`. "PG" indica aplicação completa, com PostgreSQL em es
 
 ## Limites conhecidos
 
-- O 409 de D7 não está na tabela do contrato em `spec.md`. É um acréscimo e precisa entrar lá.
+- O 409 de D7 foi acrescentado ao contrato em [`spec.md`](../spec.md#contrato-da-api) depois desta correção. A tela precisa tratá-lo.
 - Duas respostas enviadas ao mesmo tempo podem se sobrepor, pois a leitura do plano não reserva a linha. A tela desativa o botão durante o envio; resolver na API exigiria mudar o repositório.
