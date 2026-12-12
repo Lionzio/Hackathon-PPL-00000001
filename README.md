@@ -1,6 +1,6 @@
 # Hackathon: Juntas Somos Mais Fortes
 
-> **Situação: em construção.** Ainda não há código de aplicação neste repositório.
+> **Situação: em construção.** A base da API e da web funciona e mostra os modelos de plano de ação. Entrevista, matriz, semana e painel ainda não foram implementados.
 
 ## Propósito
 
@@ -10,14 +10,67 @@ Desenvolver um protótipo que apoie o planejamento estratégico e a gestão de p
 
 Desafio 1, "Planejamento estratégico e gestão de projetos", do Hackathon de Impacto Social: IA & Gestão de Projetos, realizado em 12 de dezembro de 2026.
 
-## Tecnologias previstas
+## Tecnologias
 
-- Backend: Python e FastAPI
+- Backend: Python, FastAPI e SQLite
 - Frontend: React, Vite e TypeScript
 
 ## Como executar
 
-Em elaboração. As instruções serão incluídas junto com o protótipo.
+Requisitos: [uv](https://docs.astral.sh/uv/) e Node.js 24. O uv instala o Python 3.13, se for preciso.
+
+### Demonstração
+
+Compile a web e inicie a API, que serve as duas em um só endereço:
+
+```sh
+cd apps/web
+npm ci
+npm run build
+cd ../api
+uv run uvicorn --factory planejamento.principal:criar_app
+```
+
+Abra <http://127.0.0.1:8000>. O sistema inicia vazio.
+
+Para carregar o cenário fictício da demonstração, execute em `apps/api`. **O comando apaga os dados locais:**
+
+```sh
+uv run python -m planejamento.semear
+```
+
+### Desenvolvimento
+
+Use dois terminais. No primeiro, em `apps/api`:
+
+```sh
+uv run uvicorn --factory planejamento.principal:criar_app --reload
+```
+
+No segundo, em `apps/web`:
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra <http://localhost:5173>. As chamadas a `/api` são repassadas à porta 8000.
+
+Ao mudar uma rota, atualize os tipos da web com a API ligada, em `apps/web`:
+
+```sh
+npm run tipos
+```
+
+### Testes
+
+```sh
+cd apps/api
+uv run pytest
+cd ../web
+npm test
+npm run build
+```
 
 ## Preparar o clone
 

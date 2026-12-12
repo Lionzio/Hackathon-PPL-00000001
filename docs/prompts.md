@@ -10,7 +10,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 
 | Ferramenta | Modelo | Uso |
 |---|---|---|
-| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05) |
+| Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07) |
 
 ## Registro de prompts
 
@@ -132,6 +132,34 @@ Use tabelas compactas para o backlog e as sprints. Antes de entregar, confira se
 Sim, pode escrever
 ```
 
+### P06: base da API e da web
+
+- **Data:** 12/12/2026, às 9h58
+- **Origem:** a IA perguntou se criava a base da API e da web na `develop`. A equipe respondeu:
+
+```text
+Sim, crie a base
+```
+
+### P07: divisão do trabalho em sessões
+
+- **Data:** 12/12/2026, às 10h00
+- **Origem:** pedido da equipe, feito durante o P06. O nome do integrante foi trocado por uma marca entre colchetes.
+
+```text
+Crie múltiplas sessões em modelos e esforços condizentes para minhas atribuições. Uma das sessões tem que ser para estudar o projeto.
+
+A dor a ser resolvida.
+
+Cliente.
+
+Impacto.
+
+Rentabilidade.
+
+E similares/correlatos que serão validados com [integrante de negócios].
+```
+
 ## Resultados e evidências
 
 ### P01
@@ -162,3 +190,13 @@ Sim, pode escrever
 - **Mudanças em relação ao plano:** uma única operação para responder à entrevista; perguntas que podem ser puladas (CA1.4); plano agrupado por semana (CA3.4); nova data para tarefas a reprogramar (CA4.4); atividade no relatório de atendimento.
 - **Conferido por script:** exemplos JSON válidos, datas do exemplo de referência, sequência das regras e critérios citados no roteiro.
 - **Pendência:** validação de produto das decisões V1 a V6.
+
+### P06
+
+- **Resultado:** `apps/api` com a rota de modelos, o formato único de erro, as tabelas do SQLite, a carga do cenário fictício e o cálculo de avanço; `apps/web` com a navegação entre as quatro telas, o cliente da API e os componentes de campo, botão e aviso. A tela Semana já lê os modelos da API; as outras três mostram "Em construção".
+- **Conferido:** 11 testes da API e 4 da web passaram, e a web compilou. No navegador, a lista de modelos apareceu pelo servidor de desenvolvimento e pela versão compilada, sem erros no console no primeiro caso e sem rolagem lateral em 375 px de largura no segundo.
+- **Limites:** nenhuma história H1 a H6 está completa. O TypeScript ficou na versão 5, exigida pelo `openapi-typescript`.
+
+### P07
+
+- **Resultado parcial:** o estudo de negócio começou em uma sessão própria e fica fora deste repositório até a validação. As sessões de código ainda não tinham começado quando este registro foi escrito.

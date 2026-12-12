@@ -1,0 +1,23 @@
+:root {
+  --cor-fundo: #f6f7fb;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1f2937;
+  --cor-texto-suave: #4b5563;
+  --cor-borda: #8a94a6;
+  --cor-divisoria: #d9dee7;
+  --cor-principal: #1d4e89;
+  --cor-principal-forte: #163c69;
+  --cor-sobre-principal: #ffffff;
+  --cor-erro: #a3172a;
+  --cor-erro-fundo: #fdf0f1;
+  --cor-foco: #b4460f;
+
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 1rem;
+  --espaco-4: 1.5rem;
+  --espaco-5: 2.5rem;
+
+  --raio: 0.5rem;
+  --largura: 60rem;
+}

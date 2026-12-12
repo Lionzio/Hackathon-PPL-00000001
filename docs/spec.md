@@ -340,7 +340,7 @@ dados/sinteticos/               cenário da demonstração
 - Prazos, lacunas, grupos e avanço são calculados só na API. A web exibe e não repete a regra.
 - SQLite usa o módulo padrão do Python, em arquivo local fora do Git. Sem ORM.
 - Sem roteador, biblioteca visual ou gerenciador de estado na web: são quatro telas.
-- Dependências: `fastapi` e `uvicorn`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest` para testes; `openapi-typescript` para gerar os tipos.
+- Dependências: `fastapi` e `uvicorn`; `pytest` e `httpx` para testes; `react`, `react-dom`, `vite` e `typescript`; `vitest`, `jsdom` e `@testing-library/react` para testes; `openapi-typescript` para gerar os tipos.
 - Na demonstração, a API também serve a versão compilada da web, em um só endereço local. Ela escuta apenas em `127.0.0.1`, porque não há login.
 
 ## Dados sintéticos

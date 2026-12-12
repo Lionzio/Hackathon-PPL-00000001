@@ -1,0 +1,24 @@
+.botao {
+  min-height: 2.75rem;
+  padding: var(--espaco-2) var(--espaco-4);
+  border: 2px solid var(--cor-principal);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  color: var(--cor-principal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.principal {
+  background: var(--cor-principal);
+  color: var(--cor-sobre-principal);
+}
+
+.principal:hover:not(:disabled) {
+  background: var(--cor-principal-forte);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

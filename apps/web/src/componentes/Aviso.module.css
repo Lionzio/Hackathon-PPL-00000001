@@ -1,0 +1,20 @@
+.aviso {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-divisoria);
+  border-left: 0.375rem solid var(--cor-principal);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+
+.erro {
+  border-left-color: var(--cor-erro);
+  background: var(--cor-erro-fundo);
+}
+
+.aviso p {
+  margin: 0 0 var(--espaco-3);
+}
+
+.aviso p:last-child {
+  margin-bottom: 0;
+}
