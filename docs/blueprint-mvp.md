@@ -52,7 +52,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [NEG-05](#neg-05--enviar-a-entrega) · Enviar a entrega | Negócios | S4 | Sem registro | — |
 | [NEG-06](#neg-06--preparar-a-defesa-com-star) · Preparar a defesa com STAR | Negócios | S5 | Sem registro | — |
 | [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
-| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Sem registro | — |
+| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Parcial | [12/12/2026, 14h38](#fe-02--parcial--12122026-14h38) |
 | [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Sem registro | — |
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Sem registro | — |
 | [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Sem registro | — |
@@ -86,6 +86,22 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
 O mais recente vem primeiro. A referência histórica a "testes da `develop`" aponta para o commit `0f9389a`. Às 13h10, passaram 168 testes da API e 186 de `IA/`. Os 4 testes da web passaram às 13h01 e cobrem a base anterior à FE-01.
+
+#### FE-02 · Parcial · 12/12/2026, 14h38
+
+- **Responsável:** Frontend.
+- **O que foi feito:** entrevista com sete perguntas, andamento visível, revisão de respostas salvas, opção de pular campos opcionais e mensagem de conclusão.
+- **Como foi feito:** a tela consulta `GET /api/plano`, usa `proxima_pergunta` para retomar e envia respostas por `PUT /api/entrevista/{pergunta}`. Campo e Botao foram reutilizados. O texto digitado permanece após uma falha de envio e o foco acompanha a pergunta. A opção de pular é oferecida quando a pergunta opcional ainda está pendente.
+- **Evidência:** 24 testes do Frontend passaram e a compilação foi aprovada. Os testes da tela usam respostas simuladas e cobrem os comportamentos da interface descritos em CA1.1 a CA1.4. A primeira pergunta abriu no Chrome após login pela prévia com API simulada.
+- **Pendência:** revisar a interface, verificar a jornada com PostgreSQL e conferir o fluxo completo por teclado e em 360 px. O Docker local estava indisponível e o ambiente do Backend não estava configurado.
+
+#### FE-02 · Em andamento · 12/12/2026, 14h31
+
+- **Responsável:** Frontend.
+- **O que foi feito:** dependências da entrevista conferidas e branch `FE2-TelaDaEntrevista` criada com o backend atualizado e a FE-01 reaplicada.
+- **Como foi feito:** conferência das rotas `GET /api/plano` e `PUT /api/entrevista/{pergunta}`, da rota de sessão e dos tipos gerados em `origin/develop`. A reaplicação preservou os registros da equipe e renumerou o prompt da FE-01 para P31.
+- **Evidência:** `e55c11a` como base do backend, `06d19e6` com a FE-01, 15 testes do Frontend aprovados e compilação aprovada. O código da FE-01 foi preservado na reaplicação.
+- **Próximo passo:** revisar a proposta de fluxo e implementar a tela conforme CA1.1 a CA1.4. A integração ponta a ponta com PostgreSQL ainda será verificada.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 

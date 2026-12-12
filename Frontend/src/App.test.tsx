@@ -28,6 +28,16 @@ function responder(status: number, corpo: unknown) {
   return new Response(JSON.stringify(corpo), { status });
 }
 
+function simularApi(buscar: typeof fetch) {
+  vi.stubGlobal("fetch", async (caminho: RequestInfo | URL, opcoes?: RequestInit) => {
+    if (caminho === "/api/plano") {
+      return responder(200, { missao: null, visao: null, objetivos: [], proxima_pergunta: "missao" });
+    }
+
+    return buscar(caminho, opcoes);
+  });
+}
+
 function semSessao() {
   return responder(401, { codigo: "nao_autenticado", mensagem: "Entre para continuar." });
 }
@@ -45,7 +55,7 @@ afterEach(() => {
 
 test("sem sessão, mostra apenas o login e mantém a navegação oculta", async () => {
   const buscar = vi.fn(async () => semSessao());
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   expect(screen.getByRole("status").textContent).toBe("Verificando sua sessão…");
@@ -61,7 +71,7 @@ test.each([
   { sessao: ADMINISTRACAO, telas: ["Entrevista", "Matriz", "Semana", "Painel", "Assistente", "Acesso"] },
 ])("ao entrar como $sessao.papel, oferece só o menu permitido", async ({ sessao, telas }) => {
   const buscar = vi.fn().mockResolvedValueOnce(semSessao()).mockResolvedValueOnce(responder(200, sessao));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   await preencherLogin(sessao.usuario, " senha fictícia ");
@@ -77,7 +87,7 @@ test.each([
 });
 
 test("recupera uma sessão existente e indica a tela atual ao navegar", async () => {
-  vi.stubGlobal("fetch", vi.fn(async () => responder(200, GESTAO)));
+  simularApi(vi.fn(async () => responder(200, GESTAO)));
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Matriz" }));
@@ -92,7 +102,7 @@ test("mostra uma mensagem única para credenciais inválidas e limpa só a senha
     .mockResolvedValueOnce(semSessao())
     .mockResolvedValueOnce(responder(401, { codigo: "credenciais_invalidas", mensagem: "Erro de usuário." }))
     .mockResolvedValueOnce(responder(401, { codigo: "credenciais_invalidas", mensagem: "Erro de senha." }));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   await preencherLogin("gestao.demo", " senha fictícia ");
@@ -110,7 +120,7 @@ test("desativa o formulário enquanto o login está em andamento", async () => {
   let responderLogin!: (resposta: Response) => void;
   const resposta = new Promise<Response>((resolver) => { responderLogin = resolver; });
   const buscar = vi.fn().mockResolvedValueOnce(semSessao()).mockReturnValueOnce(resposta);
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   await preencherLogin("gestao.demo", "senha fictícia");
@@ -125,7 +135,7 @@ test("desativa o formulário enquanto o login está em andamento", async () => {
 
 test("permite repetir a verificação de sessão após erro de rede", async () => {
   const buscar = vi.fn().mockRejectedValueOnce(new TypeError("falha de rede")).mockResolvedValueOnce(responder(200, CONSULTA));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Tentar de novo" }));
@@ -135,7 +145,7 @@ test("permite repetir a verificação de sessão após erro de rede", async () =
 
 test("volta ao login quando a API confirma a saída sem corpo", async () => {
   const buscar = vi.fn().mockResolvedValueOnce(responder(200, GESTAO)).mockResolvedValueOnce(new Response(null, { status: 204 }));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Sair" }));
@@ -150,7 +160,7 @@ test("avisa quando não consegue sair e permite repetir a operação", async () 
     .mockResolvedValueOnce(responder(200, GESTAO))
     .mockRejectedValueOnce(new TypeError("falha de rede"))
     .mockResolvedValueOnce(new Response(null, { status: 204 }));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Sair" }));
@@ -163,7 +173,7 @@ test("avisa quando não consegue sair e permite repetir a operação", async () 
 
 test("401 de outra tela encerra a sessão da interface", async () => {
   const buscar = vi.fn().mockResolvedValueOnce(responder(200, GESTAO)).mockResolvedValueOnce(semSessao());
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Semana" }));
@@ -174,24 +184,24 @@ test("401 de outra tela encerra a sessão da interface", async () => {
 });
 
 test("um 401 atrasado de uma sessão encerrada não derruba o novo login", async () => {
-  let responderPlano!: (resposta: Response) => void;
-  const respostaAntiga = new Promise<Response>((resolver) => { responderPlano = resolver; });
+  let responderPainel!: (resposta: Response) => void;
+  const respostaAntiga = new Promise<Response>((resolver) => { responderPainel = resolver; });
   const buscar = vi.fn()
     .mockResolvedValueOnce(responder(200, GESTAO))
     .mockReturnValueOnce(respostaAntiga)
     .mockResolvedValueOnce(new Response(null, { status: 204 }))
     .mockResolvedValueOnce(responder(200, CONSULTA));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   const sair = await screen.findByRole("button", { name: "Sair" });
-  const pedido = pedir("/plano");
+  const pedido = pedir("/painel");
   fireEvent.click(sair);
   await preencherLogin("consulta.demo", "senha fictícia");
   expect(await screen.findByRole("heading", { name: "Matriz", level: 1 })).toBeTruthy();
 
   await act(async () => {
-    responderPlano(semSessao());
+    responderPainel(semSessao());
     await expect(pedido).rejects.toMatchObject({ status: 401 });
   });
 
@@ -200,7 +210,7 @@ test("um 401 atrasado de uma sessão encerrada não derruba o novo login", async
 
 test("mostra os modelos recebidos da API", async () => {
   const buscar = vi.fn().mockResolvedValueOnce(responder(200, GESTAO)).mockResolvedValueOnce(responder(200, MODELOS));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Semana" }));
@@ -213,7 +223,7 @@ test("com a API fora do ar na Semana, avisa e permite tentar de novo", async () 
     .mockResolvedValueOnce(responder(200, GESTAO))
     .mockRejectedValueOnce(new TypeError("falha de rede"))
     .mockResolvedValueOnce(responder(200, MODELOS));
-  vi.stubGlobal("fetch", buscar);
+  simularApi(buscar);
   render(<App />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Semana" }));

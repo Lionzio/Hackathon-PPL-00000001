@@ -1,6 +1,6 @@
 # Hackathon: Juntas Somos Mais Fortes
 
-> **Situação: em construção.** A web tem tela de login e menu por permissões. A API publica as rotas de sessão, entrevista, plano, modelos e assistente. As telas de entrevista, matriz, gestão das tarefas da semana, painel, assistente e acesso estão em construção.
+> **Situação: em construção.** A web tem tela de login, menu por permissões e entrevista guiada. A API publica as rotas de sessão, entrevista, plano, modelos e assistente. Matriz, gestão das tarefas da semana, painel, assistente e acesso estão em construção.
 
 ## Propósito
 
@@ -35,7 +35,7 @@ O arquivo também descreve funções que **não fazem parte deste protótipo**, 
 5. Ver o que fazer na semana e concluir ou reprogramar tarefas.
 6. Acompanhar metas, atas e atendimentos no painel e fazer perguntas ao assistente.
 
-Após o login, a tela Semana consulta os modelos da API. A situação de cada parte e as verificações pendentes estão no [acompanhamento](docs/blueprint-mvp.md#situação-por-tarefa).
+Após o login, a entrevista retoma no ponto salvo pela API. A tela Semana consulta o catálogo de modelos. A situação de cada parte e as verificações pendentes estão no [acompanhamento](docs/blueprint-mvp.md#situação-por-tarefa).
 
 ## Tecnologias
 
