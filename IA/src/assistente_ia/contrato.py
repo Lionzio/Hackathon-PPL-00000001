@@ -116,10 +116,20 @@ class TextoGerado:
 class FalhaDoProvedor(Exception):
     """O provedor não respondeu. A mensagem leva só o gatilho, nunca chave ou texto."""
 
-    def __init__(self, gatilho: Gatilho, consumo: Consumo | None = None) -> None:
+    def __init__(
+        self,
+        gatilho: Gatilho,
+        consumo: Consumo | None = None,
+        detalhe: str | None = None,
+        alerta: bool = False,
+    ) -> None:
         super().__init__(gatilho.value)
         self.gatilho = gatilho
         self.consumo = consumo
+        self.detalhe = detalhe
+        """Código HTTP ou tipo do erro, para o log."""
+        self.alerta = alerta
+        """A falha não se resolve sozinha: alguém precisa rever a chave ou o modelo."""
 
 
 class ProvedorDeTexto(Protocol):

@@ -1,6 +1,6 @@
 # MS-1. Contrato do assistente
 
-**Situação:** proposta, aguardando a Coordenação. **Atende:** H8, RN30 a RN33, CA8.4, CA8.5, CA8.7 e CA13.1. **Código:** [`contrato.py`](../../IA/src/assistente_ia/contrato.py).
+**Situação:** aprovada em 12/12/2026, com as três decisões do fim. **Atende:** H8, RN30 a RN33, CA8.4, CA8.5, CA8.7 e CA13.1. **Código:** [`contrato.py`](../../IA/src/assistente_ia/contrato.py).
 
 ## Escopo
 
@@ -30,7 +30,7 @@ Dentro de `atender`, nesta ordem:
 | `RespostaGerada` | `resposta`, `fontes` (identificadores) |
 | `Atendimento` | `resposta`, `fontes`, `origem`, `gatilhos`, `latencia_ms`, `consumos` |
 | `Consumo` | `origem`, `modelo`, `tokens_entrada`, `tokens_saida`; inclui resposta reprovada |
-| `ProvedorDeTexto` | `gerar(instrucoes, conteudo) -> TextoGerado`, ou levanta `FalhaDoProvedor(gatilho, consumo)` |
+| `ProvedorDeTexto` | `gerar(instrucoes, conteudo) -> TextoGerado`, ou levanta `FalhaDoProvedor(gatilho, consumo, detalhe, alerta)` |
 | `ConfiguracaoDaIA` | Chaves, modelos e limite, lidos pelo Backend |
 
 - `texto` é uma frase pronta para exibir, com datas em DD/MM/AAAA e o grupo quando houver: "Atrasada. Prazo: 10/12/2026.". A regra só junta essas frases, e o validador compara números e datas com elas.
@@ -43,8 +43,8 @@ Dentro de `atender`, nesta ordem:
 |---|---|---|
 | `contrato.py` | Tipos, limites e assinaturas | IA-01 |
 | `provedores.py` | `criar_provedores(configuracao) -> tuple[ProvedorDeTexto, ...]` | IA-01 |
-| `fluxo.py` | `criar_atendente(provedores, tem_dado_pessoal, resposta_para_dado_pessoal, validar, responder_por_regra, limite_segundos) -> Atender` | IA-01 |
-| `privacidade.py` | `tem_dado_pessoal(texto) -> bool` e a constante `RESPOSTA_PARA_DADO_PESSOAL`, uma `RespostaGerada` | IA-03 |
+| `fluxo.py` | `criar_atendente(provedores, tem_dado_pessoal, resposta_para_dado_pessoal, validar, responder_por_regra) -> Atender` | IA-01 |
+| `dados_pessoais.py` | `tem_dado_pessoal(texto) -> bool` e a constante `RESPOSTA_PARA_DADO_PESSOAL`, uma `RespostaGerada` | IA-03 |
 | `intencoes.py` | `identificar_intencao(pergunta) -> Intencao` | IA-03 |
 | `validacao.py` | `validar(resposta, pedido) -> bool` | IA-03 |
 | `regra.py` | `responder_por_regra(pedido) -> RespostaGerada` | IA-03 |
@@ -55,7 +55,7 @@ Em `Backend/`: `aplicacao/contexto.py` (IA-02), que respeita 8 itens e 4.000 car
 
 ## Limite de tempo e erros
 
-- **8 segundos por provedor**, contados do início ao fim da chamada, e não só entre partes da resposta. Esgotado o tempo, é G2, e uma resposta atrasada é descartada. O consumo dela não é conhecido.
+- **8 segundos por provedor**, contados do início ao fim da chamada, e não só entre partes da resposta. Esgotado o tempo, é G2, e uma resposta atrasada é descartada. O consumo dela não é conhecido. Quem conta o tempo é o adaptador, com `limite_segundos` da configuração.
 - **Uma tentativa:** `max_retries=0` no Groq e `1` no Gemini, em que `0` ativa as 5 tentativas padrão do Google.
 - **Prazo no servidor do Google:** a biblioteca envia o limite local no cabeçalho `X-Server-Timeout`. Como ele pode ter mínimo acima de 8 segundos, o valor enviado é fixo em 10, separado do limite local. Falta confirmar em teste real.
 
@@ -67,7 +67,7 @@ Em `Backend/`: `aplicacao/contexto.py` (IA-02), que respeita 8 itens e 4.000 car
 | Erro de programação no validador | G7, com alerta: texto não conferido nunca é exibido |
 | Erro de programação na regra | Sobe para a API como erro 500 |
 
-**Registro (log):** só provedor, gatilho e status HTTP. Nunca chave, pergunta, contexto, resposta ou mensagem original do erro. O envio de dados ao LangSmith fica desligado no código.
+**Registro (log):** só provedor, gatilho e o código HTTP ou o tipo do erro. Nunca chave, pergunta, contexto, resposta ou mensagem original do erro. O envio de dados ao LangSmith fica desligado no código.
 
 ## Critérios de aceite e testes
 
@@ -83,10 +83,10 @@ Sem internet. Os adaptadores são testados contra um servidor HTTP local falso.
 | **MS1.6** Cada adaptador para no limite, mesmo se o servidor enviar a resposta aos poucos | Servidor lento, com limite reduzido |
 | **MS1.7** Cada adaptador faz uma só requisição, inclusive em 429 e 5xx | Servidor que conta as requisições |
 | **MS1.8** Chave, pergunta e resposta não aparecem no log | Captura de log em sucesso e falha |
-| **MS1.9** O pacote não importa o Backend, e a chave não aparece na configuração impressa | `tests/test_contrato.py`, pronto |
+| **MS1.9** O pacote não importa o Backend, e a chave não aparece na configuração impressa | `tests/test_contrato.py` |
 
-## Decisões para a Coordenação
+## Decisões aprovadas
 
-1. Aceitar `painel` como tipo de fonte na API. É um acréscimo ao contrato, com efeito na web. Sem ele, o total de atendimentos fica sem fonte válida para o papel Consulta.
-2. Aceitar a regra do contexto vazio. Ela evita gasto e resposta inventada quando não há dado.
-3. Definir se IA-02 descarta itens de contexto com dado pessoal, usando `tem_dado_pessoal`. Recomendação: sim. A RN31 cobre só a pergunta.
+1. `painel` é um tipo de fonte na API. É um acréscimo ao contrato, com efeito na web. Sem ele, o total de atendimentos ficaria sem fonte válida para o papel Consulta.
+2. Com contexto vazio, a regra responde sem chamar provedor. Evita gasto e resposta inventada.
+3. IA-02 descarta itens de contexto com dado pessoal, usando `tem_dado_pessoal`. A RN31 cobre só a pergunta.
