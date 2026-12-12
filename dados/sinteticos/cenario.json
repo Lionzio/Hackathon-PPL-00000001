@@ -1,0 +1,23 @@
+{
+  "descricao": "Cenário fictício da demonstração. Os textos foram criados pela equipe e não são declarações da ONG.",
+  "missao": "Acolher crianças autistas e suas famílias.",
+  "visao": "Ser referência em acolhimento no Recife.",
+  "objetivo": "Fortalecer a renda solidária",
+  "meta": {
+    "descricao": "Realizar uma feira artesanal",
+    "medida": "10 expositores"
+  },
+  "registros": [
+    {
+      "tipo": "ata",
+      "data": "2026-12-05",
+      "texto": "Reunião de planejamento da feira."
+    },
+    {
+      "tipo": "atendimento",
+      "data": "2026-12-10",
+      "atividade": "Oficina",
+      "total": 18
+    }
+  ]
+}

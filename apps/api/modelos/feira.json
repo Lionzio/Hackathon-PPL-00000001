@@ -1,0 +1,12 @@
+{
+  "id": "feira",
+  "nome": "Feira artesanal",
+  "etapas": [
+    { "titulo": "Confirmar local e autorização de uso", "semanas_antes": 4 },
+    { "titulo": "Convidar expositores e voluntários", "semanas_antes": 3 },
+    { "titulo": "Divulgar a feira", "semanas_antes": 2 },
+    { "titulo": "Conferir materiais e escala", "semanas_antes": 1 },
+    { "titulo": "Realizar a feira", "semanas_antes": 0 },
+    { "titulo": "Registrar resultados no painel", "semanas_antes": -1 }
+  ]
+}

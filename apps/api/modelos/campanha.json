@@ -1,0 +1,12 @@
+{
+  "id": "campanha",
+  "nome": "Campanha temática",
+  "etapas": [
+    { "titulo": "Definir mensagem e público", "semanas_antes": 4 },
+    { "titulo": "Preparar textos e imagens", "semanas_antes": 3 },
+    { "titulo": "Combinar apoio de parceiros", "semanas_antes": 2 },
+    { "titulo": "Programar as publicações", "semanas_antes": 1 },
+    { "titulo": "Iniciar a campanha", "semanas_antes": 0 },
+    { "titulo": "Registrar resultados no painel", "semanas_antes": -1 }
+  ]
+}

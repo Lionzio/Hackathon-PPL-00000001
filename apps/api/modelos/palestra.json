@@ -1,0 +1,11 @@
+{
+  "id": "palestra",
+  "nome": "Palestra ou visita a escola",
+  "etapas": [
+    { "titulo": "Combinar tema e data com a escola", "semanas_antes": 3 },
+    { "titulo": "Preparar material de apoio", "semanas_antes": 2 },
+    { "titulo": "Confirmar equipe e transporte", "semanas_antes": 1 },
+    { "titulo": "Realizar a palestra ou visita", "semanas_antes": 0 },
+    { "titulo": "Registrar resultados no painel", "semanas_antes": -1 }
+  ]
+}
