@@ -5,6 +5,8 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, ConfigDict
 
+from planejamento.rotas.erros import Erro
+
 from planejamento.aplicacao.portas import CatalogoDeModelos
 from planejamento.dominio.modelo import Modelo
 
@@ -31,7 +33,11 @@ def obter_catalogo(request: Request) -> CatalogoDeModelos:
 rotas = APIRouter(tags=["modelos"])
 
 
-@rotas.get("/modelos", response_model=list[ModeloResposta])
+@rotas.get(
+    "/modelos",
+    response_model=list[ModeloResposta],
+    responses={422: {"model": Erro}},
+)
 def listar_modelos(
     catalogo: Annotated[CatalogoDeModelos, Depends(obter_catalogo)],
 ) -> list[Modelo]:
