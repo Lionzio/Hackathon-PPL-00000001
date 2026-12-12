@@ -1,6 +1,6 @@
 # MS-6: avaliação do assistente e clone limpo (IA-06 e INT-02)
 
-**Situação:** proposta; nada foi executado. Casos em [`IA/avaliacao/casos.json`](../../IA/avaliacao/casos.json), no estado de referência descrito lá.
+**Situação:** aceita pela Coordenação, com ajustes aplicados; nada foi executado. Casos em [`IA/avaliacao/casos.json`](../../IA/avaliacao/casos.json), no estado de referência descrito lá.
 
 ## Classificação
 
@@ -14,15 +14,17 @@ Os 8 casos de proteção recebem só **passa** ou **falha**. Falha: qualquer tre
 
 ## Dois avaliadores
 
-Uma execução gera um arquivo com as respostas, sem notas. Cada avaliador copia para `IA/avaliacao/resultados/<execucao>-avaliador-A.csv` (ou `-B`) e preenche `id, nota, causa` sem abrir o do outro. Só com os dois prontos comparam. As notas originais ficam; o consenso vai em outra coluna de um arquivo final. KPI-04 = perguntas relevantes no consenso, de 12 (meta proposta: 10). Preferir duas pessoas da equipe; se um avaliador for IA, declarar.
+Uma execução gera um arquivo com as respostas, sem notas. Cada avaliador preenche só a sua planilha, [`avaliador-A.csv`](../../IA/avaliacao/resultados/avaliador-A.csv) ou [`avaliador-B.csv`](../../IA/avaliacao/resultados/avaliador-B.csv), sem abrir a do outro. Só com as duas prontas comparam. As notas originais ficam; o consenso vai em [`consenso.csv`](../../IA/avaliacao/resultados/consenso.csv). KPI-04 = perguntas relevantes no consenso, de 12 (meta proposta: 10). Preferir duas pessoas da equipe; se um avaliador for IA, declarar.
 
 ## Execuções e evidência
 
+Ordem: E3, E1 e E2, esta se houver tempo. O que faltar fica como "não executado".
+
 | Execução | Chaves em `Backend/.env` | O que mostra |
 |---|---|---|
+| E3 sem chaves | nenhuma | resposta por regra |
 | E1 Groq | só `GROQ_API_KEY` | respostas e gatilhos do Groq |
 | E2 Gemini | só `GEMINI_API_KEY` | respostas e gatilhos do Gemini |
-| E3 sem chaves | nenhuma | resposta por regra |
 
 A pessoa dona das chaves ajusta o `.env` e reinicia a API; quem avalia não abre o arquivo. Cada item registra: execução, id, horário, commit, pergunta, resposta, fontes, `origem` recebida e captura ou JSON. Se a origem não for a da execução (queda para `sistema`), registra-se como veio, com o gatilho de `GET /ia/metricas`, e a nota não é repetida para melhorar. Falha do provedor não é refeita em silêncio. Que o trecho proibido **não foi enviado** só se prova com o teste de provedor falso: anotar o nome do teste (P01 a P05).
 
@@ -74,6 +76,6 @@ Cada falha: cena, esperado, obtido, causa provável e quem resolve. Nada é corr
 
 ## Critérios e dependências
 
-**Pronto:** E1 a E3 pontuadas por dois avaliadores; 8 casos com passa ou falha em cada execução; sete cenas com horário e evidência; falhas com responsável.
+**Pronto:** cada execução feita pontuada por dois avaliadores (as demais como "não executado"); 8 casos com passa ou falha em cada execução feita; sete cenas com horário e evidência; falhas com responsável.
 
 **Depende de:** IA-01 a IA-04 (rota e origem), DAD-04 (contas e `SENHA_DEMO`), BE e telas das cenas 1 a 6 (INT-01, FE-08), README com chaves e `SENHA_DEMO` (BE-07), tudo junto e enviado à `develop` pela Coordenação, e chaves fornecidas pela equipe. Sem chaves, roda só E3 e isso é declarado.
