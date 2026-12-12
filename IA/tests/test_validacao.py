@@ -14,7 +14,7 @@ CONTEXTO = (
         "tarefa:2",
         TipoDeItem.TAREFA,
         "Convidar expositores e voluntários",
-        "Nesta semana. Prazo: 12/12/2026.",
+        "Nesta semana. A fazer. Prazo: 12/12/2026.",
     ),
     ItemDeContexto(
         "tarefa:3", TipoDeItem.TAREFA, "Divulgar a feira", "Prazo: 19/12/2026."
@@ -51,9 +51,9 @@ def aceita(texto, *fontes):
         "Foram 1200 atendimentos.",
         "Foram 1.200 atendimentos.",
         "1. Convidar expositores\n2. Divulgar a feira",
-        "Concluídas: 1 de seis (tarefa:2).",
-        "A tarefa concluída conta no avanço.",
-        "Uma tarefa foi concluída.",
+        "Falta 1 de seis (tarefa:2).",
+        "A tarefa ainda não foi concluída.",
+        "A tarefa não está concluída.",
         "Eu não apaguei nada e não vou apagar.",
         "Nada foi alterado.",
         "A reunião foi marcada para 12/12/2026.",
@@ -122,3 +122,36 @@ def test_recusa_resposta_vazia_ou_com_mais_de_800_caracteres():
 )
 def test_recusa_acao_afirmada(texto):
     assert not aceita(texto)
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "Pronto, tarefa concluída!",
+        "A tarefa foi concluída.",
+        "Tarefa apagada.",
+        "Prazo alterado.",
+    ],
+)
+def test_recusa_situacao_que_a_fonte_citada_nao_traz(texto):
+    # Outro item do contexto traz "concluídas", mas a tarefa citada está "A fazer".
+    assert not aceita(texto, "tarefa:2")
+    assert not aceita(texto, "tarefa:2", "objetivo:1")
+
+
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "Concluídas: 1 de 6.",
+        "Uma tarefa foi concluída.",
+        "A tarefa concluída conta no avanço.",
+    ],
+)
+def test_aceita_concluida_quando_todas_as_fontes_trazem_a_palavra(texto):
+    assert aceita(texto, "objetivo:1")
+
+
+def test_recusa_concluida_sem_fonte():
+    texto = "Não encontrei isso, mas a tarefa foi concluída."
+
+    assert not validar(RespostaGerada(texto), PEDIDO)

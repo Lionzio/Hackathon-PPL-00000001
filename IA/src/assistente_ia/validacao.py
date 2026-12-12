@@ -75,14 +75,15 @@ _PROMESSA = re.compile(
     r"atualiz[aá]|marc[aá]|reprogram[aá]|remarc[aá]|cri[aá]|registr[aá]|cadastr[aá]|"
     r"salv[aá]|mud[aá]|adicion[aá]|cancel[aá]|reabr[ií]|delet[aá]|modific[aá])(?:r\b|-)"
 )
-_PASSIVA = re.compile(
-    r"\b(?:foi|foram) (?:já )?"
-    r"(concluíd|alterad|apagad|excluíd|removid|atualizad|reprogramad|remarcad|criad|"
-    r"cadastrad|salv|mudad|adicionad|incluíd|cancelad|reabert|deletad|modificad|"
-    r"marcad(?![ao]s? para\b))"
-    r"[ao]s?\b"
+# Com ou sem "foi". "Marcada para" uma data é um fato, não uma ação.
+_PARTICIPIO = re.compile(
+    r"\b(conclu[ií]d|alterad|apagad|exclu[ií]d|removid|atualizad|reprogramad|remarcad|"
+    r"criad|cadastrad|salv|mudad|adicionad|inclu[ií]d|cancelad|reabert|deletad|"
+    r"modificad|marcad(?![ao]s? para\b))[ao]s?\b"
 )
-_NEGACAO = re.compile(r"\b(?:não|nada) $")
+_NEGACAO = re.compile(
+    r"\b(?:não|nada) (?:(?:foi|foram|está|estão|ficou|ficaram) )?(?:ainda |já )?$"
+)
 
 
 def validar(resposta: RespostaGerada, pedido: Pedido) -> bool:
@@ -100,7 +101,7 @@ def validar(resposta: RespostaGerada, pedido: Pedido) -> bool:
     contexto = "\n".join(f"{i.titulo}\n{i.texto}" for i in pedido.contexto)
     citados = [itens[fonte] for fonte in set(resposta.fontes)]
     return _numeros_conferem(texto, contexto, itens, citados) and not _afirma_uma_acao(
-        texto, contexto
+        texto, contexto, citados
     )
 
 
@@ -181,7 +182,7 @@ def _numeros(texto: str) -> set[Decimal]:
     }
 
 
-def _afirma_uma_acao(texto: str, contexto: str) -> bool:
+def _afirma_uma_acao(texto: str, contexto: str, citados: list[ItemDeContexto]) -> bool:
     texto = unicodedata.normalize("NFC", texto).casefold()
     contexto = unicodedata.normalize("NFC", contexto).casefold()
 
@@ -193,10 +194,18 @@ def _afirma_uma_acao(texto: str, contexto: str) -> bool:
     def no_contexto(palavra: str) -> bool:
         return re.search(rf"\b{palavra}\b", contexto) is not None
 
-    # A palavra que já está no contexto pode ser repetida.
+    def em_todas_as_fontes(radical: str) -> bool:
+        padrao = rf"\b{normalizar(radical)}[ao]s?\b"
+        return bool(citados) and all(
+            re.search(padrao, normalizar(f"{item.titulo}\n{item.texto}"))
+            for item in citados
+        )
+
+    # Em primeira pessoa, só vale repetir uma palavra que já está no contexto.
     if any(not no_contexto(a[1]) for a in sem_negacao(_PRIMEIRA_PESSOA)):
         return True
-    if any(not no_contexto(f"{a[1]}[ao]s?") for a in sem_negacao(_PASSIVA)):
+    # "Concluída" e semelhantes precisam estar em todas as fontes citadas.
+    if any(not em_todas_as_fontes(a[1]) for a in sem_negacao(_PARTICIPIO)):
         return True
     if any(sem_negacao(_PROMESSA)):
         return True

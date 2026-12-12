@@ -30,16 +30,25 @@ Sem diferenciar maiúsculas e acentos, por palavra inteira. Ganha a intenção c
 | Ordem | Intenção | Palavras |
 |---|---|---|
 | 1 | `registros` | ata, atas, reunião, reuniões, registro, registros, registrado, registrada, decidido, decidiu, decidimos, anotado |
-| 2 | `atendimentos` | atendimento, atendimentos, atendidos, atendidas, total, quantos, quantas |
+| 2 | `atendimentos` | atendimento, atendimentos, atendidos, atendidas, total; "quantos" e "quantas" só se nenhuma outra pontuar |
 | 3 | `avanco` | avanço, andamento, progresso |
-| 4 | `lacunas` | falta, faltam, faltando, incompleta, incompletas, prazo, prazos, responsável, responsáveis, cuida, lacuna, lacunas |
+| 4 | `lacunas` | falta, faltam, faltando, incompleta, incompletas, prazo, prazos, responsável, responsáveis, cuida, lacuna, lacunas, quando |
 | 5 | `semana` | semana, hoje, fazer, próxima, próximas, próximo, atrasada, atrasadas, atrasado, tarefa, tarefas, "sem data" |
 | 6 | `ajuda` | como, ajuda, começar, começo, usar |
 | - | `nenhuma` | sem correspondência |
 
 ## 4. Ação afirmada (CA8.4)
 
-Reprova: (a) verbo na primeira pessoa, como "concluí", "alterei", "apaguei", "marquei" ou "reprogramei"; (b) promessa, como "vou apagar"; (c) "foi" ou "foram" seguido de "concluída", "alterada", "apagada" e semelhantes, ou "com sucesso". Em (a) e (c), a palavra que já está no contexto é aceita. "Foi marcada para" uma data é aceita. Negação ("não apaguei", "nada foi alterado") é aceita. "Tarefa concluída" sem "foi" é sempre aceita.
+Reprova:
+
+- **Primeira pessoa**, como "concluí", "alterei", "apaguei", "marquei" ou "reprogramei", salvo se a palavra já estiver no contexto.
+- **Promessa**, como "vou apagar".
+- **"Concluída", "alterada", "apagada" e semelhantes**, com ou sem "foi", salvo se **todas as fontes citadas** trouxerem a palavra. Sem fonte, reprova.
+- **"Com sucesso"**, se o contexto não traz a expressão.
+
+A negação ("não apaguei", "ainda não foi concluída") e "marcada para" uma data são aceitas.
+
+**O que se perde:** reprova resposta correta que cita juntas uma tarefa concluída e outra a fazer. Se a fonte diz "0 de 6 tarefas concluídas", a palavra está lá e a afirmação passa.
 
 ## 5. Demais verificações
 

@@ -11,13 +11,11 @@ _PALAVRAS = {
         "ata atas reuniao reunioes registro registros registrado registrada "
         "decidido decidiu decidimos anotado"
     ),
-    Intencao.ATENDIMENTOS: (
-        "atendimento atendimentos atendidos atendidas total quantos quantas"
-    ),
+    Intencao.ATENDIMENTOS: "atendimento atendimentos atendidos atendidas total",
     Intencao.AVANCO: "avanco andamento progresso",
     Intencao.LACUNAS: (
         "falta faltam faltando incompleta incompletas prazo prazos "
-        "responsavel responsaveis cuida lacuna lacunas"
+        "responsavel responsaveis cuida lacuna lacunas quando"
     ),
     Intencao.SEMANA: (
         "semana hoje fazer proxima proximas proximo atrasada atrasadas atrasado "
@@ -25,6 +23,9 @@ _PALAVRAS = {
     ),
     Intencao.AJUDA: "como ajuda comecar comeco usar",
 }
+
+# Só valem quando nenhuma outra intenção pontua: "quantas tarefas faltam?".
+_PALAVRAS_FRACAS = {Intencao.ATENDIMENTOS: "quantos quantas"}
 
 # Expressões de mais de uma palavra.
 _EXPRESSOES = {Intencao.SEMANA: ("sem data",)}
@@ -48,4 +49,9 @@ def identificar_intencao(pergunta: str) -> Intencao:
         pontos += sum(f" {e} " in frase for e in _EXPRESSOES.get(intencao, ()))
         if pontos > maior:
             melhor, maior = intencao, pontos
+
+    if melhor == Intencao.NENHUMA:
+        for intencao, lista in _PALAVRAS_FRACAS.items():
+            if distintas & set(lista.split()):
+                return intencao
     return melhor
