@@ -66,9 +66,10 @@ def criar_sugestor(provedores: Sequence[ProvedorDeTexto]) -> Sugerir:
 
 def _montar_pedido(meta: str, objetivo: str) -> Pedido:
     # Os dois textos vão em `pergunta` para o fluxo procurar dado pessoal em ambos.
-    # Se houver em qualquer um, nada é enviado.
+    # Se houver em qualquer um, nada é enviado. A barra evita que o fim de um e o
+    # começo do outro formem um número só, o que mudaria o resultado da busca.
     return Pedido(
-        pergunta=f"{meta}\n{objetivo}",
+        pergunta=f"{meta} | {objetivo}",
         intencao=Intencao.NENHUMA,
         contexto=(
             ItemDeContexto("meta:0", TipoDeItem.META, "Meta", meta),

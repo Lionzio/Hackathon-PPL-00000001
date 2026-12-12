@@ -114,6 +114,8 @@ def test_numeros_do_original_sao_aceitos_em_outro_formato(texto):
         {"meta": "Fazer feira e ligar para (81) 99999-0000"},
         {"meta": "Fazer feira com pessoa@exemplo.org"},
         {"objetivo": "Renda do CPF 000.000.000-00"},
+        # Junto da meta, o começo do número pareceria um intervalo de anos.
+        {"meta": "Feira em 2027", "objetivo": "2027 0800 para contato"},
     ],
 )
 def test_dado_pessoal_na_meta_ou_no_objetivo_nao_sai_do_computador(campo):
