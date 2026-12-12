@@ -57,7 +57,7 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Sem registro | — |
 | [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Sem registro | — |
 | [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Sem registro | — |
-| [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Sem registro | — |
+| [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h45](#fe-07--feita-falta-revisão--12122026-14h45) |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
 | [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h12](#be-02--feita-falta-revisão--12122026-14h12) |
@@ -86,6 +86,15 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
+
+#### FE-07 · Feita, falta revisão · 12/12/2026, 14h45
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** a tela do assistente, com exemplos de perguntas, aviso sobre o envio à IA, resposta com fontes e origem, avaliação "Útil" ou "Não útil" e tratamento de erros.
+- **Como foi feito:** `Frontend/src/telas/Assistente.tsx` usa os componentes e o cliente da API que já existiam, sem dependência nova. A resposta aparece como texto puro, nunca como HTML. O limite de 500 caracteres é conferido só pela API, e o erro aparece junto ao campo, sem cortar o texto.
+- **Evidência:** commits `f4ef15b` e `c53c8d9`. Os 14 testes da web passaram, com API simulada, inclusive as três origens e a resposta "Não encontrei", e a compilação terminou sem erro. No navegador, às 14h42, com a API real e um banco temporário com o cenário fictício, funcionaram as três perguntas de exemplo, a avaliação "Não útil", gravada no banco, os erros no campo, a queda da API com "Tentar de novo" e a largura de 360 px.
+- **Pendência:** no navegador, todas as respostas vieram da regra do sistema, porque não havia chaves de IA. A espera longa só foi vista no teste automático. Não houve teste com leitor de tela nem entrada pela tela de login (FE-01), que ainda não existia nesta branch.
+- **Próximo passo:** revisão por outra pessoa e conferência na tela de uma resposta do Groq.
 
 #### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
 
