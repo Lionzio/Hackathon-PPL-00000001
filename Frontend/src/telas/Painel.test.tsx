@@ -197,3 +197,17 @@ test("painel vazio explica o que aparecerá ali", async () => {
   expect(await screen.findByText(/Nenhum objetivo ainda/)).toBeTruthy();
   expect(await screen.findByText(/Nada registrado ainda/)).toBeTruthy();
 });
+
+test("com a API fora do ar, um só clique em Tentar de novo recupera a tela inteira", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("falha de rede")));
+  render(<Painel />);
+  const botao = await screen.findByRole("button", { name: "Tentar de novo" });
+  await screen.findByText(/Não foi possível falar com o sistema/);
+
+  simularApi([CHEIO]);
+  fireEvent.click(botao);
+
+  expect(await screen.findByText("30")).toBeTruthy();
+  expect(await screen.findByRole("button", { name: "Registrar ata" })).toBeTruthy();
+  expect(screen.queryByRole("alert")).toBeNull();
+});
