@@ -58,7 +58,8 @@ def app(configuracao: Configuracao) -> FastAPI:
 
 @pytest.fixture
 def cliente(app: FastAPI) -> TestClient:
-    return TestClient(app)
+    # Como no navegador, toda requisição de escrita leva a origem da própria aplicação.
+    return TestClient(app, headers={"Origin": "http://testserver"})
 
 
 @pytest.fixture

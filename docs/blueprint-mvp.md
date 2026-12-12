@@ -83,6 +83,8 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 
 ### Registros
 
+Na junção das 14h08, cinco registros e a linha da BE-02 saíram deste arquivo por causa de um conflito. Eles foram recuperados sem mudança.
+
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
 
 #### BE-03 · Feita, falta revisão · 12/12/2026, 14h14

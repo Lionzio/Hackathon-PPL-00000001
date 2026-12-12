@@ -4,6 +4,25 @@
  */
 
 export interface paths {
+    "/api/sessao": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Atual */
+        get: operations["atual_api_sessao_get"];
+        put?: never;
+        /** Entrar */
+        post: operations["entrar_api_sessao_post"];
+        /** Sair */
+        delete: operations["sair_api_sessao_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/modelos": {
         parameters: {
             query?: never;
@@ -25,6 +44,13 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** EntradaLogin */
+        EntradaLogin: {
+            /** Usuario */
+            usuario: string;
+            /** Senha */
+            senha: string;
+        };
         /** Erro */
         Erro: {
             /** Codigo */
@@ -50,6 +76,19 @@ export interface components {
             /** Etapas */
             etapas: components["schemas"]["EtapaResposta"][];
         };
+        /**
+         * Papel
+         * @enum {string}
+         */
+        Papel: "administracao" | "gestao" | "consulta";
+        /** SessaoResposta */
+        SessaoResposta: {
+            /** Usuario */
+            usuario: string;
+            papel: components["schemas"]["Papel"];
+            /** Permissoes */
+            permissoes: string[];
+        };
     };
     responses: never;
     parameters: never;
@@ -59,6 +98,131 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    atual_api_sessao_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoResposta"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    entrar_api_sessao_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EntradaLogin"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SessaoResposta"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
+    sair_api_sessao_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+        };
+    };
     listar_modelos_api_modelos_get: {
         parameters: {
             query?: never;
@@ -75,6 +239,24 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ModeloResposta"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Erro"];
                 };
             };
             /** @description Unprocessable Content */

@@ -1,15 +1,19 @@
 """BE-02: login, duração da sessão e aplicação de permissões."""
 
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
+from fastapi.testclient import TestClient
 
 from planejamento.aplicacao.senha import gerar_hash
+from planejamento.dominio.acesso import hash_token
 from planejamento.dominio.conta import Conta, Papel
 from planejamento.infra.catalogo_json import CatalogoJson
 from planejamento.infra.repositorios_memoria import BancoEmMemoria
+from planejamento.principal import criar_app
 from planejamento.rotas import modelos, sessao
 from planejamento.rotas.erros import registrar_erros
 from planejamento.rotas.sessao import COOKIE, exigir
@@ -137,3 +141,57 @@ def test_troca_de_papel_aplica_na_requisicao_seguinte(cliente, conta_demo):
 
         repos.contas.alterar(replace(atual, papel=Papel.GESTAO))
     assert cliente.get("/api/sessao").json()["papel"] == "gestao"
+
+
+def test_erro_de_sessao_segue_o_formato_unico(cliente):
+    assert cliente.get("/api/sessao").json() == {
+        "codigo": "nao_autenticado",
+        "mensagem": "Entre para continuar.",
+        "campo": None,
+    }
+
+
+def test_cookie_com_caractere_invalido_nao_derruba_a_api(cliente):
+    resposta = cliente.get(
+        "/api/sessao", headers={"Cookie": f"{COOKIE}=é".encode("latin-1")}
+    )
+    assert resposta.status_code == 401
+
+
+@pytest.mark.parametrize("origem", ["http://outro.exemplo", "null"])
+def test_entrar_e_sair_recusam_outra_origem(cliente, conta_demo, origem):
+    dados = {"usuario": conta_demo.usuario, "senha": "senha-ficticia-123"}
+    assert cliente.post("/api/sessao", json=dados, headers={"Origin": origem}).status_code == 403
+
+    cliente.post("/api/sessao", json=dados)
+    assert cliente.delete("/api/sessao", headers={"Origin": origem}).status_code == 403
+    assert cliente.get("/api/sessao").status_code == 200
+
+
+def test_rota_protegida_recebe_a_conta_e_o_hash_da_sessao(app, cliente, conta_demo):
+    @app.get("/api/teste-estado", dependencies=[Depends(exigir("plano:ler"))])
+    def estado(request: Request) -> dict:
+        return {"usuario": request.state.conta.usuario, "sessao": request.state.sessao}
+
+    cliente.post("/api/sessao", json={"usuario": conta_demo.usuario, "senha": "senha-ficticia-123"})
+
+    assert cliente.get("/api/teste-estado").json() == {
+        "usuario": "consulta.demo",
+        "sessao": hash_token(cliente.cookies[COOKIE]),
+    }
+
+
+def test_toda_rota_da_aplicacao_exige_sessao_exceto_entrar(configuracao):
+    """Percorre o OpenAPI: uma rota nova sem proteção faz este teste falhar."""
+    aplicacao = criar_app(configuracao)
+    cliente = TestClient(aplicacao, headers={"Origin": "http://testserver"})
+    rotas = [
+        (metodo, caminho)
+        for caminho, metodos in aplicacao.openapi()["paths"].items()
+        for metodo in metodos
+        if (metodo, caminho) != ("post", "/api/sessao")
+    ]
+    assert rotas
+    for metodo, caminho in rotas:
+        endereco = re.sub(r"{[^}]+}", "1", caminho)
+        assert cliente.request(metodo, endereco).status_code == 401, (metodo, caminho)
