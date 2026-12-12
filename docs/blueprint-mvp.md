@@ -51,13 +51,13 @@ Desafio 1: Planejamento estratégico e gestão de projetos · 12/12/2026 · docu
 | [NEG-04](#neg-04--aceite-de-produto-e-teste-com-pessoa-externa) · Aceite de produto e teste com pessoa externa | Negócios | S3 | Sem registro | — |
 | [NEG-05](#neg-05--enviar-a-entrega) · Enviar a entrega | Negócios | S4 | Sem registro | — |
 | [NEG-06](#neg-06--preparar-a-defesa-com-star) · Preparar a defesa com STAR | Negócios | S5 | Sem registro | — |
-| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Sem registro | — |
-| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Sem registro | — |
-| [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Sem registro | — |
-| [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Sem registro | — |
-| [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Sem registro | — |
-| [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Sem registro | — |
-| [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Sem registro | — |
+| [FE-01](#fe-01--tela-de-login-e-navegação-por-permissão) · Tela de login e navegação por permissão | Frontend | S1 | Parcial | [12/12/2026, 14h12](#fe-01--parcial--12122026-14h12) |
+| [FE-02](#fe-02--tela-da-entrevista) · Tela da entrevista | Frontend | S1 | Parcial | [12/12/2026, 14h38](#fe-02--parcial--12122026-14h38) |
+| [FE-03](#fe-03--tela-da-matriz) · Tela da matriz | Frontend | S1 | Feita, falta revisão | [12/12/2026, 14h43](#fe-03--feita-falta-revisão--12122026-14h43) |
+| [FE-04](#fe-04--tela-da-semana-e-geração-do-plano) · Tela da semana e geração do plano | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-04--feita-falta-revisão--12122026-14h43) |
+| [FE-05](#fe-05--tela-do-painel) · Tela do painel | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-05--feita-falta-revisão--12122026-14h43) |
+| [FE-06](#fe-06--painel-de-administração-de-acesso) · Painel de administração de acesso | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-06--feita-falta-revisão--12122026-14h43) |
+| [FE-07](#fe-07--tela-do-chatbot) · Tela do chatbot | Frontend | S2 | Feita, falta revisão | [12/12/2026, 14h43](#fe-07--feita-falta-revisão--12122026-14h43) |
 | [FE-08](#fe-08--revisar-acessibilidade-e-celular) · Revisar acessibilidade e celular | Frontend | S3 | Sem registro | — |
 | [BE-01](#be-01--publicar-o-contrato-da-api) · Publicar o contrato da API | Backend | S0 | Parcial | [12/12/2026, 13h21](#be-01--parcial--12122026-13h21) |
 | [BE-02](#be-02--login-sessão-e-verificação-de-permissão) · Login, sessão e verificação de permissão | Backend | S1 | Feita, falta revisão | [12/12/2026, 14h12](#be-02--feita-falta-revisão--12122026-14h12) |
@@ -87,13 +87,113 @@ Nas junções dos PRs 3, 4 e 5, alguns registros saíram deste arquivo por causa
 
 O mais recente vem primeiro. Em cada registro, "testes da `develop`" são os executados às 13h10 sobre o commit `0f9389a`: 168 da API e 186 de `IA/` passaram. Os 4 da web passaram às 13h01, e o código da web não mudou depois disso.
 
+#### FE-02 · Parcial · 12/12/2026, 14h38
+
+- **Responsável:** Frontend.
+- **O que foi feito:** entrevista com sete perguntas, andamento visível, revisão de respostas salvas, opção de pular campos opcionais e mensagem de conclusão.
+- **Como foi feito:** a tela consulta `GET /api/plano`, usa `proxima_pergunta` para retomar e envia respostas por `PUT /api/entrevista/{pergunta}`. Campo e Botao foram reutilizados. O texto digitado permanece após uma falha de envio e o foco acompanha a pergunta. A opção de pular é oferecida quando a pergunta opcional ainda está pendente.
+- **Evidência:** 24 testes do Frontend passaram e a compilação foi aprovada. Os testes da tela usam respostas simuladas e cobrem os comportamentos da interface descritos em CA1.1 a CA1.4. A primeira pergunta abriu no Chrome após login pela prévia com API simulada.
+- **Pendência:** revisar a interface, verificar a jornada com PostgreSQL e conferir o fluxo completo por teclado e em 360 px. O Docker local estava indisponível e o ambiente do Backend não estava configurado.
+
+#### FE-02 · Em andamento · 12/12/2026, 14h31
+
+- **Responsável:** Frontend.
+- **O que foi feito:** dependências da entrevista conferidas e branch `FE2-TelaDaEntrevista` criada com o backend atualizado e a FE-01 reaplicada.
+- **Como foi feito:** conferência das rotas `GET /api/plano` e `PUT /api/entrevista/{pergunta}`, da rota de sessão e dos tipos gerados em `origin/develop`. A reaplicação preservou os registros da equipe e renumerou o prompt da FE-01 para P31.
+- **Evidência:** `e55c11a` como base do backend, `06d19e6` com a FE-01, 15 testes do Frontend aprovados e compilação aprovada. O código da FE-01 foi preservado na reaplicação.
+- **Próximo passo:** revisar a proposta de fluxo e implementar a tela conforme CA1.1 a CA1.4. A integração ponta a ponta com PostgreSQL ainda será verificada.
+
+#### IA-04 · Feita, falta revisão · 12/12/2026, 14h26
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** as três rotas do assistente: perguntar, avaliar a resposta e ver as métricas. Todas exigem login, e cada uma confere a própria permissão.
+- **Como foi feito:** `rotas/assistente.py` chama o caso de uso que já existia. O assistente passou a listar todas as tarefas da semana, e a validação confere "concluída" na tarefa de que cada linha fala. Antes, uma resposta certa com tarefas concluídas e pendentes era recusada.
+- **Evidência:** 241 testes da API, 227 de `IA/` e 4 da web passaram. Com o servidor, o PostgreSQL e o Groq reais, as 20 perguntas fictícias da IA-06 foram respondidas sem mudar o plano. A conta de Consulta não recebeu nada das atas.
+- **Pendência:** o Gemini continua recusando a chave (erro 403), e a regra responde no lugar dele. A relevância das respostas ainda precisa dos dois avaliadores da IA-06.
+- **Próximo passo:** revisão por outra pessoa. A tela do assistente (FE-07) já pode usar a rota.
+
+#### IA-02 · Parcial · 12/12/2026, 14h26
+
+- **Responsável:** IA e Dados
+- **O que foi feito:** contexto do assistente por assunto e por permissão, com até 8 itens e 4.000 caracteres.
+- **Como foi feito:** `aplicacao/contexto.py` usa as lacunas da BE-03. A pedido da coordenação, começou antes da BE-04 e da BE-05, e por isso calcula a semana pelas regras da especificação.
+- **Evidência:** testes em memória e no PostgreSQL, entre eles um que falha se a conta de Consulta tentar ler registros.
+- **Próximo passo:** trocar o cálculo da semana pelo da BE-04 e conferir que o assistente e as telas mostram o mesmo (critério MS3.6).
+
+#### BE-03 · Feita, falta revisão · 12/12/2026, 14h14
+
+- **Responsável:** Backend
+- **O que foi feito:** regras e rotas da entrevista, leitura do plano, inclusão de objetivos e criação/atualização de metas, com situação e lacunas calculadas.
+- **Como foi feito:** casos de uso usam a porta `RepositorioDoPlano`; data atual vem de `Relogio`; a serialização entrega a matriz no contrato publicado. O repositório em memória testa os casos sem depender do PostgreSQL.
+- **Evidência:** `python -m pytest tests/test_plano.py` passou com 10 testes; `python -m compileall` dos módulos alterados passou.
+- **Pendência:** falta revisão por outra pessoa. A suíte geral e a integração com PostgreSQL não foram executadas nesta sessão.
+- **Próximo passo:** revisão do Backend e conferir fluxo integrado quando FE-02 e FE-03 forem ligados.
+
+#### BE-02 · Feita, falta revisão · 12/12/2026, 14h12
+
+- **Responsável:** Backend, que fez o login e o levou à `develop` pelo PR 3 (`6a51246`). IA e Dados corrigiu as pendências da conferência das 14h06, com autorização da coordenação.
+- **O que foi feito:** as cinco pendências foram resolvidas. O hash da sessão fica em `request.state.sessao`, para a IA-04. Os tipos da web já incluem a sessão.
+- **Como foi feito:** a conferência de `Origin` virou uma função única, usada também ao entrar e ao sair. O Vite trocava o endereço repassado à API, o que faria toda gravação ser recusada no modo de desenvolvimento; `vite.config.ts` foi ajustado.
+- **Evidência:** commit `6d23115`. Passaram 186 testes da API, com PostgreSQL, e 4 da web. Um deles percorre todas as rotas do OpenAPI e espera 401. Em um esquema temporário, entrar, consultar e sair funcionaram pela API e pelo Vite.
+- **Atenção:** a tela Semana recebe 401 até a tela de login existir (FE-01). Em `Frontend/src/api/cliente.ts`, `pedir` ainda não aceita `DELETE` nem resposta sem corpo, e sair usa os dois.
+- **Próximo passo:** o Backend revisa as correções. A FE-01 e a parte da IA-04 que dependia do login podem começar.
+
+#### FE-01 · Parcial · 12/12/2026, 14h12
+
+- **Responsável:** Frontend.
+- **O que foi feito:** tela de login, recuperação e encerramento de sessão, menu baseado nas permissões retornadas pela API e retorno ao login quando uma chamada autenticada recebe 401.
+- **Como foi feito:** `Login.tsx` usa Campo e Botao. `useSessao.ts` segue o formato de `GET`, `POST` e `DELETE /api/sessao` da especificação. A API gerencia o cookie. A interface guarda os dados da sessão em memória e limpa o campo de senha após erro. Assistente e Acesso aparecem como telas em construção para os papéis autorizados.
+- **Evidência:** `npm test` com 15 testes aprovados e `npm run build` com compilação aprovada. Os testes de componente simulam a API e cobrem os três papéis, as credenciais recusadas, a saída 204, a expiração durante a consulta da Semana e um 401 tardio depois de novo login.
+- **Bloqueio na branch original:** a API publicava apenas `/api/modelos`. O navegador de controle estava indisponível para conferir o layout em 360 px.
+- **Próximo passo:** conferir o login com as contas e o cookie da BE-02, agora publicada na `develop`, e testar o layout em 360 px.
+
+#### FE-07 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** pergunta com exemplos, aviso de envio a um serviço de IA, resposta com fontes e origem, e avaliação "Útil" ou "Não útil".
+- **Como foi feito:** [MS-14](mini-specs/MS-14-tela-do-assistente.md). A resposta aparece como texto puro. O limite de 500 caracteres fica na API, e o erro aparece junto ao campo.
+- **Evidência:** commit `f4ef15b`, 7 testes da tela. No navegador, "O que preciso fazer nesta semana?" recebeu resposta do Groq com três fontes, e a avaliação foi gravada. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-06 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** lista de contas, criação, troca de papel, redefinição de senha, desativação com confirmação e reativação.
+- **Como foi feito:** [MS-13](mini-specs/MS-13-tela-de-acesso.md). A lista só muda com a resposta da API, e a regra da última Administração fica na API.
+- **Evidência:** commits `7085c15` e `6f38f18`, 13 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-05 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** total geral, avanço dos objetivos, metas com lacunas, registros com filtro por tipo e formulário de ata e atendimento.
+- **Como foi feito:** [MS-12](mini-specs/MS-12-tela-do-painel.md). Ordem, lacunas e avanço vêm da API. A tela mostra formulário e registros conforme as permissões.
+- **Evidência:** commit `0696547`, 13 testes da tela. No navegador, um atendimento de 12 levou o total de 18 para 30. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-04 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** gerar o plano por modelo e data do evento, grupos da semana, troca de semana, avanço por objetivo, plano completo, concluir, reabrir e informar nova data.
+- **Como foi feito:** [MS-11](mini-specs/MS-11-tela-da-semana.md). Na falha, a tarefa volta à situação anterior, com "Tentar de novo" (CA4.3).
+- **Evidência:** commit `5595772`, 12 testes da tela. No navegador, a feira de 19/12/2026 gerou 6 tarefas, e concluir uma mostrou 1 de 6. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
+#### FE-03 · Feita, falta revisão · 12/12/2026, 14h43
+
+- **Responsável:** IA e Dados, em apoio ao Frontend
+- **O que foi feito:** missão, visão, objetivos e metas, com as lacunas em palavras, para completar metas e incluir objetivos e metas.
+- **Como foi feito:** segue a [MS-10](mini-specs/MS-10-entrevista-e-metas.md). Prazo e lacunas são decididos pela API. "Sugerir redação" não aparece, porque a rota da IA-05 não existe.
+- **Evidência:** commit `b0357fc`, 11 testes da tela. Com todas as telas juntas, os 57 testes da web e o build passaram.
+- **Próximo passo:** revisão por outra pessoa. A navegação por papel depende da FE-01.
+
 #### BE-06 · Feita, falta revisão · 12/12/2026, 14h36
 
 - **Responsável:** Backend, que fez a tarefa (PR 5). A revisão e as correções são de IA e Dados, a pedido da coordenação.
 - **O que foi feito:** a junção do PR 5 tirou de `principal.py` a importação do assistente, e a API deixou de iniciar na `develop`. A importação voltou, junto com as rotas da BE-04 e da BE-05.
 - **Como foi feito:** também foram alinhados à especificação o código `nao_encontrado` para conta inexistente, a retirada de espaços do nome de usuário e as mensagens de senha e de nome inválidos.
-- **Evidência:** os testes da BE-06 ganharam oito casos de recusa e um fluxo completo na aplicação com PostgreSQL: criar, entrar, trocar papel, desativar e proteger a última Administração.
-- **Próximo passo:** revisão do Backend. A tela de acesso (FE-06) ainda não tem responsável trabalhando nela.
+- **Evidência:** os testes da BE-06 ganharam oito casos de recusa e um fluxo completo na aplicação com PostgreSQL: criar, entrar, trocar papel, desativar e proteger a última Administração. Com BE-03 a BE-06 juntas, os 391 testes da API passaram.
+- **Próximo passo:** revisão do Backend. A tela de acesso (FE-06) já usa as rotas.
 
 #### BE-04 · Feita, falta revisão · 12/12/2026, 14h36
 

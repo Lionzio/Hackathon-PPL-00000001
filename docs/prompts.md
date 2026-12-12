@@ -12,6 +12,7 @@ As mensagens de commit não trazem linhas de coautoria de IA. O uso de IA no pro
 |---|---|---|
 | Claude Code | Claude Opus 5.5 | Repositório e estrutura mínima (P01), registro de prompts (P02), hook e configuração dos commits (P03), plano do MVP (P04), especificação (P05), base da API e da web (P06), divisão em sessões (P07), blueprint do MVP e novo nome do repositório (P11), login, papéis e assistente na especificação (P12), PostgreSQL e tabelas (P13), repositórios (P14), reorganização das pastas (P15), Project Charter (P16), divisão de IA e Dados em quatro frentes (P17), contrato, provedores e fluxo do assistente (P18), contas de demonstração e busca nos registros (P20), revisão e junção das frentes (P22), registro de uso do assistente (P24), sugestão de redação da meta (P25), blueprint em Markdown e regra de atualização (P26), personas no README e no blueprint (P28), andamento das frentes (P29), correções do login (P30), rota do assistente (P31), BE-04, BE-05 e correções da BE-03 (P32 e P33), telas Semana, Painel e Assistente (P34), revisão da BE-06 (P35) |
 | Claude Code | Claude Sonnet 5.5 | Resultado alcançado da meta (P08), IA obrigatória (P09) e assistente com PostgreSQL (P10) na especificação; validação e resposta por regra do assistente (P19), casos de avaliação e roteiro do clone limpo (P21) |
+| OpenAI Codex | GPT-6 | Tela de login e navegação por permissão (P36), tela da entrevista (P37) |
 
 ## Registro de prompts
 
@@ -944,6 +945,35 @@ Crie uma sessão para o preenchimento das lacunas da BE-03 e com as correções.
 [Integrante de backend] fez merge da B-06, revise e corrija se necessário.
 ```
 
+### P36: tela de login e navegação por permissão
+
+- **Data:** 12/12/2026, às 14h
+- **Origem:** pedido da equipe à sessão de Frontend, após a apresentação do plano da FE-01.
+
+```text
+Você é um desenvolvedor front-end, use as informações em todos os arquivos md e a cada plano de execução criado cheque comigo se o resultado está correto e siga com o plano inicia de FE-01
+```
+
+### P37: FE-02 · tela da entrevista
+
+- **Data:** 12/12/2026, por volta das 14h20
+- **Origem:** pedido da equipe à sessão de Frontend.
+
+```text
+Pronto, agora que finalizamos a parte inicial de login inicialmente formulada pelo FE-01, mantenha o seu papel de desenvolvedor front-end e passe para os requisitos da FE-02, cheque as dependências iniciais se foram todas formadas siga para a geração, testando features e aplicando boas práticas de desenvolvimento e tudo mais, siga as orientações dos documentos em nosso trabalho e me requisite a cada decisão ou aplicação sendo feita no processo.
+
+1. Use as indicações nos documentos, blueprint, spec e etc...
+2. Faça registros no AGENTS.md e em todos os arquivos que requerem modificação a cada iteração
+3. E confira a entrega.
+4. A cada feito ou aplicação me requisite para saber se o trabalho está certo ou não
+
+Ao finalizar me faça uma explicação completa do que foi feito e ao meu comando commite no github.
+
+(Crie uma branch nova para essa aplicação, com o nome dela em específico como eu fiz para o FE-01)
+```
+
+A equipe escolheu reaplicar a FE-01 sobre a `develop` atual na nova branch e aprovou o fluxo de implementação da entrevista.
+
 ## Resultados e evidências
 
 ### P01
@@ -1107,3 +1137,15 @@ Crie uma sessão para o preenchimento das lacunas da BE-03 e com as correções.
 
 - **Resultado:** login ajustado para o assistente, a web e o formato único de erro (`6d23115`).
 - **Testes:** 186 da API e 4 da web passaram. Entrar, consultar e sair funcionaram pela API e pelo Vite.
+
+### P36
+
+- **Resultado:** formulário de login, recuperação e encerramento de sessão, navegação por permissão e retorno ao login após 401 em uma tela autenticada. A interface segue o contrato de sessão documentado.
+- **Conferido:** 15 testes do Frontend passaram com chamadas simuladas e a aplicação compilou.
+- **Pendência:** revisão da equipe, checagem em 360 px e integração com a rota de sessão e seus tipos gerados pelo OpenAPI.
+
+### P37
+
+- **Resultado:** `FE2-TelaDaEntrevista` com a base atualizada e a tela da entrevista ligada ao contrato de leitura e gravação do plano.
+- **Conferido:** 24 testes do Frontend passaram, a aplicação compilou e a primeira pergunta abriu no Chrome com a API simulada da prévia.
+- **Pendência:** aceite da interface e validações com PostgreSQL, por teclado e em 360 px.

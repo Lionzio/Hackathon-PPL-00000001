@@ -6,12 +6,14 @@ type Erro = components["schemas"]["Erro"];
 export class ErroDaApi extends Error {
   readonly codigo: string;
   readonly campo: string | null;
+  readonly status?: number;
 
-  constructor({ codigo, mensagem, campo }: Erro) {
+  constructor({ codigo, mensagem, campo }: Erro, status?: number) {
     super(mensagem);
     this.name = "ErroDaApi";
     this.codigo = codigo;
     this.campo = campo ?? null;
+    this.status = status;
   }
 }
 
@@ -27,12 +29,28 @@ async function lerErro(resposta: Response): Promise<Erro> {
   return corpo?.codigo && corpo.mensagem ? (corpo as Erro) : SEM_RESPOSTA;
 }
 
+const ouvintesDaSessao = new Set<() => void>();
+
+export function aoPerderSessao(ouvinte: () => void) {
+  ouvintesDaSessao.add(ouvinte);
+  return () => { ouvintesDaSessao.delete(ouvinte); };
+}
+
+type Opcoes = {
+  metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  corpo?: unknown;
+  sinal?: AbortSignal;
+};
+
 /** Única porta de saída da web. As telas não chamam `fetch` diretamente. */
+export function pedir(caminho: string, opcoes: Opcoes & { semCorpo: true }): Promise<void>;
+export function pedir<T>(caminho: string, opcoes?: Opcoes): Promise<T>;
 export async function pedir<T>(
   caminho: string,
-  opcoes: { metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; corpo?: unknown; sinal?: AbortSignal } = {},
-): Promise<T> {
-  const { metodo = "GET", corpo, sinal } = opcoes;
+  opcoes: Opcoes & { semCorpo?: boolean } = {},
+): Promise<T | void> {
+  const { metodo = "GET", corpo, sinal, semCorpo } = opcoes;
+  const ouvintesDaChamada = [...ouvintesDaSessao];
   let resposta: Response;
   try {
     resposta = await fetch(`/api${caminho}`, {
@@ -45,8 +63,17 @@ export async function pedir<T>(
     if (sinal?.aborted) throw erro;
     throw new ErroDaApi(SEM_RESPOSTA);
   }
-  if (!resposta.ok) throw new ErroDaApi(await lerErro(resposta));
+  if (!resposta.ok) {
+    if (resposta.status === 401 && caminho !== "/sessao" && !sinal?.aborted) {
+      for (const ouvinte of ouvintesDaChamada) {
+        if (ouvintesDaSessao.has(ouvinte)) ouvinte();
+      }
+    }
+    throw new ErroDaApi(await lerErro(resposta), resposta.status);
+  }
   // Sair e avaliar respondem 204, sem corpo.
-  if (resposta.status === 204) return undefined as T;
-  return resposta.json() as Promise<T>;
+  if (semCorpo || resposta.status === 204) return;
+  return resposta.json().catch(() => {
+    throw new ErroDaApi(SEM_RESPOSTA, resposta.status);
+  }) as Promise<T>;
 }

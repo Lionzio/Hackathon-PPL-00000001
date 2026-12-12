@@ -37,3 +37,8 @@ Registre mesmo assim, com o status "Parcial" ou "Bloqueada". Informe em que pont
 - Não altere o planejamento, do "Resumo executivo" em diante. Se algo mudou, anote em [Mudanças desde o PDF](docs/blueprint-mvp.md#mudanças-desde-o-pdf).
 - O repositório é público: não escreva nomes de pessoas, senhas, chaves nem dados pessoais da ONG ou de famílias.
 - Se houver conflito de Git em "Registros", mantenha os dois registros.
+
+## Registro de iterações do Frontend
+
+- **FE-02, 12/12/2026 às 14h38.** O fluxo aprovado da entrevista foi implementado e conferido com 24 testes, compilação e abertura da prévia com API simulada. O aceite da interface e a validação com PostgreSQL seguem pendentes. [Registro da FE-02](docs/blueprint-mvp.md#fe-02--parcial--12122026-14h38)
+- **FE-02, 12/12/2026 às 14h31.** A equipe aprovou criar `FE2-TelaDaEntrevista` a partir de `origin/develop` e reaplicar a FE-01. A base foi verificada com os testes e a compilação do Frontend. A próxima revisão é sobre o fluxo da entrevista. [Registro da FE-02](docs/blueprint-mvp.md#fe-02--em-andamento--12122026-14h31)
